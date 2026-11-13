@@ -122,3 +122,4 @@ Includes tests for:
 - `TenancyIsolationTest`: Proves Tenant A cannot see Tenant B's data or access Tenant B's workspace.
 - `TenantProvisioningTest`: Verifies atomic end-to-end workspace onboarding.
 - `QuotaEnforcementTest`: Proves plan limits strictly block resource exhaustion.
+

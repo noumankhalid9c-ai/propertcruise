@@ -13,3 +13,4 @@ enum LocationType: string
     case BLOCK = 'block';
     case SECTOR = 'sector';
 }
+

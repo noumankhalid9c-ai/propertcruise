@@ -90,3 +90,4 @@ class CompanyManagementController extends Controller
         return $this->success($sub, "Company package updated to {$package->name}.");
     }
 }
+

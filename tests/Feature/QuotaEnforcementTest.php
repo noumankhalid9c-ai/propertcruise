@@ -71,3 +71,4 @@ class QuotaEnforcementTest extends TestCase
             ->assertJsonPath('error', 'QUOTA_EXCEEDED');
     }
 }
+

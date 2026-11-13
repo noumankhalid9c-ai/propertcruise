@@ -76,3 +76,4 @@ class DashboardController extends Controller
         ], 'Super Admin Dashboard data retrieved successfully.');
     }
 }
+

@@ -95,6 +95,21 @@ class User extends Authenticatable
         return $this->hasMany(Lead::class, 'assigned_user_id');
     }
 
+    public function favourites(): HasMany
+    {
+        return $this->hasMany(UserFavourite::class);
+    }
+
+    public function favouriteProperties(): BelongsToMany
+    {
+        return $this->belongsToMany(Property::class, 'user_favourites')->withTimestamps();
+    }
+
+    public function savedSearches(): HasMany
+    {
+        return $this->hasMany(SavedSearch::class);
+    }
+
     public function hasRole(string|UserRole $role): bool
     {
         $roleSlug = $role instanceof UserRole ? $role->value : $role;

@@ -27,3 +27,4 @@ class TenancyServiceProvider extends ServiceProvider
         //
     }
 }
+

@@ -25,3 +25,4 @@ class RegisterCompanyRequest extends FormRequest
         ];
     }
 }
+

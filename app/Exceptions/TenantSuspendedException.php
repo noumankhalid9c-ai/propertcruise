@@ -14,3 +14,4 @@ class TenantSuspendedException extends Exception
         ], 403);
     }
 }
+

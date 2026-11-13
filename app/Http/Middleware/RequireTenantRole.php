@@ -31,3 +31,4 @@ class RequireTenantRole
         return $next($request);
     }
 }
+

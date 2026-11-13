@@ -8,3 +8,4 @@ enum BillingInterval: string
     case QUARTERLY = 'quarterly';
     case ANNUAL = 'annual';
 }
+

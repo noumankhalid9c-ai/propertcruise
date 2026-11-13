@@ -9,3 +9,4 @@ enum PropertyPurpose: string
     case NEW_PROJECT = 'new_project';
     case INVESTMENT = 'investment';
 }
+

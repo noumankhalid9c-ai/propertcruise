@@ -39,3 +39,4 @@ return [
     'trial_days' => 14,
     'grace_period_days' => 7,
 ];
+

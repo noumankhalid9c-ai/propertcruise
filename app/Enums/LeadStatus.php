@@ -18,3 +18,4 @@ enum LeadStatus: string
     case LOST = 'lost';
     case NOT_INTERESTED = 'not_interested';
 }
+

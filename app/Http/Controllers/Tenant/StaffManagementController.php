@@ -124,3 +124,4 @@ class StaffManagementController extends Controller
         return $this->success(null, 'Staff member removed from workspace.');
     }
 }
+

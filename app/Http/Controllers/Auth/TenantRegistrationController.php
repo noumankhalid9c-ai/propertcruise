@@ -40,3 +40,4 @@ class TenantRegistrationController extends Controller
         ], 'Agency workspace provisioned successfully. Welcome to Propert Cruise!', 201);
     }
 }
+

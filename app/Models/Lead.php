@@ -70,3 +70,4 @@ class Lead extends Model
         return $this->belongsTo(Location::class, 'preferred_location_id');
     }
 }
+

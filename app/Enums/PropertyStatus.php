@@ -12,3 +12,4 @@ enum PropertyStatus: string
     case RENTED = 'rented';
     case UNAVAILABLE = 'unavailable';
 }
+

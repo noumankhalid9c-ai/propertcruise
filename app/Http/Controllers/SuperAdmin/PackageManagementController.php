@@ -74,3 +74,4 @@ class PackageManagementController extends Controller
         return $this->success(null, 'Package deleted successfully.');
     }
 }
+

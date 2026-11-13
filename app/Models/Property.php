@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
@@ -121,6 +122,31 @@ class Property extends Model
         return $this->hasMany(PropertyMedia::class)->where('is_primary', true);
     }
 
+    public function amenities(): BelongsToMany
+    {
+        return $this->belongsToMany(Amenity::class, 'amenity_property')->withTimestamps();
+    }
+
+    public function moderationReviews(): HasMany
+    {
+        return $this->hasMany(PropertyModerationReview::class)->latest();
+    }
+
+    public function views(): HasMany
+    {
+        return $this->hasMany(PropertyView::class);
+    }
+
+    public function reports(): HasMany
+    {
+        return $this->hasMany(PropertyReport::class);
+    }
+
+    public function favourites(): HasMany
+    {
+        return $this->hasMany(UserFavourite::class);
+    }
+
     /**
      * Scope for public marketplace query (bypasses tenant scope to show all approved public listings).
      */
@@ -130,5 +156,35 @@ class Property extends Model
             ->where('is_public', true)
             ->where('moderation_status', ModerationStatus::APPROVED->value)
             ->where('status', PropertyStatus::AVAILABLE->value);
+    }
+
+    public function scopePendingModeration(Builder $query): Builder
+    {
+        return $query->withoutGlobalScope(TenantScope::class)
+            ->where('moderation_status', ModerationStatus::PENDING->value);
+    }
+
+    /**
+     * Returns OpenGraph & SEO meta dictionary for this property.
+     */
+    public function toSeoMeta(): array
+    {
+        $primaryImg = $this->media()->where('is_primary', true)->first()?->file_url
+            ?? 'https://propertcruise.com/images/default-property.jpg';
+
+        $locName = $this->location?->full_path ?? 'Lahore, Pakistan';
+        $formattedPrice = number_format($this->price) . ' ' . $this->currency;
+        $title = "{$this->size} {$this->size_unit->value} {$this->property_type} for {$this->purpose->value} in {$locName}";
+
+        return [
+            'meta_title' => "{$this->title} - {$formattedPrice} | Propert Cruise",
+            'meta_description' => Str::limit($this->description ?? "Explore this {$this->size} {$this->size_unit->value} property in {$locName}. Verified on Propert Cruise.", 160),
+            'canonical_url' => url("/properties/{$this->slug}"),
+            'og_image' => $primaryImg,
+            'og_type' => 'website',
+            'property_id' => $this->unique_code,
+            'price' => $this->price,
+            'currency' => $this->currency,
+        ];
     }
 }

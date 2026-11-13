@@ -66,3 +66,4 @@ class LocationService
         return $trail;
     }
 }
+

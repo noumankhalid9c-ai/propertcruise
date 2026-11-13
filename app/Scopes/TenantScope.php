@@ -38,3 +38,4 @@ class TenantScope implements Scope
         });
     }
 }
+

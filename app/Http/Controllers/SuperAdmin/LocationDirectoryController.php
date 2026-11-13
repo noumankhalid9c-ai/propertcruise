@@ -84,3 +84,4 @@ class LocationDirectoryController extends Controller
         return $this->success(null, 'Location deleted successfully.');
     }
 }
+

@@ -8,3 +8,4 @@ enum UserType: string
     case TENANT_STAFF = 'tenant_staff';
     case PUBLIC_USER = 'public_user';
 }
+

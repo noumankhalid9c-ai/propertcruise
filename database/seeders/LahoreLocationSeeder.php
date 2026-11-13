@@ -227,3 +227,4 @@ class LahoreLocationSeeder extends Seeder
         }
     }
 }
+

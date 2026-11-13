@@ -53,3 +53,4 @@ class CompanySettingsController extends Controller
         return $this->success($company->fresh(['settings', 'domains']), 'Company profile and settings updated.');
     }
 }
+

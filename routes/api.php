@@ -2,13 +2,17 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\TenantRegistrationController;
+use App\Http\Controllers\Public\AmenityController;
 use App\Http\Controllers\Public\LocationLookupController;
 use App\Http\Controllers\Public\PublicListingController;
+use App\Http\Controllers\Public\UserPreferenceController;
 use App\Http\Controllers\SuperAdmin\CompanyManagementController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
 use App\Http\Controllers\SuperAdmin\LocationDirectoryController;
 use App\Http\Controllers\SuperAdmin\PackageManagementController;
+use App\Http\Controllers\SuperAdmin\PropertyModerationController;
 use App\Http\Controllers\Tenant\CompanySettingsController;
+use App\Http\Controllers\Tenant\PropertyManagementController as TenantPropertyController;
 use App\Http\Controllers\Tenant\StaffManagementController;
 use App\Http\Controllers\Tenant\WorkspaceDashboardController;
 use Illuminate\Support\Facades\Route;
@@ -22,7 +26,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->group(function () {
 
     // ==========================================
-    // 1. PUBLIC ROUTES
+    // 1. PUBLIC ROUTES (Marketplace & Discovery)
     // ==========================================
     Route::prefix('auth')->group(function () {
         Route::post('login', [AuthController::class, 'login']);
@@ -31,6 +35,9 @@ Route::prefix('v1')->group(function () {
 
     // Public packages pricing
     Route::get('packages', [PackageManagementController::class, 'index']);
+
+    // Standard Amenities list
+    Route::get('amenities', [AmenityController::class, 'index']);
 
     // Public Lahore Location Directory
     Route::prefix('locations')->group(function () {
@@ -44,14 +51,28 @@ Route::prefix('v1')->group(function () {
         Route::get('/', [PublicListingController::class, 'index']);
         Route::get('{slug}', [PublicListingController::class, 'show']);
         Route::post('{id}/enquire', [PublicListingController::class, 'enquire']);
+        Route::post('{id}/report', [PublicListingController::class, 'report']);
     });
 
     // ==========================================
-    // 2. AUTHENTICATED COMMON ROUTES
+    // 2. AUTHENTICATED USER ROUTES
     // ==========================================
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('auth/me', [AuthController::class, 'user']);
         Route::post('auth/logout', [AuthController::class, 'logout']);
+
+        // Homeowner public property submission
+        Route::post('properties/submit', [PublicListingController::class, 'submitListing']);
+
+        // B2C User Favourites & Saved Searches
+        Route::prefix('user')->group(function () {
+            Route::post('favourites/{propertyId}', [UserPreferenceController::class, 'toggleFavourite']);
+            Route::get('favourites', [UserPreferenceController::class, 'getFavourites']);
+            Route::post('saved-searches', [UserPreferenceController::class, 'saveSearch']);
+            Route::get('saved-searches', [UserPreferenceController::class, 'getSavedSearches']);
+            Route::delete('saved-searches/{id}', [UserPreferenceController::class, 'deleteSavedSearch']);
+            Route::get('recently-viewed', [UserPreferenceController::class, 'getRecentlyViewed']);
+        });
     });
 
     // ==========================================
@@ -68,6 +89,14 @@ Route::prefix('v1')->group(function () {
             Route::post('companies/{id}/suspend', [CompanyManagementController::class, 'suspend']);
             Route::post('companies/{id}/reactivate', [CompanyManagementController::class, 'reactivate']);
             Route::post('companies/{id}/upgrade', [CompanyManagementController::class, 'upgradePackage']);
+
+            // Property Moderation & Fraud Prevention Queue
+            Route::prefix('moderation')->group(function () {
+                Route::get('pending', [PropertyModerationController::class, 'pending']);
+                Route::post('{id}', [PropertyModerationController::class, 'moderate']);
+                Route::get('reports', [PropertyModerationController::class, 'reports']);
+                Route::post('reports/{id}/resolve', [PropertyModerationController::class, 'resolveReport']);
+            });
 
             // Package & Subscription Configurator
             Route::apiResource('packages', PackageManagementController::class);
@@ -91,5 +120,8 @@ Route::prefix('v1')->group(function () {
 
             // Staff & RBAC Management (Enforces Package Staff Limit)
             Route::apiResource('staff', StaffManagementController::class);
+
+            // B2B Property Inventory (Enforces Package Listing Limit)
+            Route::apiResource('properties', TenantPropertyController::class);
         });
 });

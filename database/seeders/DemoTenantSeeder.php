@@ -157,3 +157,4 @@ class DemoTenantSeeder extends Seeder
         }
     }
 }
+

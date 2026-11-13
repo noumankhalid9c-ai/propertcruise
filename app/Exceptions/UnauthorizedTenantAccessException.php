@@ -14,3 +14,4 @@ class UnauthorizedTenantAccessException extends Exception
         ], 403);
     }
 }
+

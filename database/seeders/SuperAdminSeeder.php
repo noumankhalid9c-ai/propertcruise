@@ -33,3 +33,4 @@ class SuperAdminSeeder extends Seeder
         }
     }
 }
+

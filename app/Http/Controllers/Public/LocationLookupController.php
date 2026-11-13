@@ -45,3 +45,4 @@ class LocationLookupController extends Controller
         return $this->success($results);
     }
 }
+

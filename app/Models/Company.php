@@ -102,3 +102,4 @@ class Company extends Model
         return $sub ? $sub->status === SubscriptionStatus::SUSPENDED->value : false;
     }
 }
+

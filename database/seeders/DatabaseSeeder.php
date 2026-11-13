@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             PackageSeeder::class,
             RolePermissionSeeder::class,
             LahoreLocationSeeder::class,
+            AmenitySeeder::class,
             SuperAdminSeeder::class,
             DemoTenantSeeder::class,
         ]);

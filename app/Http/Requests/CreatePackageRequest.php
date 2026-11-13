@@ -42,3 +42,4 @@ class CreatePackageRequest extends FormRequest
         ];
     }
 }
+

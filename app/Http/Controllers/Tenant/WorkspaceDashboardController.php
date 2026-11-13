@@ -88,3 +88,4 @@ class WorkspaceDashboardController extends Controller
         ], 'Workspace dashboard retrieved.');
     }
 }
+

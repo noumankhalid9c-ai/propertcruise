@@ -32,3 +32,4 @@ class SubscriptionUsage extends Model
         return $this->belongsTo(Subscription::class);
     }
 }
+

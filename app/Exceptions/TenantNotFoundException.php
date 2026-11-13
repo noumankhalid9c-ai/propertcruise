@@ -14,3 +14,4 @@ class TenantNotFoundException extends Exception
         ], 404);
     }
 }
+

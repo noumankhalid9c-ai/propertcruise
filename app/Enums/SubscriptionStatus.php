@@ -15,3 +15,4 @@ enum SubscriptionStatus: string
         return in_array($this, [self::TRIAL, self::ACTIVE, self::PAST_DUE]);
     }
 }
+

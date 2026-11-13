@@ -69,3 +69,4 @@ class Subscription extends Model
         return false;
     }
 }
+

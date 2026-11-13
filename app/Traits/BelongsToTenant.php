@@ -36,3 +36,4 @@ trait BelongsToTenant
         return $query->withoutGlobalScope(TenantScope::class)->where('company_id', $companyId);
     }
 }
+
