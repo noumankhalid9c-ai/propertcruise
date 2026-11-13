@@ -8,18 +8,25 @@ use App\Http\Controllers\Public\PublicListingController;
 use App\Http\Controllers\Public\UserPreferenceController;
 use App\Http\Controllers\SuperAdmin\CompanyManagementController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
+use App\Http\Controllers\SuperAdmin\DisputeResolutionController;
 use App\Http\Controllers\SuperAdmin\LocationDirectoryController;
 use App\Http\Controllers\SuperAdmin\PackageManagementController;
 use App\Http\Controllers\SuperAdmin\PropertyModerationController;
 use App\Http\Controllers\Tenant\CompanySettingsController;
+use App\Http\Controllers\Tenant\DealController;
+use App\Http\Controllers\Tenant\FinanceController;
+use App\Http\Controllers\Tenant\LeadCrmController;
+use App\Http\Controllers\Tenant\MarketingController;
+use App\Http\Controllers\Tenant\PayrollController;
 use App\Http\Controllers\Tenant\PropertyManagementController as TenantPropertyController;
 use App\Http\Controllers\Tenant\StaffManagementController;
+use App\Http\Controllers\Tenant\TaskController;
 use App\Http\Controllers\Tenant\WorkspaceDashboardController;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes - Propert Cruise Platform (v1)
+| API Routes - Propert Cruise Platform (v1 Complete Ecosystem)
 |--------------------------------------------------------------------------
 */
 
@@ -98,6 +105,12 @@ Route::prefix('v1')->group(function () {
                 Route::post('reports/{id}/resolve', [PropertyModerationController::class, 'resolveReport']);
             });
 
+            // Lead Dispute Review Queue
+            Route::prefix('disputes')->group(function () {
+                Route::get('/', [DisputeResolutionController::class, 'index']);
+                Route::post('{id}/resolve', [DisputeResolutionController::class, 'resolve']);
+            });
+
             // Package & Subscription Configurator
             Route::apiResource('packages', PackageManagementController::class);
 
@@ -106,7 +119,7 @@ Route::prefix('v1')->group(function () {
         });
 
     // ==========================================
-    // 4. B2B TENANT AGENCY WORKSPACE
+    // 4. B2B TENANT AGENCY WORKSPACE (Agency OS)
     // ==========================================
     Route::middleware(['auth:sanctum', 'tenant', 'tenant.active'])
         ->prefix('tenant')
@@ -123,5 +136,43 @@ Route::prefix('v1')->group(function () {
 
             // B2B Property Inventory (Enforces Package Listing Limit)
             Route::apiResource('properties', TenantPropertyController::class);
+
+            // CRM Leads & Kanban Sales Pipeline
+            Route::prefix('crm')->group(function () {
+                Route::get('kanban', [LeadCrmController::class, 'kanban']);
+                Route::post('leads/{id}/stage', [LeadCrmController::class, 'updateStage']);
+                Route::post('leads/{id}/activity', [LeadCrmController::class, 'logActivity']);
+                Route::post('leads/{id}/dispute', [LeadCrmController::class, 'dispute']);
+            });
+
+            // Deals & Transactions
+            Route::apiResource('deals', DealController::class);
+            Route::post('deals/{id}/approve', [DealController::class, 'approve']);
+            Route::post('deals/{id}/installments', [DealController::class, 'addInstallment']);
+
+            // Payroll & Payslips
+            Route::apiResource('payrolls', PayrollController::class);
+            Route::post('payrolls/generate', [PayrollController::class, 'generate']);
+            Route::post('payrolls/{id}/approve', [PayrollController::class, 'approve']);
+            Route::post('payrolls/{id}/pay', [PayrollController::class, 'pay']);
+
+            // Financial Management & Accounting
+            Route::prefix('finance')->group(function () {
+                Route::get('accounts', [FinanceController::class, 'accounts']);
+                Route::get('transactions', [FinanceController::class, 'transactions']);
+                Route::post('transactions', [FinanceController::class, 'storeTransaction']);
+                Route::get('pnl', [FinanceController::class, 'profitAndLoss']);
+            });
+
+            // Internal Tasks & Assignments
+            Route::apiResource('tasks', TaskController::class);
+            Route::post('tasks/{id}/status', [TaskController::class, 'updateStatus']);
+
+            // Marketing & AI Tools
+            Route::prefix('marketing')->group(function () {
+                Route::post('ai-copy/{propertyId}', [MarketingController::class, 'generateAiCopy']);
+                Route::post('schedule-post', [MarketingController::class, 'schedulePost']);
+                Route::post('whatsapp', [MarketingController::class, 'sendWhatsApp']);
+            });
         });
 });
