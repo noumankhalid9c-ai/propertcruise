@@ -25,3 +25,4 @@ class PropertyReport extends Model
         return $this->belongsTo(User::class, 'reporter_user_id');
     }
 }
+

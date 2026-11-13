@@ -14,3 +14,4 @@ class AmenityController extends Controller
         return $this->success($amenities);
     }
 }
+

@@ -95,3 +95,4 @@ class PropertySearchFilterTest extends TestCase
             ->assertJsonPath('data.data.0.title', '5 Marla Brand New House in Johar Town');
     }
 }
+

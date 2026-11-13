@@ -20,3 +20,4 @@ class ModeratePropertyRequest extends FormRequest
         ];
     }
 }
+

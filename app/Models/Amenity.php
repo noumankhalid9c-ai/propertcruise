@@ -19,3 +19,4 @@ class Amenity extends Model
         return $this->belongsToMany(Property::class, 'amenity_property')->withTimestamps();
     }
 }
+

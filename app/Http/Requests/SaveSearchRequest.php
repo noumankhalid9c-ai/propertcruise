@@ -20,3 +20,4 @@ class SaveSearchRequest extends FormRequest
         ];
     }
 }
+

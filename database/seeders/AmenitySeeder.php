@@ -45,3 +45,4 @@ class AmenitySeeder extends Seeder
         }
     }
 }
+

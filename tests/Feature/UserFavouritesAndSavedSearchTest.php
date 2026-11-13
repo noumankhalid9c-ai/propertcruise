@@ -108,3 +108,4 @@ class UserFavouritesAndSavedSearchTest extends TestCase
         ]);
     }
 }
+

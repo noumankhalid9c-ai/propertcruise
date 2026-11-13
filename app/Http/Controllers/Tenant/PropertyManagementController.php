@@ -116,3 +116,4 @@ class PropertyManagementController extends Controller
         return $this->success(null, 'Property removed from active inventory.');
     }
 }
+

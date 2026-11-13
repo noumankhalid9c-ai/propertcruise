@@ -30,3 +30,4 @@ class PropertyView extends Model
         return $this->belongsTo(User::class);
     }
 }
+

@@ -48,3 +48,4 @@ class CreatePropertyRequest extends FormRequest
         ];
     }
 }
+

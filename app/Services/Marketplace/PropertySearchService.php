@@ -139,3 +139,4 @@ class PropertySearchService
         return array_unique($ids);
     }
 }
+

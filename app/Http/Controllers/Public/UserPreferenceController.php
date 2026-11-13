@@ -50,7 +50,7 @@ class UserPreferenceController extends Controller
                 $q->where('user_id', $user->id);
             })
             ->with(['location', 'primaryImage', 'company:id,name,slug,phone,whatsapp'])
-            ->latest('user_favourites.created_at')
+            ->latest()
             ->paginate(15);
 
         return $this->success($properties);
@@ -114,3 +114,4 @@ class UserPreferenceController extends Controller
         return $this->success($properties);
     }
 }
+

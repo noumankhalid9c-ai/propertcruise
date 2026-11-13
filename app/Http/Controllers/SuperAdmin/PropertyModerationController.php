@@ -80,3 +80,4 @@ class PropertyModerationController extends Controller
         return $this->success($report, 'Report status updated.');
     }
 }
+

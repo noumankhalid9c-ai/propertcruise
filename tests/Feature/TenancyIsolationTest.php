@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Enums\LocationType;
 use App\Models\Company;
+use App\Models\Location;
 use App\Models\Property;
 use App\Models\User;
 use App\Services\Tenancy\TenantContext;
@@ -15,6 +17,8 @@ class TenancyIsolationTest extends TestCase
 
     public function test_tenant_query_scope_prevents_cross_tenant_data_leakage(): void
     {
+        $location = Location::create(['name' => 'Lahore', 'slug' => 'lahore', 'type' => LocationType::CITY]);
+
         // 1. Create two separate agencies
         $companyA = Company::create(['name' => 'Agency Alpha', 'slug' => 'alpha', 'email' => 'alpha@test.com']);
         $companyB = Company::create(['name' => 'Agency Beta', 'slug' => 'beta', 'email' => 'beta@test.com']);
@@ -22,7 +26,7 @@ class TenancyIsolationTest extends TestCase
         // 2. Create property for Alpha and Beta
         Property::withoutGlobalScopes()->create([
             'company_id' => $companyA->id,
-            'location_id' => 1,
+            'location_id' => $location->id,
             'unique_code' => 'ALPHA-001',
             'title' => 'Alpha 10 Marla House',
             'slug' => 'alpha-house',
@@ -36,7 +40,7 @@ class TenancyIsolationTest extends TestCase
 
         Property::withoutGlobalScopes()->create([
             'company_id' => $companyB->id,
-            'location_id' => 1,
+            'location_id' => $location->id,
             'unique_code' => 'BETA-001',
             'title' => 'Beta 1 Kanal Plot',
             'slug' => 'beta-plot',
@@ -81,4 +85,3 @@ class TenancyIsolationTest extends TestCase
         $response->assertStatus(403);
     }
 }
-
