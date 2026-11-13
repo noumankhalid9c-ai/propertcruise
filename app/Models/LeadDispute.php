@@ -41,3 +41,4 @@ class LeadDispute extends Model
         return $this->belongsTo(User::class, 'reviewer_user_id');
     }
 }
+

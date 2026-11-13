@@ -111,16 +111,17 @@
             </button>
             <div class="collapse navbar-collapse" id="navMenu">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold">
-                    <li class="nav-item"><a class="nav-link text-primary active" href="#explore">Marketplace</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#societies">Lahore Societies</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#packages">B2B Agency OS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/api/v1/properties" target="_blank">API v1</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary active" href="/properties">Marketplace</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/societies">Lahore Societies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/packages">B2B Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace">Agency CRM</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin">Platform Admin</a></li>
                 </ul>
                 <div class="d-flex gap-2">
-                    <button class="btn btn-outline-secondary btn-sm px-3 fw-semibold rounded-3" onclick="alert('Demo Login Credentials:\n• Super Admin: admin@propertcruise.com / Admin@12345\n• Agency Owner: tariq@apexproperties.pk / Apex@12345')">
+                    <a href="/workspace" class="btn btn-outline-secondary btn-sm px-3 fw-semibold rounded-3">
                         <i class="fa-regular fa-user me-1"></i> Agency Login
-                    </button>
-                    <a href="#packages" class="btn btn-primary btn-sm px-3 fw-semibold rounded-3">
+                    </a>
+                    <a href="/register-agency" class="btn btn-primary btn-sm px-3 fw-semibold rounded-3">
                         Join as Agency
                     </a>
                 </div>
@@ -366,22 +367,24 @@
                     </div>
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h6 class="fw-bold mb-3">Popular Locations</h6>
+                    <h6 class="fw-bold mb-3">Platform Links</h6>
                     <ul class="list-unstyled small text-white-50">
-                        <li class="mb-2">DHA Phase 6</li>
-                        <li class="mb-2">DHA Phase 9 Prism</li>
-                        <li class="mb-2">Bahria Town Lahore</li>
-                        <li class="mb-2">Lake City Golf Estate</li>
-                        <li class="mb-2">Johar Town Phase 2</li>
+                        <li class="mb-2"><a href="/properties" class="text-white-50 text-decoration-none">Properties Search</a></li>
+                        <li class="mb-2"><a href="/societies" class="text-white-50 text-decoration-none">Lahore Societies</a></li>
+                        <li class="mb-2"><a href="/packages" class="text-white-50 text-decoration-none">SaaS Pricing</a></li>
+                        <li class="mb-2"><a href="/register-agency" class="text-white-50 text-decoration-none">Register Agency</a></li>
+                        <li class="mb-2"><a href="/workspace" class="text-white-50 text-decoration-none">CRM Workspace</a></li>
+                        <li class="mb-2"><a href="/admin" class="text-white-50 text-decoration-none">Admin Center</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h6 class="fw-bold mb-3">API Resources</h6>
+                    <h6 class="fw-bold mb-3">Company & Legal</h6>
                     <ul class="list-unstyled small text-white-50">
-                        <li class="mb-2"><a href="/api/v1/properties" class="text-white-50 text-decoration-none">Listings API</a></li>
-                        <li class="mb-2"><a href="/api/v1/locations/societies" class="text-white-50 text-decoration-none">Societies API</a></li>
-                        <li class="mb-2"><a href="/api/v1/packages" class="text-white-50 text-decoration-none">Packages API</a></li>
-                        <li class="mb-2"><a href="/api/v1/amenities" class="text-white-50 text-decoration-none">Amenities API</a></li>
+                        <li class="mb-2"><a href="/about" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="/contact" class="text-white-50 text-decoration-none">Contact Us</a></li>
+                        <li class="mb-2"><a href="/faq" class="text-white-50 text-decoration-none">Help & FAQs</a></li>
+                        <li class="mb-2"><a href="/terms" class="text-white-50 text-decoration-none">Terms of Service</a></li>
+                        <li class="mb-2"><a href="/terms" class="text-white-50 text-decoration-none">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4">

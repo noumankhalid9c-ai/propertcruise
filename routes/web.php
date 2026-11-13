@@ -36,3 +36,16 @@ Route::get('/workspace', [PortalViewController::class, 'workspace']);
 
 // 5. Super Admin Platform Control Center
 Route::get('/admin', [PortalViewController::class, 'admin']);
+
+// 6. B2B SaaS Packages & Pricing
+Route::get('/packages', [PortalViewController::class, 'packages']);
+
+// 7. Agency Onboarding / Registration
+Route::get('/register-agency', [PortalViewController::class, 'registerAgency']);
+Route::post('/register-agency', [PortalViewController::class, 'submitAgencyRegistration']);
+
+// 8. CMS & Compliance Pages
+Route::get('/about', [PortalViewController::class, 'about']);
+Route::get('/contact', [PortalViewController::class, 'contact']);
+Route::get('/faq', [PortalViewController::class, 'faq']);
+Route::get('/terms', [PortalViewController::class, 'terms']);

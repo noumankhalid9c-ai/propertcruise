@@ -67,3 +67,4 @@ class AiAssistantService
                "Would you be available for a site visit this Saturday or Sunday? Looking forward to assisting you!";
     }
 }
+

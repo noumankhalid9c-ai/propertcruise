@@ -56,3 +56,4 @@ class AgencyTask extends Model
         return $this->hasMany(TaskComment::class, 'task_id');
     }
 }
+

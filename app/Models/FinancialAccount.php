@@ -30,3 +30,4 @@ class FinancialAccount extends Model
         return $this->hasMany(FinancialTransaction::class, 'account_id');
     }
 }
+

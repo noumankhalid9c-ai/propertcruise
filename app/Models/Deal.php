@@ -74,3 +74,4 @@ class Deal extends Model
         return $this->hasMany(Commission::class);
     }
 }
+

@@ -30,3 +30,4 @@ class DealInstallment extends Model
         return $this->belongsTo(Deal::class);
     }
 }
+

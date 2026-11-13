@@ -14,6 +14,7 @@ use App\Models\PipelineStage;
 use App\Models\Property;
 use App\Models\User;
 use App\Services\Marketplace\PropertySearchService;
+use App\Services\Tenancy\TenantProvisioningService;
 use Illuminate\Http\Request;
 
 class PortalViewController extends Controller
@@ -102,4 +103,90 @@ class PortalViewController extends Controller
 
         return view('admin.dashboard', compact('companies', 'pendingProperties', 'packages', 'totalListings', 'totalLeads'));
     }
+
+    /**
+     * B2B Pricing Packages Matrix.
+     */
+    public function packages()
+    {
+        $packages = Package::where('is_public', true)->orderBy('monthly_price')->get();
+        return view('pages.packages', compact('packages'));
+    }
+
+    /**
+     * Agency Self-Onboarding Registration Page.
+     */
+    public function registerAgency()
+    {
+        $packages = Package::where('is_public', true)->orderBy('monthly_price')->get();
+        return view('pages.register-agency', compact('packages'));
+    }
+
+    /**
+     * Handle Agency Registration Submission.
+     */
+    public function submitAgencyRegistration(Request $request, TenantProvisioningService $provisioningService)
+    {
+        $validated = $request->validate([
+            'company_name' => 'required|string|max:255',
+            'company_email' => 'required|email|max:255',
+            'phone' => 'required|string|max:50',
+            'city' => 'nullable|string|max:100',
+            'package_id' => 'required|exists:packages,id',
+            'owner_name' => 'required|string|max:255',
+            'owner_email' => 'required|email|unique:users,email|max:255',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $result = $provisioningService->provision([
+            'company_name' => $validated['company_name'],
+            'company_email' => $validated['company_email'],
+            'phone' => $validated['phone'],
+            'city' => $validated['city'] ?? 'Lahore',
+            'package_id' => $validated['package_id'],
+            'owner_name' => $validated['owner_name'],
+            'owner_email' => $validated['owner_email'],
+            'owner_password' => $validated['password'],
+        ]);
+
+        $packageName = $result['subscription']->package->name ?? 'Selected';
+
+        return redirect('/register-agency')->with(
+            'success',
+            "Agency '{$result['company']->name}' provisioned successfully! Your workspace is ready with a 14-day free trial on the {$packageName} tier. You can now access your CRM workspace."
+        );
+    }
+
+    /**
+     * CMS About Page.
+     */
+    public function about()
+    {
+        return view('pages.about');
+    }
+
+    /**
+     * CMS Contact Page.
+     */
+    public function contact()
+    {
+        return view('pages.contact');
+    }
+
+    /**
+     * CMS Frequently Asked Questions Page.
+     */
+    public function faq()
+    {
+        return view('pages.faq');
+    }
+
+    /**
+     * CMS Terms of Service & Privacy Policy Page.
+     */
+    public function terms()
+    {
+        return view('pages.terms');
+    }
 }
+

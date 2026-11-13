@@ -77,3 +77,4 @@ class PayrollController extends Controller
         return $this->success($payroll, 'Salary marked as paid.');
     }
 }
+

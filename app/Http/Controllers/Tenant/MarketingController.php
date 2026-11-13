@@ -84,3 +84,4 @@ class MarketingController extends Controller
         return $this->success($msg, 'WhatsApp message logged and sent.', 201);
     }
 }
+

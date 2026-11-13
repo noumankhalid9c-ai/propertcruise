@@ -24,3 +24,4 @@ class ExpenseCategory extends Model
         return $this->hasMany(FinancialTransaction::class, 'category_id');
     }
 }
+

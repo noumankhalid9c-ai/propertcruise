@@ -58,3 +58,4 @@ class DisputeResolutionController extends Controller
         return $this->success($dispute, 'Lead dispute rejected.');
     }
 }
+

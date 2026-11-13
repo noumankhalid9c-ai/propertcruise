@@ -107,3 +107,4 @@ class DealController extends Controller
         return $this->success($installment, 'Installment schedule added.', 201);
     }
 }
+
