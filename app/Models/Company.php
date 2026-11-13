@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\SubscriptionStatus;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Company extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $fillable = [
+        'name',
+        'slug',
+        'email',
+        'phone',
+        'whatsapp',
+        'address',
+        'city',
+        'logo_url',
+        'primary_color',
+        'is_active',
+        'is_verified',
+        'verified_at',
+        'status',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+        'is_verified' => 'boolean',
+        'verified_at' => 'datetime',
+    ];
+
+    public function domains(): HasMany
+    {
+        return $this->hasMany(CompanyDomain::class);
+    }
+
+    public function settings(): HasMany
+    {
+        return $this->hasMany(CompanySetting::class);
+    }
+
+    public function getSetting(string $key, $default = null)
+    {
+        return $this->settings()->where('key', $key)->value('value') ?? $default;
+    }
+
+    public function setSetting(string $key, $value): void
+    {
+        $this->settings()->updateOrCreate(['key' => $key], ['value' => $value]);
+    }
+
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
+
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function activeSubscription(): HasOne
+    {
+        return $this->hasOne(Subscription::class)
+            ->whereIn('status', [SubscriptionStatus::ACTIVE->value, SubscriptionStatus::TRIAL->value, SubscriptionStatus::PAST_DUE->value])
+            ->latestOfMany();
+    }
+
+    public function pipelineStages(): HasMany
+    {
+        return $this->hasMany(PipelineStage::class)->orderBy('order_index');
+    }
+
+    public function properties(): HasMany
+    {
+        return $this->hasMany(Property::class);
+    }
+
+    public function leads(): HasMany
+    {
+        return $this->hasMany(Lead::class);
+    }
+
+    public function auditLogs(): HasMany
+    {
+        return $this->hasMany(AuditLog::class);
+    }
+
+    public function isSuspended(): bool
+    {
+        if ($this->status === 'suspended') {
+            return true;
+        }
+
+        $sub = $this->activeSubscription;
+        return $sub ? $sub->status === SubscriptionStatus::SUSPENDED->value : false;
+    }
+}
