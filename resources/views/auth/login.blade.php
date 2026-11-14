@@ -99,6 +99,7 @@
                 <div class="mb-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <label class="form-label small fw-bold text-muted mb-0">Password</label>
+                        <a href="/forgot-password" class="small text-primary text-decoration-none">Forgot password?</a>
                     </div>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-lock text-muted"></i></span>

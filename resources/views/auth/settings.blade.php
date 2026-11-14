@@ -74,7 +74,12 @@
                 </div>
 
                 <div class="settings-card">
-                    <h5 class="fw-bold mb-1"><i class="fa-solid fa-shield-halved text-success me-2"></i>Multi-Tenant Security & Isolation</h5>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <h5 class="fw-bold mb-0"><i class="fa-solid fa-shield-halved text-success me-2"></i>Multi-Tenant Security & Isolation</h5>
+                        <a href="/login-history" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                            <i class="fa-solid fa-clock-rotate-left me-1"></i> Sign-In Logs
+                        </a>
+                    </div>
                     <p class="text-muted small mb-3">Your active tenant boundary is enforced automatically across all requests.</p>
                     <div class="p-3 bg-light rounded-3 border">
                         <div class="d-flex justify-content-between mb-2 small">
@@ -96,3 +101,4 @@
     </div>
 </body>
 </html>
+

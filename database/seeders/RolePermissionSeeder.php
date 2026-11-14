@@ -11,14 +11,38 @@ class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Define Core Permissions
+        // 1. Define Granular Module Permissions
         $permissions = [
+            // Users module
+            ['name' => 'View Users', 'slug' => 'users.view', 'module' => 'users'],
+            ['name' => 'Create Users', 'slug' => 'users.create', 'module' => 'users'],
+            ['name' => 'Edit Users', 'slug' => 'users.edit', 'module' => 'users'],
+            ['name' => 'Delete Users', 'slug' => 'users.delete', 'module' => 'users'],
+            ['name' => 'Assign Roles to Users', 'slug' => 'users.assign', 'module' => 'users'],
+            ['name' => 'Export Users', 'slug' => 'users.export', 'module' => 'users'],
+            ['name' => 'Manage Users', 'slug' => 'users.manage', 'module' => 'users'],
+
+            // Roles module
+            ['name' => 'View Roles', 'slug' => 'roles.view', 'module' => 'roles'],
+            ['name' => 'Create Roles', 'slug' => 'roles.create', 'module' => 'roles'],
+            ['name' => 'Edit Roles', 'slug' => 'roles.edit', 'module' => 'roles'],
+            ['name' => 'Delete Roles', 'slug' => 'roles.delete', 'module' => 'roles'],
+            ['name' => 'Manage Roles', 'slug' => 'roles.manage', 'module' => 'roles'],
+
+            // Permissions module
+            ['name' => 'View Permissions', 'slug' => 'permissions.view', 'module' => 'permissions'],
+            ['name' => 'Manage Permissions', 'slug' => 'permissions.manage', 'module' => 'permissions'],
+
             // Leads module
             ['name' => 'View Leads', 'slug' => 'leads.view', 'module' => 'leads'],
             ['name' => 'Create Leads', 'slug' => 'leads.create', 'module' => 'leads'],
             ['name' => 'Edit Leads', 'slug' => 'leads.edit', 'module' => 'leads'],
+            ['name' => 'Delete Leads', 'slug' => 'leads.delete', 'module' => 'leads'],
+            ['name' => 'Approve Leads', 'slug' => 'leads.approve', 'module' => 'leads'],
             ['name' => 'Assign Leads', 'slug' => 'leads.assign', 'module' => 'leads'],
+            ['name' => 'Transfer Leads', 'slug' => 'leads.transfer', 'module' => 'leads'],
             ['name' => 'Export Leads', 'slug' => 'leads.export', 'module' => 'leads'],
+            ['name' => 'Manage Leads', 'slug' => 'leads.manage', 'module' => 'leads'],
             ['name' => 'Dispute Leads', 'slug' => 'leads.dispute', 'module' => 'leads'],
 
             // Properties module
@@ -26,22 +50,49 @@ class RolePermissionSeeder extends Seeder
             ['name' => 'Create Properties', 'slug' => 'properties.create', 'module' => 'properties'],
             ['name' => 'Edit Properties', 'slug' => 'properties.edit', 'module' => 'properties'],
             ['name' => 'Delete Properties', 'slug' => 'properties.delete', 'module' => 'properties'],
+            ['name' => 'Approve Properties', 'slug' => 'properties.approve', 'module' => 'properties'],
             ['name' => 'Publish to Marketplace', 'slug' => 'properties.publish', 'module' => 'properties'],
+            ['name' => 'Export Properties', 'slug' => 'properties.export', 'module' => 'properties'],
+            ['name' => 'Manage Properties', 'slug' => 'properties.manage', 'module' => 'properties'],
 
             // Transactions / Deals
             ['name' => 'View Deals', 'slug' => 'deals.view', 'module' => 'deals'],
             ['name' => 'Create Deals', 'slug' => 'deals.create', 'module' => 'deals'],
+            ['name' => 'Edit Deals', 'slug' => 'deals.edit', 'module' => 'deals'],
+            ['name' => 'Delete Deals', 'slug' => 'deals.delete', 'module' => 'deals'],
             ['name' => 'Approve Deals', 'slug' => 'deals.approve', 'module' => 'deals'],
+            ['name' => 'Export Deals', 'slug' => 'deals.export', 'module' => 'deals'],
+            ['name' => 'Manage Deals', 'slug' => 'deals.manage', 'module' => 'deals'],
 
             // Staff & HR
+            ['name' => 'View Staff', 'slug' => 'staff.view', 'module' => 'staff'],
+            ['name' => 'Create Staff', 'slug' => 'staff.create', 'module' => 'staff'],
+            ['name' => 'Edit Staff', 'slug' => 'staff.edit', 'module' => 'staff'],
+            ['name' => 'Delete Staff', 'slug' => 'staff.delete', 'module' => 'staff'],
             ['name' => 'Manage Staff', 'slug' => 'staff.manage', 'module' => 'staff'],
+
+            // Attendance
+            ['name' => 'View Attendance', 'slug' => 'attendance.view', 'module' => 'attendance'],
             ['name' => 'Manage Attendance', 'slug' => 'attendance.manage', 'module' => 'attendance'],
+
+            // Payroll
+            ['name' => 'View Payroll', 'slug' => 'payroll.view', 'module' => 'payroll'],
+            ['name' => 'Create Payroll', 'slug' => 'payroll.create', 'module' => 'payroll'],
+            ['name' => 'Approve Payroll', 'slug' => 'payroll.approve', 'module' => 'payroll'],
             ['name' => 'Manage Payroll', 'slug' => 'payroll.manage', 'module' => 'payroll'],
 
             // Settings & Reports
+            ['name' => 'View Reports', 'slug' => 'reports.view', 'module' => 'reports'],
             ['name' => 'View Financial Reports', 'slug' => 'reports.financial', 'module' => 'reports'],
             ['name' => 'View Agent Reports', 'slug' => 'reports.performance', 'module' => 'reports'],
+            ['name' => 'Export Reports', 'slug' => 'reports.export', 'module' => 'reports'],
+            ['name' => 'View Settings', 'slug' => 'settings.view', 'module' => 'settings'],
+            ['name' => 'Edit Settings', 'slug' => 'settings.edit', 'module' => 'settings'],
             ['name' => 'Manage Agency Settings', 'slug' => 'settings.manage', 'module' => 'settings'],
+
+            // Audit
+            ['name' => 'View Audit Logs', 'slug' => 'audit.view', 'module' => 'audit'],
+            ['name' => 'Export Audit Logs', 'slug' => 'audit.export', 'module' => 'audit'],
         ];
 
         $permissionModels = [];
@@ -49,17 +100,71 @@ class RolePermissionSeeder extends Seeder
             $permissionModels[$perm['slug']] = Permission::updateOrCreate(['slug' => $perm['slug']], $perm);
         }
 
-        // 2. Define System Roles
+        $allPermissionSlugs = array_keys($permissionModels);
+
+        // 2. Define Predefined Roles
         $roles = [
+            // A. Global Roles
             UserRole::SUPER_ADMIN->value => [
                 'name' => 'Super Admin',
                 'description' => 'Platform administrator with full global privileges across all companies.',
-                'permissions' => array_keys($permissionModels),
+                'permissions' => $allPermissionSlugs,
             ],
+            UserRole::PLATFORM_MANAGER->value => [
+                'name' => 'Platform Manager',
+                'description' => 'Platform manager overseeing tenant health, listing moderations, and operational reports.',
+                'permissions' => [
+                    'users.view', 'properties.view', 'properties.approve', 'properties.publish',
+                    'reports.view', 'reports.export', 'audit.view',
+                ],
+            ],
+            UserRole::SUPPORT_ADMIN->value => [
+                'name' => 'Support Administrator',
+                'description' => 'Customer support administrator providing tenant assistance and technical diagnostics.',
+                'permissions' => [
+                    'users.view', 'properties.view', 'audit.view',
+                ],
+            ],
+
+            // B. Company Roles
             UserRole::COMPANY_OWNER->value => [
                 'name' => 'Company Owner',
-                'description' => 'Owner of the real estate agency workspace with complete control.',
-                'permissions' => array_keys($permissionModels),
+                'description' => 'Owner of the real estate agency workspace with complete tenant administrative control.',
+                'permissions' => $allPermissionSlugs,
+            ],
+            UserRole::COMPANY_ADMIN->value => [
+                'name' => 'Company Administrator',
+                'description' => 'Assists agency owner with staff management, role administration, and day-to-day operations.',
+                'permissions' => [
+                    'users.view', 'users.create', 'users.edit', 'users.assign', 'users.manage',
+                    'roles.view', 'roles.create', 'roles.edit', 'roles.manage',
+                    'leads.view', 'leads.create', 'leads.edit', 'leads.assign', 'leads.export', 'leads.manage',
+                    'properties.view', 'properties.create', 'properties.edit', 'properties.publish', 'properties.export',
+                    'deals.view', 'deals.create', 'deals.approve', 'deals.export',
+                    'staff.view', 'staff.manage', 'attendance.manage', 'reports.view', 'reports.performance',
+                    'settings.view', 'settings.edit', 'settings.manage',
+                ],
+            ],
+            UserRole::GENERAL_MANAGER->value => [
+                'name' => 'General Manager',
+                'description' => 'High-level operational manager supervising all branch operations, deals, and managers.',
+                'permissions' => [
+                    'users.view', 'leads.view', 'leads.create', 'leads.edit', 'leads.assign', 'leads.export',
+                    'properties.view', 'properties.create', 'properties.edit', 'properties.publish', 'properties.export',
+                    'deals.view', 'deals.create', 'deals.approve', 'deals.export',
+                    'staff.view', 'attendance.manage', 'payroll.view', 'payroll.approve',
+                    'reports.view', 'reports.financial', 'reports.performance', 'reports.export',
+                ],
+            ],
+            UserRole::SALES_MANAGER->value => [
+                'name' => 'Sales Manager',
+                'description' => 'Supervises sales teams, allocates leads, reviews property viewings, and approves contracts.',
+                'permissions' => [
+                    'leads.view', 'leads.create', 'leads.edit', 'leads.assign', 'leads.dispute', 'leads.export',
+                    'properties.view', 'properties.create', 'properties.edit', 'properties.publish',
+                    'deals.view', 'deals.create', 'deals.approve',
+                    'staff.view', 'attendance.manage', 'reports.view', 'reports.performance',
+                ],
             ],
             UserRole::MANAGER->value => [
                 'name' => 'Agency Manager',
@@ -68,11 +173,30 @@ class RolePermissionSeeder extends Seeder
                     'leads.view', 'leads.create', 'leads.edit', 'leads.assign', 'leads.dispute',
                     'properties.view', 'properties.create', 'properties.edit', 'properties.publish',
                     'deals.view', 'deals.create', 'deals.approve',
-                    'attendance.manage', 'reports.performance',
+                    'staff.view', 'attendance.manage', 'reports.performance',
+                ],
+            ],
+            UserRole::TEAM_LEADER->value => [
+                'name' => 'Team Leader',
+                'description' => 'Leads a squad of sales agents, tracks daily targets, visits, and pipeline velocity.',
+                'permissions' => [
+                    'leads.view', 'leads.create', 'leads.edit', 'leads.assign',
+                    'properties.view', 'properties.create', 'properties.edit',
+                    'deals.view', 'deals.create',
+                    'attendance.view', 'reports.performance',
                 ],
             ],
             UserRole::AGENT->value => [
-                'name' => 'Real Estate Agent',
+                'name' => 'Sales Agent',
+                'description' => 'Works assigned leads, updates pipeline stages, logs visits and submits deals.',
+                'permissions' => [
+                    'leads.view', 'leads.create', 'leads.edit',
+                    'properties.view', 'properties.create', 'properties.edit',
+                    'deals.view', 'deals.create',
+                ],
+            ],
+            UserRole::SALES_AGENT->value => [
+                'name' => 'Sales Agent (Alternate)',
                 'description' => 'Works assigned leads, updates pipeline stages, logs visits and submits deals.',
                 'permissions' => [
                     'leads.view', 'leads.create', 'leads.edit',
@@ -81,10 +205,21 @@ class RolePermissionSeeder extends Seeder
                 ],
             ],
             UserRole::ACCOUNTANT->value => [
-                'name' => 'Accountant & HR',
-                'description' => 'Financial records, payroll calculation, commissions and vouchers.',
+                'name' => 'Accountant',
+                'description' => 'Financial records, payroll calculation, commissions, expense ledgers and vouchers.',
                 'permissions' => [
-                    'deals.view', 'payroll.manage', 'attendance.manage', 'reports.financial',
+                    'deals.view', 'payroll.view', 'payroll.create', 'payroll.approve', 'payroll.manage',
+                    'attendance.view', 'attendance.manage', 'reports.view', 'reports.financial', 'reports.export',
+                ],
+            ],
+            UserRole::HR_MANAGER->value => [
+                'name' => 'HR Manager',
+                'description' => 'Manages employee profiles, onboarding, daily attendance, leaves, and salary structures.',
+                'permissions' => [
+                    'users.view', 'users.create', 'users.edit',
+                    'staff.view', 'staff.create', 'staff.edit', 'staff.manage',
+                    'attendance.view', 'attendance.manage',
+                    'payroll.view', 'payroll.create', 'payroll.manage',
                 ],
             ],
             UserRole::MARKETING->value => [
@@ -92,6 +227,14 @@ class RolePermissionSeeder extends Seeder
                 'description' => 'Promotes listings, manages social schedules, and handles marketing templates.',
                 'permissions' => [
                     'properties.view', 'properties.create', 'properties.publish', 'reports.performance',
+                ],
+            ],
+            UserRole::MARKETING_MANAGER->value => [
+                'name' => 'Marketing Manager',
+                'description' => 'Heads digital media campaigns, syndication to public portal, and copy generation.',
+                'permissions' => [
+                    'properties.view', 'properties.create', 'properties.publish', 'properties.export',
+                    'reports.view', 'reports.performance',
                 ],
             ],
             UserRole::B2C_USER->value => [
@@ -123,4 +266,3 @@ class RolePermissionSeeder extends Seeder
         }
     }
 }
-

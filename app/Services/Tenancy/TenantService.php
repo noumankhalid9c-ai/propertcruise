@@ -148,3 +148,4 @@ class TenantService
         $this->context->setTenant($tenant);
     }
 }
+

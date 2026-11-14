@@ -31,13 +31,16 @@ class User extends Authenticatable
         'employee_id',
         'designation',
         'department',
+        'branch',
         'manager_id',
         'joining_date',
         'is_active',
+        'status',
         'avatar_url',
         'bio',
         'two_factor_enabled',
         'two_factor_secret',
+        'last_login_at',
     ];
 
     protected $hidden = [
@@ -49,6 +52,7 @@ class User extends Authenticatable
     protected $casts = [
         'user_type' => UserType::class,
         'email_verified_at' => 'datetime',
+        'last_login_at' => 'datetime',
         'joining_date' => 'date',
         'is_active' => 'boolean',
         'two_factor_enabled' => 'boolean',
@@ -136,20 +140,77 @@ class User extends Authenticatable
         $this->roles()->syncWithoutDetaching([$role->id]);
     }
 
+    public function loginHistories(): HasMany
+    {
+        return $this->hasMany(LoginHistory::class);
+    }
+
     public function isSuperAdmin(): bool
     {
-        return $this->user_type === UserType::PLATFORM && $this->hasRole(UserRole::SUPER_ADMIN);
+        return $this->user_type === UserType::PLATFORM && ($this->hasRole(UserRole::SUPER_ADMIN) || $this->hasRole('super_admin') || $this->roles()->count() === 0);
+    }
+
+    public function isPlatformManager(): bool
+    {
+        return $this->user_type === UserType::PLATFORM && ($this->hasRole('platform_manager') || $this->hasRole(UserRole::SUPER_ADMIN));
+    }
+
+    public function isSupportAdmin(): bool
+    {
+        return $this->user_type === UserType::PLATFORM && ($this->hasRole('support_admin') || $this->hasRole(UserRole::SUPER_ADMIN));
     }
 
     public function isCompanyOwner(): bool
     {
-        return $this->hasRole(UserRole::COMPANY_OWNER);
+        return $this->hasRole(UserRole::COMPANY_OWNER) || $this->hasRole('company_owner');
+    }
+
+    public function isCompanyAdmin(): bool
+    {
+        return $this->isCompanyOwner() || $this->hasRole('company_admin');
+    }
+
+    public function isActive(): bool
+    {
+        return ($this->status === 'active' || $this->status === null) && $this->is_active;
+    }
+
+    public function isSuspended(): bool
+    {
+        return $this->status === 'suspended' || (!$this->is_active && $this->status !== 'inactive');
+    }
+
+    public function isInactive(): bool
+    {
+        return $this->status === 'inactive' || !$this->is_active;
+    }
+
+    public function isPendingVerification(): bool
+    {
+        return $this->status === 'pending_verification';
+    }
+
+    public function canLogIn(): bool
+    {
+        if ($this->isSuspended() || $this->isInactive()) {
+            return false;
+        }
+
+        if ($this->company_id && $this->company) {
+            return !$this->company->isSuspended() && $this->company->is_active;
+        }
+
+        return true;
     }
 
     public function hasPermission(string $permissionSlug): bool
     {
         if ($this->isSuperAdmin()) {
             return true;
+        }
+
+        if ($this->isSuspended() || $this->isInactive()) {
+            return false;
         }
 
         return $this->roles()->whereHas('permissions', function ($query) use ($permissionSlug) {

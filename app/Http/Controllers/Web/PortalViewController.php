@@ -103,6 +103,13 @@ class PortalViewController extends Controller
      */
     public function admin()
     {
+        if (Auth::check()) {
+            $user = Auth::user();
+            if (! $user->isSuperAdmin() && ! $user->isPlatformManager() && ! $user->isSupportAdmin()) {
+                abort(403, 'Forbidden. Super Admin privileges required.');
+            }
+        }
+
         $companies = Company::with(['activeSubscription.package'])->withCount(['properties', 'users', 'leads'])->get();
         $pendingProperties = Property::pendingModeration()->with(['location', 'company'])->get();
         $packages = Package::all();
@@ -283,12 +290,28 @@ class PortalViewController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
+            'whatsapp' => 'nullable|string|max:50',
             'designation' => 'nullable|string|max:100',
+            'bio' => 'nullable|string|max:1000',
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
         /** @var User $user */
         $user = Auth::user();
+
+        if ($request->hasFile('avatar')) {
+            $path = $request->file('avatar')->store('avatars', 'public');
+            $validated['avatar_url'] = '/storage/' . $path;
+        }
+
         $user->update($validated);
+
+        \App\Services\Audit\AuditLogger::log(
+            event: 'profile_updated',
+            auditableType: User::class,
+            auditableId: $user->id,
+            description: "Profile information updated for {$user->email}."
+        );
 
         return back()->with('success', 'Profile details updated successfully.');
     }
@@ -324,6 +347,13 @@ class PortalViewController extends Controller
         $user->update([
             'password' => \Illuminate\Support\Facades\Hash::make($request->password),
         ]);
+
+        \App\Services\Audit\AuditLogger::log(
+            event: 'password_changed',
+            auditableType: User::class,
+            auditableId: $user->id,
+            description: "Password changed by user {$user->email}."
+        );
 
         return back()->with('success', 'Password updated successfully.');
     }

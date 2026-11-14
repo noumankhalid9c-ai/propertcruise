@@ -103,13 +103,16 @@ Unified user authentication entity supporting platform administrators, tenant ag
 | `employee_id` | `VARCHAR(255)` | Yes | `NULL` | Agency staff internal employee badge/code |
 | `designation` | `VARCHAR(255)` | Yes | `NULL` | Professional job title (e.g. Senior Property Consultant) |
 | `department` | `VARCHAR(255)` | Yes | `NULL` | Department (e.g. Sales, Rental, Accounts) |
+| `branch` | `VARCHAR(255)` | Yes | `NULL` | Office branch location (e.g. DHA Phase 6 Branch) |
 | `manager_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Self-referencing FK `users(id)` for reporting hierarchy |
 | `joining_date` | `DATE` | Yes | `NULL` | Official date of employment |
 | `is_active` | `TINYINT(1)` | No | `1` | Active/disabled account status flag |
+| `status` | `VARCHAR(255)` | No | `'active'` | Account status: `'active'`, `'inactive'`, `'suspended'`, `'pending_verification'` |
 | `avatar_url` | `VARCHAR(255)` | Yes | `NULL` | Profile avatar image path |
 | `bio` | `TEXT` | Yes | `NULL` | Public agent biography |
 | `two_factor_enabled` | `TINYINT(1)` | No | `0` | Two-Factor Authentication flag |
 | `two_factor_secret` | `VARCHAR(255)` | Yes | `NULL` | Encrypted 2FA secret |
+| `last_login_at`| `TIMESTAMP` | Yes | `NULL` | Timestamp of latest successful sign-in |
 | `remember_token`| `VARCHAR(100)` | Yes | `NULL` | Laravel remember-me session token |
 | `created_at` | `TIMESTAMP` | Yes | `NULL` | Creation timestamp |
 | `updated_at` | `TIMESTAMP` | Yes | `NULL` | Update timestamp |
@@ -119,6 +122,7 @@ Unified user authentication entity supporting platform administrators, tenant ag
 - `PRIMARY KEY (id)`
 - `UNIQUE KEY users_email_unique (email)`
 - `INDEX users_company_id_user_type_index (company_id, user_type)`
+- `INDEX users_company_id_status_index (company_id, status)`
 - `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL`
 - `FOREIGN KEY (manager_id) REFERENCES users(id) ON DELETE SET NULL`
 
@@ -228,3 +232,32 @@ Immutable, comprehensive activity log recording user authentication, data modifi
 - `INDEX audit_logs_company_id_created_at_index (company_id, created_at)`
 - `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE`
 - `FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL`
+
+---
+
+### 2.10 Table: `login_histories` (Sign-In Audit & Device Tracking)
+Chronological record of authentication attempts, IP addresses, client browsers, device operating systems, and session outcomes.
+
+| Column | Data Type | Nullable | Default | Description & Constraints |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key |
+| `user_id` | `BIGINT UNSIGNED` | No | — | Foreign key references `users(id)` `[CASCADE ON DELETE]` |
+| `company_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Tenant context if tenant user. References `companies(id)`. |
+| `login_at` | `TIMESTAMP` | No | — | Timestamp of login attempt |
+| `logout_at` | `TIMESTAMP` | Yes | `NULL` | Timestamp when user signed out |
+| `ip_address` | `VARCHAR(45)` | Yes | `NULL` | Client IPv4 or IPv6 address |
+| `user_agent` | `TEXT` | Yes | `NULL` | Raw browser User-Agent string |
+| `browser` | `VARCHAR(100)` | Yes | `NULL` | Normalized browser name (Chrome, Safari, Firefox, Edge) |
+| `platform` | `VARCHAR(100)` | Yes | `NULL` | Client OS (Windows, macOS, Linux, Android, iOS) |
+| `status` | `VARCHAR(20)` | No | `'successful'` | Outcome: `'successful'`, `'failed'` |
+| `failure_reason`| `VARCHAR(255)` | Yes | `NULL` | Failure cause (e.g. Invalid password, Account suspended) |
+| `created_at` | `TIMESTAMP` | Yes | `NULL` | Creation timestamp |
+| `updated_at` | `TIMESTAMP` | Yes | `NULL` | Update timestamp |
+
+**Indexes & Constraints:**
+- `PRIMARY KEY (id)`
+- `INDEX login_histories_user_id_login_at_index (user_id, login_at)`
+- `INDEX login_histories_company_id_login_at_index (company_id, login_at)`
+- `FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE`
+- `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE`
+

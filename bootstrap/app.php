@@ -7,6 +7,8 @@ use App\Http\Middleware\IdentifyTenant;
 use App\Http\Middleware\EnsureTenantIsActive;
 use App\Http\Middleware\RequireSuperAdmin;
 use App\Http\Middleware\RequireTenantRole;
+use App\Http\Middleware\CheckPermission;
+use App\Http\Middleware\CheckAccountStatus;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -21,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'tenant.active' => EnsureTenantIsActive::class,
             'role.super_admin' => RequireSuperAdmin::class,
             'role.tenant' => RequireTenantRole::class,
+            'permission' => CheckPermission::class,
+            'account.active' => CheckAccountStatus::class,
         ]);
 
         $middleware->api(prepend: [

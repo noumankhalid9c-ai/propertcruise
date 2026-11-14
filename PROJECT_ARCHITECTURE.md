@@ -140,6 +140,8 @@ erDiagram
     ROLES ||--o{ PERMISSION_ROLE : "grants"
     PERMISSIONS ||--o{ PERMISSION_ROLE : "attached to"
     USERS ||--o{ AUDIT_LOGS : "triggers"
+    USERS ||--o{ LOGIN_HISTORIES : "records"
+    COMPANIES ||--o{ LOGIN_HISTORIES : "tracks"
 
     COMPANIES {
         bigint id PK
@@ -254,6 +256,22 @@ erDiagram
         timestamp created_at
         timestamp updated_at
     }
+
+    LOGIN_HISTORIES {
+        bigint id PK
+        bigint user_id FK
+        bigint company_id FK
+        timestamp login_at
+        timestamp logout_at
+        string ip_address
+        text user_agent
+        string browser
+        string platform "OS"
+        string status "successful | failed"
+        string failure_reason
+        timestamp created_at
+        timestamp updated_at
+    }
 ```
 
 ---
@@ -304,3 +322,4 @@ The multi-tenant architecture implements 8 automated isolation tests verifying c
 | **Test 6** | Super Admin retains global management access | Super Admin bypasses `TenantScope` to manage all tenants and platform metrics. |
 | **Test 7** | Cross-tenant data leakage blocked in scoped queries | `TenantService::checkUserTenantMembership()` explicitly verifies company membership. |
 | **Test 8** | Tenant-aware policies reject unauthorized actions | `TenantService::validateTenantAccess()` throws a 403 `HttpException` when an invalid tenant context is invoked. |
+

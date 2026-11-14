@@ -56,6 +56,9 @@
                 <i class="fa-solid fa-crown text-warning me-2"></i>PROPERT CRUISE <span class="badge bg-danger ms-2 fs-6">SUPER ADMIN</span>
             </a>
             <div class="d-flex align-items-center gap-3">
+                <a href="/admin" class="btn btn-outline-light btn-sm rounded-pill px-3 {{ request()->is('admin') ? 'active' : '' }}"><i class="fa-solid fa-gauge-high me-1"></i> Dashboard</a>
+                <a href="/admin/users" class="btn btn-outline-light btn-sm rounded-pill px-3 {{ request()->is('admin/users*') ? 'active' : '' }}"><i class="fa-solid fa-users me-1"></i> Users</a>
+                <a href="/admin/login-history" class="btn btn-outline-light btn-sm rounded-pill px-3 {{ request()->is('admin/login-history*') ? 'active' : '' }}"><i class="fa-solid fa-clock-rotate-left me-1"></i> Audit Logins</a>
                 <a href="/" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="fa-solid fa-globe me-1"></i> Public Marketplace</a>
                 <a href="/profile" class="btn btn-outline-info btn-sm rounded-pill px-3"><i class="fa-solid fa-user me-1"></i> Profile</a>
                 <a href="/logout" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-right-from-bracket me-1"></i> Logout</a>
@@ -72,3 +75,4 @@
     @stack('scripts')
 </body>
 </html>
+

@@ -69,13 +69,28 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/users*') ? 'active' : '' }}" href="/workspace/users">
+                            <i class="fa-solid fa-users me-2"></i> Employees
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/roles*') ? 'active' : '' }}" href="/workspace/roles">
+                            <i class="fa-solid fa-shield-halved me-2"></i> Roles & Permissions
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->is('profile') ? 'active' : '' }}" href="/profile">
                             <i class="fa-solid fa-user me-2"></i> User Profile
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('settings') ? 'active' : '' }}" href="/settings">
+                        <a class="nav-link {{ request()->is('settings*') ? 'active' : '' }}" href="/settings">
                             <i class="fa-solid fa-gear me-2"></i> Account Settings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('login-history') ? 'active' : '' }}" href="/login-history">
+                            <i class="fa-solid fa-clock-rotate-left me-2"></i> Login History
                         </a>
                     </li>
                 </ul>
@@ -112,3 +127,4 @@
     @stack('scripts')
 </body>
 </html>
+
