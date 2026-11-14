@@ -111,16 +111,17 @@
             </button>
             <div class="collapse navbar-collapse" id="navMenu">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold">
-                    <li class="nav-item"><a class="nav-link text-primary active" href="#explore">Marketplace</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#societies">Lahore Societies</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#packages">B2B Agency OS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/api/v1/properties" target="_blank">API v1</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary active" href="/properties">Marketplace</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/societies">Lahore Societies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/packages">B2B Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace">Agency CRM</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin">Platform Admin</a></li>
                 </ul>
                 <div class="d-flex gap-2">
-                    <button class="btn btn-outline-secondary btn-sm px-3 fw-semibold rounded-3" onclick="alert('Demo Login Credentials:\n• Super Admin: admin@propertcruise.com / Admin@12345\n• Agency Owner: tariq@apexproperties.pk / Apex@12345')">
-                        <i class="fa-regular fa-user me-1"></i> Agency Login
-                    </button>
-                    <a href="#packages" class="btn btn-primary btn-sm px-3 fw-semibold rounded-3">
+                    <a href="/login" class="btn btn-outline-secondary btn-sm px-3 fw-semibold rounded-3">
+                        <i class="fa-regular fa-user me-1"></i> Portal Login
+                    </a>
+                    <a href="/register-agency" class="btn btn-primary btn-sm px-3 fw-semibold rounded-3">
                         Join as Agency
                     </a>
                 </div>
@@ -152,59 +153,64 @@
                 <!-- SEARCH CARD -->
                 <div class="col-lg-6">
                     <div class="search-card text-start">
-                        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
-                            <li class="nav-item">
-                                <button class="nav-link active" data-bs-toggle="pill">Buy</button>
-                            </li>
-                            <li class="nav-item">
-                                <button class="nav-link" data-bs-toggle="pill">Rent</button>
-                            </li>
-                            <li class="nav-item">
-                                <button class="nav-link" data-bs-toggle="pill">Commercial</button>
-                            </li>
-                            <li class="nav-item">
-                                <button class="nav-link" data-bs-toggle="pill">Plots</button>
-                            </li>
-                        </ul>
+                        <form action="/properties" method="GET" id="heroSearchForm">
+                            <input type="hidden" name="purpose" id="purposeInput" value="for_sale">
 
-                        <div class="row g-3">
-                            <div class="col-md-12">
-                                <label class="form-label small fw-bold text-muted">City & Society</label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-location-dot text-muted"></i></span>
-                                    <select class="form-select bg-light border-start-0" id="societySelect">
-                                        <option value="">All Lahore Locations</option>
-                                        <?php $__currentLoopData = $societies; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $soc): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                            <option value="<?php echo e($soc->id); ?>"><?php echo e($soc->name); ?></option>
-                                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                            <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link active" onclick="document.getElementById('purposeInput').value='for_sale';">Buy</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link" onclick="document.getElementById('purposeInput').value='for_rent';">Rent</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link" onclick="document.getElementById('purposeInput').value='for_sale'; document.getElementById('propTypeSelect').value='commercial_plot';">Commercial</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link" onclick="document.getElementById('purposeInput').value='for_sale'; document.getElementById('propTypeSelect').value='residential_plot';">Plots</button>
+                                </li>
+                            </ul>
+
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label small fw-bold text-muted">City & Society</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-location-dot text-muted"></i></span>
+                                        <select class="form-select bg-light border-start-0" name="location_id" id="societySelect">
+                                            <option value="">All Lahore Locations (DHA, Bahria, Gulberg...)</option>
+                                            <?php $__currentLoopData = $societies; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $soc): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                                <option value="<?php echo e($soc->id); ?>"><?php echo e($soc->name); ?></option>
+                                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Property Type</label>
+                                    <select class="form-select bg-light" name="property_type" id="propTypeSelect">
+                                        <option value="">All Property Types</option>
+                                        <option value="house">House / Villa</option>
+                                        <option value="residential_plot">Residential Plot</option>
+                                        <option value="commercial_plot">Commercial Plot</option>
+                                        <option value="flat">Flat / Apartment</option>
                                     </select>
                                 </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Size in Marla / Kanal</label>
+                                    <select class="form-select bg-light" name="size_marla">
+                                        <option value="">Any Size</option>
+                                        <option value="5">5 Marla (1,125 sq ft)</option>
+                                        <option value="10">10 Marla (2,250 sq ft)</option>
+                                        <option value="20">1 Kanal (4,500 sq ft)</option>
+                                        <option value="40">2 Kanal (9,000 sq ft)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold fs-6 shadow">
+                                        <i class="fa-solid fa-magnifying-glass me-2"></i> Explore Lahore Properties
+                                    </button>
+                                </div>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold text-muted">Property Type</label>
-                                <select class="form-select bg-light">
-                                    <option>House / Villa</option>
-                                    <option>Residential Plot</option>
-                                    <option>Commercial Plot</option>
-                                    <option>Flat / Apartment</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold text-muted">Size in Marla / Kanal</label>
-                                <select class="form-select bg-light">
-                                    <option>Any Size</option>
-                                    <option>5 Marla (1,125 sq ft)</option>
-                                    <option>10 Marla (2,250 sq ft)</option>
-                                    <option>1 Kanal (4,500 sq ft)</option>
-                                    <option>2 Kanal (9,000 sq ft)</option>
-                                </select>
-                            </div>
-                            <div class="col-12 mt-4">
-                                <button class="btn btn-primary w-100 py-3 fw-bold fs-6 shadow" onclick="window.location.href='/api/v1/properties'">
-                                    <i class="fa-solid fa-magnifying-glass me-2"></i> Explore Lahore Properties
-                                </button>
-                            </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -243,8 +249,8 @@
                     <span class="text-primary fw-bold small text-uppercase tracking-wider">Premium Listings</span>
                     <h2 class="fw-bold text-dark mb-0">Featured Properties in Lahore</h2>
                 </div>
-                <a href="/api/v1/properties" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold px-3">
-                    View All API <i class="fa-solid fa-arrow-right ms-1"></i>
+                <a href="/properties" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold px-3">
+                    View All Listings <i class="fa-solid fa-arrow-right ms-1"></i>
                 </a>
             </div>
 
@@ -253,7 +259,9 @@
                     <div class="col-md-6 col-lg-4">
                         <div class="property-card h-100 d-flex flex-column">
                             <div class="position-relative">
-                                <img src="<?php echo e($prop->media->first()?->file_url ?? 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'); ?>" class="property-img" alt="<?php echo e($prop->title); ?>">
+                                <a href="/properties/<?php echo e($prop->slug); ?>">
+                                    <img src="<?php echo e($prop->media->first()?->file_url ?? 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'); ?>" class="property-img" alt="<?php echo e($prop->title); ?>">
+                                </a>
                                 <span class="position-absolute top-0 start-0 m-3 badge-verified">
                                     <i class="fa-solid fa-circle-check me-1"></i> Verified
                                 </span>
@@ -267,7 +275,12 @@
                                     PKR <?php echo e(number_format($prop->price)); ?>
 
                                 </div>
-                                <h5 class="fw-bold text-dark line-clamp-2 mb-2"><?php echo e($prop->title); ?></h5>
+                                <h5 class="fw-bold text-dark line-clamp-2 mb-2">
+                                    <a href="/properties/<?php echo e($prop->slug); ?>" class="text-dark text-decoration-none">
+                                        <?php echo e($prop->title); ?>
+
+                                    </a>
+                                </h5>
                                 <p class="text-muted small mb-3">
                                     <i class="fa-solid fa-location-dot text-danger me-1"></i> <?php echo e($prop->location?->full_path ?? 'Lahore, Pakistan'); ?>
 
@@ -285,12 +298,12 @@
 
                                 <div class="mt-3 pt-2 d-flex justify-content-between align-items-center">
                                     <span class="small text-muted fw-semibold">
-                                        <i class="fa-solid fa-building text-primary me-1"></i> <?php echo e($prop->company?->name ?? 'Direct Owner'); ?>
+                                        <i class="fa-solid fa-building text-primary me-1"></i> <?php echo e($prop->company?->name ?? 'Apex Properties DHA'); ?>
 
                                     </span>
-                                    <button class="btn btn-sm btn-primary rounded-3 px-3" onclick="alert('Inquiry endpoint: POST /api/v1/properties/<?php echo e($prop->id); ?>/enquire')">
-                                        <i class="fa-brands fa-whatsapp me-1"></i> Contact
-                                    </button>
+                                    <a href="/properties/<?php echo e($prop->slug); ?>" class="btn btn-sm btn-primary rounded-3 px-3 fw-bold">
+                                        View Details
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -370,22 +383,24 @@
                     </div>
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h6 class="fw-bold mb-3">Popular Locations</h6>
+                    <h6 class="fw-bold mb-3">Platform Links</h6>
                     <ul class="list-unstyled small text-white-50">
-                        <li class="mb-2">DHA Phase 6</li>
-                        <li class="mb-2">DHA Phase 9 Prism</li>
-                        <li class="mb-2">Bahria Town Lahore</li>
-                        <li class="mb-2">Lake City Golf Estate</li>
-                        <li class="mb-2">Johar Town Phase 2</li>
+                        <li class="mb-2"><a href="/properties" class="text-white-50 text-decoration-none">Properties Search</a></li>
+                        <li class="mb-2"><a href="/societies" class="text-white-50 text-decoration-none">Lahore Societies</a></li>
+                        <li class="mb-2"><a href="/packages" class="text-white-50 text-decoration-none">SaaS Pricing</a></li>
+                        <li class="mb-2"><a href="/register-agency" class="text-white-50 text-decoration-none">Register Agency</a></li>
+                        <li class="mb-2"><a href="/workspace" class="text-white-50 text-decoration-none">CRM Workspace</a></li>
+                        <li class="mb-2"><a href="/admin" class="text-white-50 text-decoration-none">Admin Center</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h6 class="fw-bold mb-3">API Resources</h6>
+                    <h6 class="fw-bold mb-3">Company & Legal</h6>
                     <ul class="list-unstyled small text-white-50">
-                        <li class="mb-2"><a href="/api/v1/properties" class="text-white-50 text-decoration-none">Listings API</a></li>
-                        <li class="mb-2"><a href="/api/v1/locations/societies" class="text-white-50 text-decoration-none">Societies API</a></li>
-                        <li class="mb-2"><a href="/api/v1/packages" class="text-white-50 text-decoration-none">Packages API</a></li>
-                        <li class="mb-2"><a href="/api/v1/amenities" class="text-white-50 text-decoration-none">Amenities API</a></li>
+                        <li class="mb-2"><a href="/about" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="/contact" class="text-white-50 text-decoration-none">Contact Us</a></li>
+                        <li class="mb-2"><a href="/faq" class="text-white-50 text-decoration-none">Help & FAQs</a></li>
+                        <li class="mb-2"><a href="/terms" class="text-white-50 text-decoration-none">Terms of Service</a></li>
+                        <li class="mb-2"><a href="/terms" class="text-white-50 text-decoration-none">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4">

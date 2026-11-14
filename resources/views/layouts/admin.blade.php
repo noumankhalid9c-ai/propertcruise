@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Super Admin Control Center') — Propert Cruise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pc-navy: #0f172a;
+            --pc-navy-dark: #0b1120;
+            --pc-royal-blue: #0284c7;
+            --pc-gold: #f59e0b;
+            --pc-light-grey: #f8fafc;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--pc-navy);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .admin-sidebar {
+            background-color: var(--pc-navy-dark);
+            min-height: 100vh;
+            border-right: 1px solid #334155;
+            padding: 24px 16px;
+        }
+        .admin-sidebar .nav-link {
+            color: #94a3b8;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 10px;
+            margin-bottom: 4px;
+            transition: all 0.2s;
+        }
+        .admin-sidebar .nav-link:hover, .admin-sidebar .nav-link.active {
+            background-color: rgba(2, 132, 199, 0.15);
+            color: #38bdf8;
+        }
+        .admin-card {
+            background: #1e293b;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            padding: 24px;
+        }
+    </style>
+    @stack('styles')
+</head>
+<body>
+    <!-- TOP NAVBAR -->
+    <nav class="navbar navbar-dark border-bottom border-secondary py-3 sticky-top" style="background: var(--pc-navy-dark);">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-extrabold fs-4 text-white" href="/admin">
+                <i class="fa-solid fa-crown text-warning me-2"></i>PROPERT CRUISE <span class="badge bg-danger ms-2 fs-6">SUPER ADMIN</span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="/" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="fa-solid fa-globe me-1"></i> Public Marketplace</a>
+                <a href="/profile" class="btn btn-outline-info btn-sm rounded-pill px-3"><i class="fa-solid fa-user me-1"></i> Profile</a>
+                <a href="/logout" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-right-from-bracket me-1"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN BODY -->
+    <main>
+        @yield('content')
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
+</body>
+</html>

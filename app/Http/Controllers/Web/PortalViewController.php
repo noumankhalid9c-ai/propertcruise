@@ -258,5 +258,74 @@ class PortalViewController extends Controller
 
         return redirect('/login')->with('success', 'You have been logged out successfully.');
     }
+
+    /**
+     * User Profile View.
+     */
+    public function profile()
+    {
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+
+        return view('auth.profile');
+    }
+
+    /**
+     * Update User Profile.
+     */
+    public function updateProfile(Request $request)
+    {
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'phone' => 'nullable|string|max:50',
+            'designation' => 'nullable|string|max:100',
+        ]);
+
+        /** @var User $user */
+        $user = Auth::user();
+        $user->update($validated);
+
+        return back()->with('success', 'Profile details updated successfully.');
+    }
+
+    /**
+     * User Account Settings View.
+     */
+    public function settings()
+    {
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+
+        return view('auth.settings');
+    }
+
+    /**
+     * Update User Password.
+     */
+    public function updatePassword(Request $request)
+    {
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+
+        $request->validate([
+            'current_password' => 'required|current_password',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        /** @var User $user */
+        $user = Auth::user();
+        $user->update([
+            'password' => \Illuminate\Support\Facades\Hash::make($request->password),
+        ]);
+
+        return back()->with('success', 'Password updated successfully.');
+    }
 }
 

@@ -55,3 +55,12 @@ Route::get('/login', [PortalViewController::class, 'showLoginForm'])->name('logi
 Route::get('/admin/login', [PortalViewController::class, 'showLoginForm']);
 Route::post('/login', [PortalViewController::class, 'login']);
 Route::match(['get', 'post'], '/logout', [PortalViewController::class, 'logout'])->name('logout');
+
+// 10. User Profile & Settings
+Route::get('/profile', [PortalViewController::class, 'profile'])->name('profile');
+Route::post('/profile', [PortalViewController::class, 'updateProfile']);
+Route::get('/settings', [PortalViewController::class, 'settings'])->name('settings');
+Route::post('/settings/password', [PortalViewController::class, 'updatePassword']);
+Route::get('/suspended', function () {
+    return view('errors.suspended');
+})->name('suspended');

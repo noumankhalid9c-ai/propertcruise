@@ -74,7 +74,8 @@ class IdentifyTenant
             }
         }
 
-        $headerCompanyId = $request->header(config('tenancy.id_header_key', 'X-Company-ID'));
+        $headerCompanyId = $request->header('X-Tenant-ID')
+            ?? $request->header(config('tenancy.id_header_key', 'X-Company-ID'));
         if ($headerCompanyId) {
             $company = Company::find($headerCompanyId);
             if ($company) {

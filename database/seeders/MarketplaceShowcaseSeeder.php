@@ -185,3 +185,4 @@ class MarketplaceShowcaseSeeder extends Seeder
         }
     }
 }
+
