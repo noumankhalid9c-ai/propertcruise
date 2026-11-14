@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Enums\LocationType;
+use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Deal;
@@ -16,6 +17,7 @@ use App\Models\User;
 use App\Services\Marketplace\PropertySearchService;
 use App\Services\Tenancy\TenantProvisioningService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PortalViewController extends Controller
 {
@@ -197,6 +199,64 @@ class PortalViewController extends Controller
     public function terms()
     {
         return view('pages.terms');
+    }
+
+    /**
+     * Show Super Admin & Agency Web Login Screen.
+     */
+    public function showLoginForm()
+    {
+        if (Auth::check()) {
+            $user = Auth::user();
+            if ($user->user_type === UserType::PLATFORM || $user->roles()->where('slug', 'super_admin')->exists()) {
+                return redirect('/admin');
+            }
+            return redirect('/workspace');
+        }
+
+        return view('auth.login');
+    }
+
+    /**
+     * Handle Web Login Authentication.
+     */
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
+
+        $remember = $request->boolean('remember');
+
+        if (Auth::attempt($credentials, $remember)) {
+            $request->session()->regenerate();
+            $user = Auth::user();
+
+            if ($user->user_type === UserType::PLATFORM || $user->roles()->where('slug', 'super_admin')->exists()) {
+                return redirect()->intended('/admin');
+            }
+
+            if ($user->user_type === UserType::TENANT_STAFF) {
+                return redirect()->intended('/workspace');
+            }
+
+            return redirect()->intended('/');
+        }
+
+        return back()->with('error', 'Invalid email or password. Please verify your credentials.')->withInput($request->only('email'));
+    }
+
+    /**
+     * Handle Web Logout.
+     */
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login')->with('success', 'You have been logged out successfully.');
     }
 }
 

@@ -45,6 +45,7 @@
                 <hr class="text-white-50">
                 <div class="d-grid gap-2">
                     <a href="/properties" class="btn btn-outline-light btn-sm rounded-pill"><i class="fa-solid fa-arrow-left me-1"></i> Marketplace</a>
+                    <a href="/logout" class="btn btn-outline-danger btn-sm rounded-pill"><i class="fa-solid fa-right-from-bracket me-1"></i> Sign Out</a>
                 </div>
             </div>
 

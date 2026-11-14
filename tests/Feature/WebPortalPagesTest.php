@@ -76,12 +76,37 @@ class WebPortalPagesTest extends TestCase
             '/terms',
             '/workspace',
             '/admin',
+            '/login',
+            '/admin/login',
         ];
 
         foreach ($routes as $route) {
             $response = $this->get($route);
             $response->assertStatus(200);
         }
+    }
+
+    public function test_login_authenticates_super_admin_and_redirects_properly(): void
+    {
+        $superAdmin = User::create([
+            'name' => 'Super Admin',
+            'email' => 'admin@propertcruise.com',
+            'password' => bcrypt('Admin@12345'),
+            'user_type' => \App\Enums\UserType::PLATFORM,
+            'is_active' => true,
+        ]);
+
+        $response = $this->post('/login', [
+            'email' => 'admin@propertcruise.com',
+            'password' => 'Admin@12345',
+        ]);
+
+        $response->assertRedirect('/admin');
+        $this->assertAuthenticatedAs($superAdmin);
+
+        $logoutResponse = $this->get('/logout');
+        $logoutResponse->assertRedirect('/login');
+        $this->assertGuest();
     }
 
     public function test_agency_web_form_registration_provisions_tenant_successfully(): void

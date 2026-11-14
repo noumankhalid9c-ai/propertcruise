@@ -118,8 +118,8 @@
                     <li class="nav-item"><a class="nav-link" href="/admin">Platform Admin</a></li>
                 </ul>
                 <div class="d-flex gap-2">
-                    <a href="/workspace" class="btn btn-outline-secondary btn-sm px-3 fw-semibold rounded-3">
-                        <i class="fa-regular fa-user me-1"></i> Agency Login
+                    <a href="/login" class="btn btn-outline-secondary btn-sm px-3 fw-semibold rounded-3">
+                        <i class="fa-regular fa-user me-1"></i> Portal Login
                     </a>
                     <a href="/register-agency" class="btn btn-primary btn-sm px-3 fw-semibold rounded-3">
                         Join as Agency

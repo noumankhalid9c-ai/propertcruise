@@ -49,3 +49,9 @@ Route::get('/about', [PortalViewController::class, 'about']);
 Route::get('/contact', [PortalViewController::class, 'contact']);
 Route::get('/faq', [PortalViewController::class, 'faq']);
 Route::get('/terms', [PortalViewController::class, 'terms']);
+
+// 9. Web Authentication (Admin & Agency Portal Login/Logout)
+Route::get('/login', [PortalViewController::class, 'showLoginForm'])->name('login');
+Route::get('/admin/login', [PortalViewController::class, 'showLoginForm']);
+Route::post('/login', [PortalViewController::class, 'login']);
+Route::match(['get', 'post'], '/logout', [PortalViewController::class, 'logout'])->name('logout');

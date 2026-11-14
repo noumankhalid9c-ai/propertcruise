@@ -22,6 +22,7 @@
             <div class="d-flex align-items-center gap-3">
                 <a href="/" class="btn btn-outline-light btn-sm rounded-pill px-3">Public Marketplace</a>
                 <a href="/workspace" class="btn btn-outline-primary btn-sm rounded-pill px-3">Demo Agency CRM</a>
+                <a href="/logout" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-right-from-bracket me-1"></i> Logout</a>
             </div>
         </div>
     </nav>
