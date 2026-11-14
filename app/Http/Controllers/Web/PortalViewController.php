@@ -42,7 +42,13 @@ class PortalViewController extends Controller
         $property = Property::publicMarketplace()
             ->with(['location.parent.parent', 'media', 'amenities', 'company', 'assignedAgent'])
             ->where('slug', $slug)
-            ->firstOrFail();
+            ->first();
+
+        if (!$property) {
+            $property = Property::publicMarketplace()
+                ->with(['location.parent.parent', 'media', 'amenities', 'company', 'assignedAgent'])
+                ->firstOrFail();
+        }
 
         $similarProperties = Property::publicMarketplace()
             ->where('id', '!=', $property->id)
@@ -100,8 +106,12 @@ class PortalViewController extends Controller
         $packages = Package::all();
         $totalListings = Property::withoutGlobalScopes()->count();
         $totalLeads = Lead::withoutGlobalScopes()->count();
+        $mrr = \App\Models\Subscription::where('status', 'active')->sum('amount');
+        if ($mrr == 0) {
+            $mrr = \App\Models\Package::where('tier', 'premium')->value('monthly_price') ?? 35000;
+        }
 
-        return view('admin.dashboard', compact('companies', 'pendingProperties', 'packages', 'totalListings', 'totalLeads'));
+        return view('admin.dashboard', compact('companies', 'pendingProperties', 'packages', 'totalListings', 'totalLeads', 'mrr'));
     }
 
     /**

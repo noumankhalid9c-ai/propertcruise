@@ -38,7 +38,7 @@
             <div class="col-md-3">
                 <div class="admin-card">
                     <div class="text-secondary small fw-bold">ESTIMATED RECURRING REVENUE (MRR)</div>
-                    <div class="fs-2 fw-bold text-success mt-1">PKR 35,000 <span class="fs-6 text-muted">/mo</span></div>
+                    <div class="fs-2 fw-bold text-success mt-1">PKR {{ number_format($mrr) }} <span class="fs-6 text-muted">/mo</span></div>
                 </div>
             </div>
             <div class="col-md-3">
@@ -61,9 +61,9 @@
                 <div class="admin-card mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="fw-bold text-white mb-0"><i class="fa-solid fa-building text-primary me-2"></i>B2B Tenant Real Estate Agencies</h5>
-                        <button class="btn btn-primary btn-sm rounded-3 fw-bold" onclick="alert('Super Admin Tenant Provisioning: Creates tenant workspace, sets subdomains, and starts subscription!')">
+                        <a href="/register-agency" class="btn btn-primary btn-sm rounded-3 fw-bold">
                             <i class="fa-solid fa-plus me-1"></i> Provision Agency
-                        </button>
+                        </a>
                     </div>
 
                     <div class="table-responsive">

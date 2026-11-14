@@ -153,59 +153,64 @@
                 <!-- SEARCH CARD -->
                 <div class="col-lg-6">
                     <div class="search-card text-start">
-                        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
-                            <li class="nav-item">
-                                <button class="nav-link active" data-bs-toggle="pill">Buy</button>
-                            </li>
-                            <li class="nav-item">
-                                <button class="nav-link" data-bs-toggle="pill">Rent</button>
-                            </li>
-                            <li class="nav-item">
-                                <button class="nav-link" data-bs-toggle="pill">Commercial</button>
-                            </li>
-                            <li class="nav-item">
-                                <button class="nav-link" data-bs-toggle="pill">Plots</button>
-                            </li>
-                        </ul>
+                        <form action="/properties" method="GET" id="heroSearchForm">
+                            <input type="hidden" name="purpose" id="purposeInput" value="for_sale">
 
-                        <div class="row g-3">
-                            <div class="col-md-12">
-                                <label class="form-label small fw-bold text-muted">City & Society</label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-location-dot text-muted"></i></span>
-                                    <select class="form-select bg-light border-start-0" id="societySelect">
-                                        <option value="">All Lahore Locations</option>
-                                        @foreach($societies as $soc)
-                                            <option value="{{ $soc->id }}">{{ $soc->name }}</option>
-                                        @endforeach
+                            <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link active" onclick="document.getElementById('purposeInput').value='for_sale';">Buy</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link" onclick="document.getElementById('purposeInput').value='for_rent';">Rent</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link" onclick="document.getElementById('purposeInput').value='for_sale'; document.getElementById('propTypeSelect').value='commercial_plot';">Commercial</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link" onclick="document.getElementById('purposeInput').value='for_sale'; document.getElementById('propTypeSelect').value='residential_plot';">Plots</button>
+                                </li>
+                            </ul>
+
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label small fw-bold text-muted">City & Society</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-location-dot text-muted"></i></span>
+                                        <select class="form-select bg-light border-start-0" name="location_id" id="societySelect">
+                                            <option value="">All Lahore Locations (DHA, Bahria, Gulberg...)</option>
+                                            @foreach($societies as $soc)
+                                                <option value="{{ $soc->id }}">{{ $soc->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Property Type</label>
+                                    <select class="form-select bg-light" name="property_type" id="propTypeSelect">
+                                        <option value="">All Property Types</option>
+                                        <option value="house">House / Villa</option>
+                                        <option value="residential_plot">Residential Plot</option>
+                                        <option value="commercial_plot">Commercial Plot</option>
+                                        <option value="flat">Flat / Apartment</option>
                                     </select>
                                 </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Size in Marla / Kanal</label>
+                                    <select class="form-select bg-light" name="size_marla">
+                                        <option value="">Any Size</option>
+                                        <option value="5">5 Marla (1,125 sq ft)</option>
+                                        <option value="10">10 Marla (2,250 sq ft)</option>
+                                        <option value="20">1 Kanal (4,500 sq ft)</option>
+                                        <option value="40">2 Kanal (9,000 sq ft)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold fs-6 shadow">
+                                        <i class="fa-solid fa-magnifying-glass me-2"></i> Explore Lahore Properties
+                                    </button>
+                                </div>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold text-muted">Property Type</label>
-                                <select class="form-select bg-light">
-                                    <option>House / Villa</option>
-                                    <option>Residential Plot</option>
-                                    <option>Commercial Plot</option>
-                                    <option>Flat / Apartment</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold text-muted">Size in Marla / Kanal</label>
-                                <select class="form-select bg-light">
-                                    <option>Any Size</option>
-                                    <option>5 Marla (1,125 sq ft)</option>
-                                    <option>10 Marla (2,250 sq ft)</option>
-                                    <option>1 Kanal (4,500 sq ft)</option>
-                                    <option>2 Kanal (9,000 sq ft)</option>
-                                </select>
-                            </div>
-                            <div class="col-12 mt-4">
-                                <button class="btn btn-primary w-100 py-3 fw-bold fs-6 shadow" onclick="window.location.href='/api/v1/properties'">
-                                    <i class="fa-solid fa-magnifying-glass me-2"></i> Explore Lahore Properties
-                                </button>
-                            </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -244,8 +249,8 @@
                     <span class="text-primary fw-bold small text-uppercase tracking-wider">Premium Listings</span>
                     <h2 class="fw-bold text-dark mb-0">Featured Properties in Lahore</h2>
                 </div>
-                <a href="/api/v1/properties" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold px-3">
-                    View All API <i class="fa-solid fa-arrow-right ms-1"></i>
+                <a href="/properties" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold px-3">
+                    View All Listings <i class="fa-solid fa-arrow-right ms-1"></i>
                 </a>
             </div>
 
@@ -254,7 +259,9 @@
                     <div class="col-md-6 col-lg-4">
                         <div class="property-card h-100 d-flex flex-column">
                             <div class="position-relative">
-                                <img src="{{ $prop->media->first()?->file_url ?? 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80' }}" class="property-img" alt="{{ $prop->title }}">
+                                <a href="/properties/{{ $prop->slug }}">
+                                    <img src="{{ $prop->media->first()?->file_url ?? 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80' }}" class="property-img" alt="{{ $prop->title }}">
+                                </a>
                                 <span class="position-absolute top-0 start-0 m-3 badge-verified">
                                     <i class="fa-solid fa-circle-check me-1"></i> Verified
                                 </span>
@@ -266,7 +273,11 @@
                                 <div class="fs-4 fw-extrabold text-primary mb-1">
                                     PKR {{ number_format($prop->price) }}
                                 </div>
-                                <h5 class="fw-bold text-dark line-clamp-2 mb-2">{{ $prop->title }}</h5>
+                                <h5 class="fw-bold text-dark line-clamp-2 mb-2">
+                                    <a href="/properties/{{ $prop->slug }}" class="text-dark text-decoration-none">
+                                        {{ $prop->title }}
+                                    </a>
+                                </h5>
                                 <p class="text-muted small mb-3">
                                     <i class="fa-solid fa-location-dot text-danger me-1"></i> {{ $prop->location?->full_path ?? 'Lahore, Pakistan' }}
                                 </p>
@@ -283,11 +294,11 @@
 
                                 <div class="mt-3 pt-2 d-flex justify-content-between align-items-center">
                                     <span class="small text-muted fw-semibold">
-                                        <i class="fa-solid fa-building text-primary me-1"></i> {{ $prop->company?->name ?? 'Direct Owner' }}
+                                        <i class="fa-solid fa-building text-primary me-1"></i> {{ $prop->company?->name ?? 'Apex Properties DHA' }}
                                     </span>
-                                    <button class="btn btn-sm btn-primary rounded-3 px-3" onclick="alert('Inquiry endpoint: POST /api/v1/properties/{{ $prop->id }}/enquire')">
-                                        <i class="fa-brands fa-whatsapp me-1"></i> Contact
-                                    </button>
+                                    <a href="/properties/{{ $prop->slug }}" class="btn btn-sm btn-primary rounded-3 px-3 fw-bold">
+                                        View Details
+                                    </a>
                                 </div>
                             </div>
                         </div>
