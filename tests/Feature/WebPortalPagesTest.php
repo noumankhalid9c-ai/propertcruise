@@ -117,3 +117,4 @@ class WebPortalPagesTest extends TestCase
         ]);
     }
 }
+

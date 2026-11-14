@@ -71,17 +71,15 @@ class QuotaManager
         }
 
         $startOfMonth = now()->startOfMonth()->toDateString();
-        $usage = SubscriptionUsage::firstOrCreate(
-            [
-                'company_id' => $company->id,
-                'subscription_id' => $subscription->id,
-                'metric_key' => 'monthly_leads',
-                'period_start' => $startOfMonth,
-            ],
-            ['current_value' => 0]
-        );
+        $usage = SubscriptionUsage::where('company_id', $company->id)
+            ->where('subscription_id', $subscription->id)
+            ->where('metric_key', 'monthly_leads')
+            ->whereDate('period_start', $startOfMonth)
+            ->first();
 
-        if ($package->monthly_leads_limit > 0 && $usage->current_value >= $package->monthly_leads_limit) {
+        $currentValue = $usage ? $usage->current_value : 0;
+
+        if ($package->monthly_leads_limit > 0 && $currentValue >= $package->monthly_leads_limit) {
             if ($throw) {
                 throw new QuotaExceededException('monthly allocated leads', $package->monthly_leads_limit);
             }
@@ -100,15 +98,24 @@ class QuotaManager
         if (!$subscription) return;
 
         $startOfMonth = now()->startOfMonth()->toDateString();
-        SubscriptionUsage::updateOrCreate(
-            [
+        $usage = SubscriptionUsage::where('company_id', $company->id)
+            ->where('subscription_id', $subscription->id)
+            ->where('metric_key', 'monthly_leads')
+            ->whereDate('period_start', $startOfMonth)
+            ->first();
+
+        if ($usage) {
+            $usage->increment('current_value');
+        } else {
+            SubscriptionUsage::create([
                 'company_id' => $company->id,
                 'subscription_id' => $subscription->id,
                 'metric_key' => 'monthly_leads',
                 'period_start' => $startOfMonth,
-            ],
-            ['period_end' => now()->endOfMonth()->toDateString()]
-        )->increment('current_value');
+                'period_end' => now()->endOfMonth()->toDateString(),
+                'current_value' => 1,
+            ]);
+        }
     }
 
     /**

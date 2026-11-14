@@ -100,5 +100,78 @@ class ReportingService
             'agent_leaderboard' => $agentScorecards,
         ];
     }
+
+    /**
+     * Export Leads to CSV string.
+     */
+    public function exportLeadsCsv(Company $company, ?string $startDate = null, ?string $endDate = null): string
+    {
+        $query = Lead::where('company_id', $company->id)->with(['assignedAgent', 'pipelineStage']);
+
+        if ($startDate && $endDate) {
+            $query->whereBetween('created_at', ["{$startDate} 00:00:00", "{$endDate} 23:59:59"]);
+        }
+
+        $leads = $query->latest()->get();
+
+        $output = fopen('php://temp', 'r+');
+        fputcsv($output, ['Lead ID', 'Customer Name', 'Phone', 'WhatsApp', 'Email', 'Budget PKR', 'Preferred Location', 'Stage', 'Assigned Agent', 'Created At']);
+
+        foreach ($leads as $lead) {
+            fputcsv($output, [
+                $lead->id,
+                $lead->customer_name,
+                $lead->phone,
+                $lead->whatsapp ?? '',
+                $lead->email ?? '',
+                $lead->budget_max ? number_format($lead->budget_max) : '',
+                $lead->preferred_location ?? '',
+                $lead->pipelineStage?->name ?? ($lead->status?->value ?? (string)$lead->status),
+                $lead->assignedAgent?->name ?? 'Unassigned',
+                $lead->created_at->format('Y-m-d H:i:s'),
+            ]);
+        }
+
+        rewind($output);
+        $csv = stream_get_contents($output);
+        fclose($output);
+
+        return $csv;
+    }
+
+    /**
+     * Export Financial Transactions to CSV string.
+     */
+    public function exportFinancialsCsv(Company $company, ?string $startDate = null, ?string $endDate = null): string
+    {
+        $query = FinancialTransaction::where('company_id', $company->id)->with(['account', 'category']);
+
+        if ($startDate && $endDate) {
+            $query->whereBetween('transaction_date', [$startDate, $endDate]);
+        }
+
+        $txns = $query->latest('transaction_date')->get();
+
+        $output = fopen('php://temp', 'r+');
+        fputcsv($output, ['Ref Number', 'Date', 'Type', 'Category', 'Account', 'Amount PKR', 'Description']);
+
+        foreach ($txns as $tx) {
+            fputcsv($output, [
+                $tx->reference_number,
+                $tx->transaction_date,
+                strtoupper($tx->type),
+                $tx->category?->name ?? 'Uncategorized',
+                $tx->account?->name ?? 'General',
+                number_format($tx->amount, 2),
+                $tx->description ?? '',
+            ]);
+        }
+
+        rewind($output);
+        $csv = stream_get_contents($output);
+        fclose($output);
+
+        return $csv;
+    }
 }
 

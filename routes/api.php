@@ -92,6 +92,7 @@ Route::prefix('v1')->group(function () {
 
             // Companies (Tenants) Administration
             Route::get('companies', [CompanyManagementController::class, 'index']);
+            Route::post('companies', [CompanyManagementController::class, 'store']);
             Route::get('companies/{id}', [CompanyManagementController::class, 'show']);
             Route::post('companies/{id}/suspend', [CompanyManagementController::class, 'suspend']);
             Route::post('companies/{id}/reactivate', [CompanyManagementController::class, 'reactivate']);
@@ -126,6 +127,9 @@ Route::prefix('v1')->group(function () {
         ->group(function () {
             // Agency Operating Dashboard & Quotas
             Route::get('dashboard', [WorkspaceDashboardController::class, 'index']);
+            Route::get('reports/kpis', [WorkspaceDashboardController::class, 'kpis']);
+            Route::get('reports/export/leads', [WorkspaceDashboardController::class, 'exportLeads']);
+            Route::get('reports/export/financials', [WorkspaceDashboardController::class, 'exportFinancials']);
 
             // Agency Profile & Branding Settings
             Route::get('settings', [CompanySettingsController::class, 'show']);

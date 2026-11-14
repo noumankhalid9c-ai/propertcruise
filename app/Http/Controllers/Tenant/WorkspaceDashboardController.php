@@ -8,8 +8,11 @@ use App\Models\PipelineStage;
 use App\Models\Property;
 use App\Models\SubscriptionUsage;
 use App\Models\User;
+use App\Services\Analytics\ReportingService;
 use App\Services\Tenancy\TenantContext;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class WorkspaceDashboardController extends Controller
 {
@@ -86,6 +89,48 @@ class WorkspaceDashboardController extends Controller
                 'total_staff' => $currentStaffCount,
             ],
         ], 'Workspace dashboard retrieved.');
+    }
+
+    /**
+     * Get Executive KPIs & Agent Leaderboards.
+     */
+    public function kpis(Request $request, ReportingService $reportingService): JsonResponse
+    {
+        $company = $this->tenantContext->getTenant();
+        $startDate = $request->query('start_date');
+        $endDate = $request->query('end_date');
+
+        $kpis = $reportingService->getAgencyKpis($company, $startDate, $endDate);
+
+        return $this->success($kpis, 'Agency performance KPIs retrieved.');
+    }
+
+    /**
+     * Export Leads to CSV.
+     */
+    public function exportLeads(Request $request, ReportingService $reportingService): Response
+    {
+        $company = $this->tenantContext->getTenant();
+        $csv = $reportingService->exportLeadsCsv($company, $request->query('start_date'), $request->query('end_date'));
+
+        return response($csv, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"leads-{$company->slug}-" . date('Y-m-d') . ".csv\"",
+        ]);
+    }
+
+    /**
+     * Export Financial Transactions to CSV.
+     */
+    public function exportFinancials(Request $request, ReportingService $reportingService): Response
+    {
+        $company = $this->tenantContext->getTenant();
+        $csv = $reportingService->exportFinancialsCsv($company, $request->query('start_date'), $request->query('end_date'));
+
+        return response($csv, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"transactions-{$company->slug}-" . date('Y-m-d') . ".csv\"",
+        ]);
     }
 }
 
