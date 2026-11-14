@@ -132,3 +132,4 @@ class UserWebController extends Controller
         return view('admin.users.login-history', compact('histories'));
     }
 }
+

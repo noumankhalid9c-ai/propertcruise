@@ -535,3 +535,4 @@ class AuthenticationAndRoleManagementTest extends TestCase
         $this->assertDatabaseHas('roles', ['id' => $role->id]);
     }
 }
+

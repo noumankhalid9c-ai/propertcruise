@@ -51,7 +51,18 @@ class Property extends Model
         'is_featured',
         'is_verified',
         'verified_at',
+        'verified_by_user_id',
+        'published_at',
+        'submitted_at',
+        'duplicate_of_property_id',
+        'is_duplicate_dismissed',
+        'duplicate_similarity_score',
+        'phone_verified_at',
+        'rejection_reason',
+        'rejection_notes',
+        'internal_notes',
         'expires_at',
+        'expiry_notified_at',
         'features',
         'specifications',
     ];
@@ -71,8 +82,14 @@ class Property extends Model
         'is_public' => 'boolean',
         'is_featured' => 'boolean',
         'is_verified' => 'boolean',
+        'is_duplicate_dismissed' => 'boolean',
+        'duplicate_similarity_score' => 'integer',
         'verified_at' => 'datetime',
+        'published_at' => 'datetime',
+        'submitted_at' => 'datetime',
+        'phone_verified_at' => 'datetime',
         'expires_at' => 'datetime',
+        'expiry_notified_at' => 'datetime',
         'features' => 'array',
         'specifications' => 'array',
     ];
@@ -105,6 +122,21 @@ class Property extends Model
     public function assignedAgent(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_agent_id');
+    }
+
+    public function verifiedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'verified_by_user_id');
+    }
+
+    public function duplicateOf(): BelongsTo
+    {
+        return $this->belongsTo(Property::class, 'duplicate_of_property_id');
+    }
+
+    public function duplicates(): HasMany
+    {
+        return $this->hasMany(Property::class, 'duplicate_of_property_id');
     }
 
     public function location(): BelongsTo
@@ -148,20 +180,119 @@ class Property extends Model
     }
 
     /**
-     * Scope for public marketplace query (bypasses tenant scope to show all approved public listings).
+     * Scope for public marketplace query (bypasses tenant scope to show all approved/published public listings).
      */
     public function scopePublicMarketplace(Builder $query): Builder
     {
         return $query->withoutGlobalScope(TenantScope::class)
             ->where('is_public', true)
-            ->where('moderation_status', ModerationStatus::APPROVED->value)
-            ->where('status', PropertyStatus::AVAILABLE->value);
+            ->whereIn('moderation_status', [ModerationStatus::APPROVED->value, ModerationStatus::PUBLISHED->value])
+            ->where('status', PropertyStatus::AVAILABLE->value)
+            ->where(function (Builder $sub) {
+                $sub->whereNull('expires_at')
+                    ->orWhere('expires_at', '>', now());
+            });
     }
 
     public function scopePendingModeration(Builder $query): Builder
     {
         return $query->withoutGlobalScope(TenantScope::class)
-            ->where('moderation_status', ModerationStatus::PENDING->value);
+            ->whereIn('moderation_status', [ModerationStatus::PENDING->value, ModerationStatus::PENDING_APPROVAL->value]);
+    }
+
+    public function scopeDraft(Builder $query): Builder
+    {
+        return $query->where('moderation_status', ModerationStatus::DRAFT->value);
+    }
+
+    public function scopeApproved(Builder $query): Builder
+    {
+        return $query->where('moderation_status', ModerationStatus::APPROVED->value);
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('moderation_status', ModerationStatus::PUBLISHED->value);
+    }
+
+    public function scopeRejected(Builder $query): Builder
+    {
+        return $query->where('moderation_status', ModerationStatus::REJECTED->value);
+    }
+
+    public function scopeExpired(Builder $query): Builder
+    {
+        return $query->where(function (Builder $q) {
+            $q->where('moderation_status', ModerationStatus::EXPIRED->value)
+              ->orWhere(function (Builder $sub) {
+                  $sub->whereNotNull('expires_at')
+                      ->where('expires_at', '<=', now());
+              });
+        });
+    }
+
+    public function scopeArchived(Builder $query): Builder
+    {
+        return $query->where('moderation_status', ModerationStatus::ARCHIVED->value);
+    }
+
+    public function isDraft(): bool
+    {
+        return $this->moderation_status === ModerationStatus::DRAFT;
+    }
+
+    public function isPending(): bool
+    {
+        return $this->moderation_status?->isPending() ?? false;
+    }
+
+    public function isApproved(): bool
+    {
+        return $this->moderation_status === ModerationStatus::APPROVED;
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->moderation_status === ModerationStatus::PUBLISHED;
+    }
+
+    public function isRejected(): bool
+    {
+        return $this->moderation_status === ModerationStatus::REJECTED;
+    }
+
+    public function isExpired(): bool
+    {
+        if ($this->moderation_status === ModerationStatus::EXPIRED) {
+            return true;
+        }
+
+        return $this->expires_at && $this->expires_at->isPast();
+    }
+
+    public function isArchived(): bool
+    {
+        return $this->moderation_status === ModerationStatus::ARCHIVED;
+    }
+
+    public function isPropertyVerified(): bool
+    {
+        return (bool)$this->is_verified;
+    }
+
+    public function isPhoneVerified(): bool
+    {
+        return !is_null($this->phone_verified_at) || (bool)($this->creator?->phone_verified_at);
+    }
+
+    public function isEmailVerified(): bool
+    {
+        return (bool)($this->creator?->hasVerifiedEmail());
+    }
+
+    public function isAgencyVerified(): bool
+    {
+        return (bool)($this->company?->isAgencyVerified());
     }
 
     /**
@@ -174,11 +305,10 @@ class Property extends Model
 
         $locName = $this->location?->full_path ?? 'Lahore, Pakistan';
         $formattedPrice = number_format($this->price) . ' ' . $this->currency;
-        $title = "{$this->size} {$this->size_unit->value} {$this->property_type} for {$this->purpose->value} in {$locName}";
 
         return [
             'meta_title' => "{$this->title} - {$formattedPrice} | Propert Cruise",
-            'meta_description' => Str::limit($this->description ?? "Explore this {$this->size} {$this->size_unit->value} property in {$locName}. Verified on Propert Cruise.", 160),
+            'meta_description' => Str::limit($this->description ?? "Explore this {$this->size} {$this->size_unit?->value} property in {$locName}. Verified on Propert Cruise.", 160),
             'canonical_url' => url("/properties/{$this->slug}"),
             'og_image' => $primaryImg,
             'og_type' => 'website',

@@ -313,3 +313,4 @@ class UserWebController extends Controller
         return view('tenant.users.login-history', compact('user', 'history', 'tenant'));
     }
 }
+

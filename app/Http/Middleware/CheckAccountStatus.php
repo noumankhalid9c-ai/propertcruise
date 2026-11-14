@@ -55,3 +55,4 @@ class CheckAccountStatus
         return $next($request);
     }
 }
+

@@ -27,6 +27,7 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
+        'phone_verified_at',
         'whatsapp',
         'employee_id',
         'designation',
@@ -52,6 +53,7 @@ class User extends Authenticatable
     protected $casts = [
         'user_type' => UserType::class,
         'email_verified_at' => 'datetime',
+        'phone_verified_at' => 'datetime',
         'last_login_at' => 'datetime',
         'joining_date' => 'date',
         'is_active' => 'boolean',
@@ -138,6 +140,16 @@ class User extends Authenticatable
         }
 
         $this->roles()->syncWithoutDetaching([$role->id]);
+    }
+
+    public function isPhoneVerified(): bool
+    {
+        return !is_null($this->phone_verified_at);
+    }
+
+    public function markPhoneAsVerified(): bool
+    {
+        return $this->update(['phone_verified_at' => now()]);
     }
 
     public function loginHistories(): HasMany

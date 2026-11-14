@@ -146,3 +146,4 @@ if (!auth()->user()->hasPermission('deals.approve')) {
     abort(403, 'You are not authorized to approve transaction contracts.');
 }
 ```
+

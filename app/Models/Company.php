@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\SubscriptionStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -15,25 +16,44 @@ class Company extends Model
 
     protected $fillable = [
         'name',
+        'registered_business_name',
+        'business_registration_number',
         'slug',
         'email',
         'phone',
         'whatsapp',
+        'website',
+        'representative_name',
         'address',
         'city',
         'logo_url',
         'primary_color',
         'is_active',
         'is_verified',
+        'verification_status',
+        'verification_notes',
+        'verification_documents',
         'verified_at',
+        'verified_by_user_id',
         'status',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
         'is_verified' => 'boolean',
+        'verification_documents' => 'array',
         'verified_at' => 'datetime',
     ];
+
+    public function verifiedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'verified_by_user_id');
+    }
+
+    public function isAgencyVerified(): bool
+    {
+        return $this->is_verified && $this->verification_status === 'verified';
+    }
 
     public function domains(): HasMany
     {
@@ -102,4 +122,3 @@ class Company extends Model
         return $sub ? $sub->status === SubscriptionStatus::SUSPENDED->value : false;
     }
 }
-

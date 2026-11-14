@@ -4,14 +4,17 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\TenantRegistrationController;
 use App\Http\Controllers\Public\AmenityController;
 use App\Http\Controllers\Public\LocationLookupController;
+use App\Http\Controllers\Public\PhoneVerificationController;
 use App\Http\Controllers\Public\PublicListingController;
 use App\Http\Controllers\Public\UserPreferenceController;
+use App\Http\Controllers\SuperAdmin\AgencyVerificationController as SuperAdminAgencyVerificationController;
 use App\Http\Controllers\SuperAdmin\CompanyManagementController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
 use App\Http\Controllers\SuperAdmin\DisputeResolutionController;
 use App\Http\Controllers\SuperAdmin\LocationDirectoryController;
 use App\Http\Controllers\SuperAdmin\PackageManagementController;
 use App\Http\Controllers\SuperAdmin\PropertyModerationController;
+use App\Http\Controllers\Tenant\AgencyVerificationController as TenantAgencyVerificationController;
 use App\Http\Controllers\Tenant\CompanySettingsController;
 use App\Http\Controllers\Tenant\DealController;
 use App\Http\Controllers\Tenant\FinanceController;
@@ -38,6 +41,12 @@ Route::prefix('v1')->group(function () {
     Route::prefix('auth')->group(function () {
         Route::post('login', [AuthController::class, 'login']);
         Route::post('register-company', [TenantRegistrationController::class, 'register']);
+    });
+
+    // Phone OTP Verification
+    Route::prefix('phone')->group(function () {
+        Route::post('send-otp', [PhoneVerificationController::class, 'sendOtp']);
+        Route::post('verify-otp', [PhoneVerificationController::class, 'verifyOtp']);
     });
 
     // Public packages pricing
@@ -100,10 +109,22 @@ Route::prefix('v1')->group(function () {
 
             // Property Moderation & Fraud Prevention Queue
             Route::prefix('moderation')->group(function () {
+                Route::get('stats', [PropertyModerationController::class, 'stats']);
+                Route::get('/', [PropertyModerationController::class, 'index']);
                 Route::get('pending', [PropertyModerationController::class, 'pending']);
+                Route::get('{id}', [PropertyModerationController::class, 'show']);
                 Route::post('{id}', [PropertyModerationController::class, 'moderate']);
                 Route::get('reports', [PropertyModerationController::class, 'reports']);
                 Route::post('reports/{id}/resolve', [PropertyModerationController::class, 'resolveReport']);
+            });
+
+            // Agency Business Verification Queue
+            Route::prefix('agencies')->group(function () {
+                Route::get('verification', [SuperAdminAgencyVerificationController::class, 'index']);
+                Route::get('{id}/verification', [SuperAdminAgencyVerificationController::class, 'show']);
+                Route::post('{id}/verify', [SuperAdminAgencyVerificationController::class, 'verify']);
+                Route::post('{id}/reject', [SuperAdminAgencyVerificationController::class, 'reject']);
+                Route::post('{id}/suspend', [SuperAdminAgencyVerificationController::class, 'suspend']);
             });
 
             // Lead Dispute Review Queue
@@ -139,7 +160,17 @@ Route::prefix('v1')->group(function () {
             Route::apiResource('staff', StaffManagementController::class);
 
             // B2B Property Inventory (Enforces Package Listing Limit)
+            Route::post('properties/draft', [TenantPropertyController::class, 'saveDraft']);
+            Route::post('properties/{id}/submit-draft', [TenantPropertyController::class, 'submitDraft']);
+            Route::post('properties/{id}/resubmit', [TenantPropertyController::class, 'resubmit']);
+            Route::post('properties/{id}/archive', [TenantPropertyController::class, 'archive']);
             Route::apiResource('properties', TenantPropertyController::class);
+
+            // Agency Business Verification
+            Route::prefix('agency/verification')->group(function () {
+                Route::get('/', [TenantAgencyVerificationController::class, 'status']);
+                Route::post('/', [TenantAgencyVerificationController::class, 'submit']);
+            });
 
             // CRM Leads & Kanban Sales Pipeline
             Route::prefix('crm')->group(function () {

@@ -2,6 +2,7 @@
 
 use App\Enums\LocationType;
 use App\Http\Controllers\Auth\WebAuthController;
+use App\Http\Controllers\SuperAdmin\ModerationWebController;
 use App\Http\Controllers\SuperAdmin\UserWebController as SuperAdminUserWebController;
 use App\Http\Controllers\Tenant\RoleWebController as TenantRoleWebController;
 use App\Http\Controllers\Tenant\UserWebController as TenantUserWebController;
@@ -31,6 +32,7 @@ Route::get('/', function () {
 // 2. Public Marketplace Search & Single Details
 Route::get('/properties', [PortalViewController::class, 'properties']);
 Route::get('/properties/{slug}', [PortalViewController::class, 'propertyDetail']);
+Route::post('/properties/{id}/report', [PortalViewController::class, 'submitPropertyReport']);
 
 // 3. Lahore Housing Societies & Locations Directory
 Route::get('/societies', [PortalViewController::class, 'societies']);
@@ -125,4 +127,22 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
     });
 
     Route::get('/login-history', [SuperAdminUserWebController::class, 'loginHistory'])->name('admin.login_history');
+
+    // Property Moderation
+    Route::prefix('moderation')->group(function () {
+        Route::get('/', [ModerationWebController::class, 'index'])->name('admin.moderation.index');
+        Route::get('/reports', [ModerationWebController::class, 'reports'])->name('admin.moderation.reports');
+        Route::post('/reports/{id}/resolve', [ModerationWebController::class, 'resolveReport'])->name('admin.moderation.reports.resolve');
+        Route::get('/{id}', [ModerationWebController::class, 'show'])->name('admin.moderation.show');
+        Route::post('/{id}', [ModerationWebController::class, 'moderate'])->name('admin.moderation.action');
+    });
+
+    // Agency Verification
+    Route::prefix('agencies/verification')->group(function () {
+        Route::get('/', [ModerationWebController::class, 'agencies'])->name('admin.agencies.index');
+        Route::get('/{id}', [ModerationWebController::class, 'agencyShow'])->name('admin.agencies.show');
+        Route::post('/{id}/verify', [ModerationWebController::class, 'agencyVerify'])->name('admin.agencies.verify');
+        Route::post('/{id}/reject', [ModerationWebController::class, 'agencyReject'])->name('admin.agencies.reject');
+        Route::post('/{id}/suspend', [ModerationWebController::class, 'agencySuspend'])->name('admin.agencies.suspend');
+    });
 });

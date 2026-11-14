@@ -155,3 +155,4 @@ $admin = \App\Models\User::withoutGlobalScopes()->create([
 $role = \App\Models\Role::where('slug', 'super_admin')->first();
 $admin->roles()->attach($role->id);
 ```
+

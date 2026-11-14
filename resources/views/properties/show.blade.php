@@ -40,9 +40,11 @@
         <!-- TITLE & PRICE HEADER -->
         <div class="d-flex flex-wrap justify-content-between align-items-start mb-4">
             <div>
-                <span class="badge bg-success px-3 py-1 rounded-pill mb-2">
-                    <i class="fa-solid fa-check-circle me-1"></i> VERIFIED BY PROPERT CRUISE
-                </span>
+                @if($property->isPropertyVerified())
+                    <span class="badge bg-success px-3 py-1 rounded-pill mb-2">
+                        <i class="fa-solid fa-certificate me-1"></i> VERIFIED PROPERTY
+                    </span>
+                @endif
                 <span class="badge bg-secondary px-3 py-1 rounded-pill mb-2">
                     CODE: {{ $property->unique_code }}
                 </span>
@@ -125,7 +127,11 @@
                         <div>
                             <h6 class="fw-bold mb-0">{{ $property->assignedAgent?->name ?? 'Malik Tariq' }}</h6>
                             <span class="text-muted small">{{ $property->company?->name ?? 'Apex Properties DHA' }}</span>
-                            <div class="text-success small fw-semibold"><i class="fa-solid fa-circle me-1" style="font-size: 0.6rem;"></i> Verified Real Estate Agency</div>
+                            @if($property->isAgencyVerified())
+                                <div class="text-success small fw-semibold"><i class="fa-solid fa-certificate me-1"></i> Verified Agency</div>
+                            @else
+                                <div class="text-secondary small"><i class="fa-solid fa-building me-1"></i> Real Estate Agency</div>
+                            @endif
                         </div>
                     </div>
 
@@ -154,14 +160,65 @@
                         <div class="mb-3">
                             <textarea class="form-control form-control-sm" rows="3" placeholder="I am interested in this property. Please share details."></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100 fw-bold rounded-3">
+                        <button type="submit" class="btn btn-primary w-100 fw-bold rounded-3 mb-3">
                             Submit Inquiry
                         </button>
                     </form>
+
+                    <!-- Report Listing Button -->
+                    <div class="text-center pt-2 border-top">
+                        <button type="button" class="btn btn-link text-danger text-decoration-none small" data-bs-toggle="modal" data-bs-target="#reportModal">
+                            <i class="fa-solid fa-flag me-1"></i> Report Suspicious Listing
+                        </button>
+                    </div>
+
+                    <!-- Report Modal -->
+                    <div class="modal fade" id="reportModal" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered text-start">
+                            <form method="POST" action="/properties/{{ $property->id }}/report" class="modal-content">
+                                @csrf
+                                <div class="modal-header">
+                                    <h5 class="modal-title text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i>Report Listing</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p class="text-muted small mb-3">If you notice inaccurate details, misleading pricing, or suspicious behavior, please let us know.</p>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Reason for Report *</label>
+                                        <select name="reason" class="form-select form-select-sm" required>
+                                            <option value="">Select reason...</option>
+                                            <option value="sold_already">Already Sold or Rented</option>
+                                            <option value="wrong_price">Incorrect Price / Fake Pricing</option>
+                                            <option value="wrong_location">Wrong Location / Fake Address</option>
+                                            <option value="fake_listing">Misleading Information or Fake Photos</option>
+                                            <option value="suspicious_fraud">Fraudulent / Scammer Activity</option>
+                                            <option value="duplicate">Duplicate Listing</option>
+                                            <option value="other">Other Violation</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Your Details (Optional)</label>
+                                        <input type="text" name="reporter_name" class="form-control form-control-sm mb-2" placeholder="Your Name">
+                                        <input type="email" name="reporter_email" class="form-control form-control-sm mb-2" placeholder="Your Email">
+                                        <input type="tel" name="reporter_phone" class="form-control form-control-sm" placeholder="Your Phone">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Additional Details</label>
+                                        <textarea name="details" class="form-control form-control-sm" rows="3" placeholder="Provide any additional explanation or evidence..."></textarea>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-danger btn-sm">Submit Report</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
 

@@ -20,6 +20,9 @@
                 <i class="fa-solid fa-crown text-warning me-2"></i>PROPERT CRUISE <span class="badge bg-danger ms-2 fs-6">SUPER ADMIN</span>
             </a>
             <div class="d-flex align-items-center gap-3">
+                <a href="/admin/moderation" class="btn btn-warning btn-sm rounded-pill px-3 text-dark fw-bold"><i class="fa-solid fa-shield-halved me-1"></i> Moderation Center</a>
+                <a href="/admin/agencies/verification" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="fa-solid fa-building-circle-check me-1"></i> Verify Agencies</a>
+                <a href="/admin/users" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="fa-solid fa-users me-1"></i> Users</a>
                 <a href="/" class="btn btn-outline-light btn-sm rounded-pill px-3">Public Marketplace</a>
                 <a href="/workspace" class="btn btn-outline-primary btn-sm rounded-pill px-3">Demo Agency CRM</a>
                 <a href="/logout" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-right-from-bracket me-1"></i> Logout</a>

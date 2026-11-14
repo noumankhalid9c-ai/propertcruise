@@ -320,3 +320,4 @@ class RoleWebController extends Controller
         return view('tenant.roles.users', compact('role', 'users', 'tenant'));
     }
 }
+

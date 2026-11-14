@@ -105,3 +105,4 @@ class UserPolicy
         return $user->hasPermission('users.assign') || $user->isCompanyOwner();
     }
 }
+

@@ -50,10 +50,23 @@ class RolePermissionSeeder extends Seeder
             ['name' => 'Create Properties', 'slug' => 'properties.create', 'module' => 'properties'],
             ['name' => 'Edit Properties', 'slug' => 'properties.edit', 'module' => 'properties'],
             ['name' => 'Delete Properties', 'slug' => 'properties.delete', 'module' => 'properties'],
+            ['name' => 'Submit Properties for Approval', 'slug' => 'properties.submit', 'module' => 'properties'],
             ['name' => 'Approve Properties', 'slug' => 'properties.approve', 'module' => 'properties'],
+            ['name' => 'Reject Properties', 'slug' => 'properties.reject', 'module' => 'properties'],
             ['name' => 'Publish to Marketplace', 'slug' => 'properties.publish', 'module' => 'properties'],
+            ['name' => 'Archive Properties', 'slug' => 'properties.archive', 'module' => 'properties'],
+            ['name' => 'Verify Properties', 'slug' => 'properties.verify', 'module' => 'properties'],
+            ['name' => 'View Property Reports', 'slug' => 'properties.report.view', 'module' => 'properties'],
+            ['name' => 'Manage Property Reports', 'slug' => 'properties.report.manage', 'module' => 'properties'],
+            ['name' => 'Review Duplicate Properties', 'slug' => 'properties.duplicate.review', 'module' => 'properties'],
+            ['name' => 'Manage Property Expiry', 'slug' => 'properties.expiry.manage', 'module' => 'properties'],
             ['name' => 'Export Properties', 'slug' => 'properties.export', 'module' => 'properties'],
             ['name' => 'Manage Properties', 'slug' => 'properties.manage', 'module' => 'properties'],
+
+            // Agencies & Verification
+            ['name' => 'View Agencies', 'slug' => 'agencies.view', 'module' => 'agencies'],
+            ['name' => 'Verify Agencies', 'slug' => 'agencies.verify', 'module' => 'agencies'],
+            ['name' => 'Manage Agencies', 'slug' => 'agencies.manage', 'module' => 'agencies'],
 
             // Transactions / Deals
             ['name' => 'View Deals', 'slug' => 'deals.view', 'module' => 'deals'],
@@ -102,6 +115,16 @@ class RolePermissionSeeder extends Seeder
 
         $allPermissionSlugs = array_keys($permissionModels);
 
+        $platformOnlyPermissions = [
+            'properties.approve',
+            'properties.reject',
+            'properties.verify',
+            'agencies.verify',
+            'properties.duplicate.review',
+            'properties.report.manage',
+        ];
+        $companyOwnerPermissions = array_values(array_diff($allPermissionSlugs, $platformOnlyPermissions));
+
         // 2. Define Predefined Roles
         $roles = [
             // A. Global Roles
@@ -114,15 +137,17 @@ class RolePermissionSeeder extends Seeder
                 'name' => 'Platform Manager',
                 'description' => 'Platform manager overseeing tenant health, listing moderations, and operational reports.',
                 'permissions' => [
-                    'users.view', 'properties.view', 'properties.approve', 'properties.publish',
-                    'reports.view', 'reports.export', 'audit.view',
+                    'users.view', 'properties.view', 'properties.submit', 'properties.approve', 'properties.reject',
+                    'properties.publish', 'properties.archive', 'properties.verify', 'properties.report.view',
+                    'properties.report.manage', 'properties.duplicate.review', 'properties.expiry.manage',
+                    'agencies.view', 'agencies.verify', 'reports.view', 'reports.export', 'audit.view',
                 ],
             ],
             UserRole::SUPPORT_ADMIN->value => [
                 'name' => 'Support Administrator',
                 'description' => 'Customer support administrator providing tenant assistance and technical diagnostics.',
                 'permissions' => [
-                    'users.view', 'properties.view', 'audit.view',
+                    'users.view', 'properties.view', 'properties.report.view', 'agencies.view', 'audit.view',
                 ],
             ],
 
@@ -130,7 +155,7 @@ class RolePermissionSeeder extends Seeder
             UserRole::COMPANY_OWNER->value => [
                 'name' => 'Company Owner',
                 'description' => 'Owner of the real estate agency workspace with complete tenant administrative control.',
-                'permissions' => $allPermissionSlugs,
+                'permissions' => $companyOwnerPermissions,
             ],
             UserRole::COMPANY_ADMIN->value => [
                 'name' => 'Company Administrator',

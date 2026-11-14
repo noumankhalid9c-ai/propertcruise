@@ -144,15 +144,23 @@ class PublicListingController extends Controller
         $property = Property::publicMarketplace()->findOrFail($id);
 
         $validated = $request->validate([
-            'reason' => 'required|string|in:fake_listing,sold_already,wrong_location,wrong_price,suspicious_fraud',
+            'reason' => 'required|string|in:fake_listing,sold_already,wrong_location,wrong_price,suspicious_fraud,duplicate,other',
             'details' => 'nullable|string|max:1000',
+            'reporter_name' => 'nullable|string|max:255',
+            'reporter_email' => 'nullable|email|max:255',
+            'reporter_phone' => 'nullable|string|max:50',
+            'evidence_attachment' => 'nullable|string|max:255',
         ]);
 
         $report = PropertyReport::create([
             'property_id' => $property->id,
             'reporter_user_id' => $request->user()?->id,
+            'reporter_name' => $validated['reporter_name'] ?? $request->user()?->name,
+            'reporter_email' => $validated['reporter_email'] ?? $request->user()?->email,
+            'reporter_phone' => $validated['reporter_phone'] ?? $request->user()?->phone,
             'reason' => $validated['reason'],
             'details' => $validated['details'] ?? null,
+            'evidence_attachment' => $validated['evidence_attachment'] ?? null,
             'status' => 'pending',
         ]);
 

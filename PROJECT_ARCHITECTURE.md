@@ -323,3 +323,53 @@ The multi-tenant architecture implements 8 automated isolation tests verifying c
 | **Test 7** | Cross-tenant data leakage blocked in scoped queries | `TenantService::checkUserTenantMembership()` explicitly verifies company membership. |
 | **Test 8** | Tenant-aware policies reject unauthorized actions | `TenantService::validateTenantAccess()` throws a 403 `HttpException` when an invalid tenant context is invoked. |
 
+
+---
+
+## 7. Property Verification & Moderation Architecture
+
+### 7.1 Moderation Flow & Multi-Tenant Boundaries
+1. **Agency Workspace Submission:**
+   - Properties drafted or submitted by an agency workspace (`/workspace`) inherit the tenant's `company_id`.
+   - On submission, the property transitions to `pending_approval` and is assigned a unique alphanumeric code (`PC-XXXX-XXXX`).
+   - The listing remains strictly **hidden** from the public marketplace until authorized by platform moderation.
+   - Agency users are restricted from self-approving their listings for public marketplace syndication.
+
+2. **Platform Moderation Engine (`/admin/moderation`):**
+   - Super Admins and Platform Managers review submissions in a centralized queue equipped with 8 summary metric cards.
+   - Moderators review full property specs, image galleries, submitter credentials, duplicate similarity scores, and community report histories.
+   - Moderation actions (`approve`, `publish`, `reject`, `request_changes`, `verify`, `dismiss_duplicate`, `archive`, `extend_expiry`) are permanently logged to `property_moderation_reviews`.
+
+### 7.2 Duplicate Listing Detection Pipeline
+```
+[ Property Submitted ]
+         │
+         ▼
+[ Extract Core Attributes ] ──► (Location, Size Sqft, Price, Purpose, Phone, Title)
+         │
+         ▼
+[ Heuristic Match Query ] ──► Locate existing active listings in same location & type
+         │
+         ▼
+[ Compute Similarity Score ] ──► Size (±5% = 30 pts), Price (±5% = 30 pts),
+         │                        Phone match (= 25 pts), Title overlap (= 20 pts)
+         ▼
+   (Score >= 60%?)
+      ├── YES ──► Flag `duplicate_of_property_id`, set similarity score, log alert
+      └── NO  ──► Proceed cleanly to Pending Approval queue
+```
+
+### 7.3 Multi-Badge Trust Verification System
+- **Verified Property:** Physical inspection and title deed clearance performed by Propert Cruise field staff.
+- **Verified Agency:** SECP registration and tax NTN verified; grants "Verified Agency" badge across all agency inventory.
+- **Verified Phone:** Real-time 6-digit OTP verification via `PhoneVerificationService` with rate limiting and 10-minute expiry.
+- **Verified Email:** Signed cryptographic link authentication.
+
+### 7.4 Automated Expiry Daemon
+```bash
+php artisan properties:check-expiry
+```
+- Scans active properties where `expires_at <= now()`.
+- Automatically transitions them to `expired`.
+- Dispatches owner notification idempotently using `expiry_notified_at`.
+- Removes expired properties from public marketplace discovery without manual staff intervention.

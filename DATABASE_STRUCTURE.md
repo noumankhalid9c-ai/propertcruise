@@ -261,3 +261,113 @@ Chronological record of authentication attempts, IP addresses, client browsers, 
 - `FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE`
 - `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE`
 
+
+---
+
+### 2.11 Table: `properties` (Real Estate Inventory & Moderation)
+Central listings inventory supporting marketplace discovery, B2B agency inventory, and multi-stage verification moderation.
+
+| Column | Data Type | Nullable | Default | Description & Constraints |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key |
+| `company_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Tenant agency ID. References `companies(id)`. |
+| `creator_user_id` | `BIGINT UNSIGNED` | Yes | `NULL` | User who created/submitted listing. References `users(id)`. |
+| `assigned_agent_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Assigned real estate agent. References `users(id)`. |
+| `location_id` | `BIGINT UNSIGNED` | No | — | References `locations(id)`. |
+| `unique_code` | `VARCHAR(30)` | No | — | Canonical alphanumeric identifier (e.g. `PC-DHA6-8492`) `[UNIQUE]` |
+| `title` | `VARCHAR(255)` | No | — | Marketing headline |
+| `slug` | `VARCHAR(255)` | No | — | SEO URL slug |
+| `description` | `TEXT` | Yes | `NULL` | Full property narrative |
+| `property_type` | `VARCHAR(50)` | No | — | House, flat, residential_plot, commercial_plot, etc. |
+| `purpose` | `VARCHAR(30)` | No | `'for_sale'` | `for_sale`, `for_rent`, `investment` |
+| `status` | `VARCHAR(30)` | No | `'available'` | `available`, `reserved`, `sold`, `rented`, `unavailable` |
+| `moderation_status` | `VARCHAR(30)` | No | `'pending'` | Lifecycle: `draft`, `pending`, `pending_approval`, `approved`, `published`, `rejected`, `expired`, `archived` |
+| `price` | `DECIMAL(15,2)`| No | — | Listing price |
+| `currency` | `VARCHAR(10)` | No | `'PKR'` | Currency code |
+| `size` | `DECIMAL(10,2)`| No | — | Physical size |
+| `size_unit` | `VARCHAR(20)` | No | `'marla'` | `marla`, `kanal`, `sq_ft`, `sq_yards` |
+| `size_in_sqft` | `DECIMAL(12,2)`| No | — | Normalized square feet for universal search filtering |
+| `is_public` | `TINYINT(1)` | No | `1` | Marketplace public visibility flag |
+| `is_featured` | `TINYINT(1)` | No | `0` | Homepage & banner placement flag |
+| `is_verified` | `TINYINT(1)` | No | `0` | Official Verified Property Badge |
+| `verified_at` | `TIMESTAMP` | Yes | `NULL` | Timestamp when property badge granted |
+| `verified_by_user_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Moderator user ID who verified. References `users(id)`. |
+| `published_at` | `TIMESTAMP` | Yes | `NULL` | Live marketplace publication timestamp |
+| `submitted_at` | `TIMESTAMP` | Yes | `NULL` | Timestamp when submitted for moderation |
+| `expires_at` | `TIMESTAMP` | Yes | `NULL` | Listing expiration date |
+| `expiry_notified_at` | `TIMESTAMP` | Yes | `NULL` | Timestamp when expiration notice was dispatched |
+| `duplicate_of_property_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Suspected duplicate target ID. References `properties(id)`. |
+| `is_duplicate_dismissed` | `TINYINT(1)` | No | `0` | Flag indicating duplicate was dismissed as false positive |
+| `duplicate_similarity_score` | `INT` | Yes | `NULL` | Composite heuristic duplicate score (0-100%) |
+| `phone_verified_at` | `TIMESTAMP` | Yes | `NULL` | Owner/contact phone verification timestamp |
+| `rejection_reason` | `VARCHAR(255)` | Yes | `NULL` | Standardized rejection category |
+| `rejection_notes` | `TEXT` | Yes | `NULL` | Moderator feedback notes for owner corrections |
+| `internal_notes` | `TEXT` | Yes | `NULL` | Internal staff-only notes |
+| `features` | `JSON` | Yes | `NULL` | Amenities & features list |
+| `specifications` | `JSON` | Yes | `NULL` | Technical structural details |
+
+**Indexes & Constraints:**
+- `PRIMARY KEY (id)`
+- `UNIQUE KEY properties_unique_code_unique (unique_code)`
+- `INDEX properties_company_id_is_public_status_index (company_id, is_public, status)`
+- `INDEX properties_moderation_status_is_public_index (moderation_status, is_public)`
+- `INDEX properties_expires_at_moderation_status_index (expires_at, moderation_status)`
+- `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL`
+- `FOREIGN KEY (creator_user_id) REFERENCES users(id) ON DELETE SET NULL`
+- `FOREIGN KEY (location_id) REFERENCES locations(id)`
+- `FOREIGN KEY (verified_by_user_id) REFERENCES users(id) ON DELETE SET NULL`
+- `FOREIGN KEY (duplicate_of_property_id) REFERENCES properties(id) ON DELETE SET NULL`
+
+---
+
+### 2.12 Table: `property_moderation_reviews` (Audit Trail)
+Permanent chronological history of moderation events, approvals, rejections, duplicate warnings, and badge grants.
+
+| Column | Data Type | Nullable | Default | Description & Constraints |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key |
+| `property_id` | `BIGINT UNSIGNED` | No | — | References `properties(id)` `[CASCADE ON DELETE]` |
+| `reviewer_user_id`| `BIGINT UNSIGNED` | Yes | `NULL` | Moderator or Submitter user ID. References `users(id)`. |
+| `action` | `VARCHAR(255)` | No | — | Action: `approved`, `published`, `rejected`, `edit_requested`, `resubmitted`, `flagged_duplicate`, `duplicate_dismissed`, `badge_verified`, `badge_unverified`, `archived`, `expired`, `expiry_extended` |
+| `rejection_reason`| `VARCHAR(255)` | Yes | `NULL` | Predefined reason category |
+| `notes` | `TEXT` | Yes | `NULL` | Reviewer notes and explanation |
+| `created_at` | `TIMESTAMP` | Yes | `NULL` | Event timestamp |
+| `updated_at` | `TIMESTAMP` | Yes | `NULL` | Record timestamp |
+
+---
+
+### 2.13 Table: `phone_verifications` (Mobile Security & OTP)
+Stores SMS verification sessions, expiration countdowns, and rate limiting tracking.
+
+| Column | Data Type | Nullable | Default | Description & Constraints |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key |
+| `user_id` | `BIGINT UNSIGNED` | Yes | `NULL` | User requesting OTP if authenticated. References `users(id)`. |
+| `phone` | `VARCHAR(255)` | No | — | Normalized phone number |
+| `otp_code` | `VARCHAR(255)` | No | — | Bcrypt-hashed 6-digit verification code |
+| `expires_at` | `TIMESTAMP` | No | — | 10-minute validity expiry |
+| `verified_at` | `TIMESTAMP` | Yes | `NULL` | Successful verification timestamp |
+| `attempts` | `INT` | No | `0` | Failed attempts counter (locks at 5) |
+| `method` | `VARCHAR(50)` | No | `'sms'` | Delivery channel: `sms`, `whatsapp` |
+| `created_at` | `TIMESTAMP` | Yes | `NULL` | Creation timestamp |
+
+---
+
+### 2.14 Table: `property_reports` (Consumer Moderation & Abuse Queue)
+Community reports submitted against properties on the marketplace.
+
+| Column | Data Type | Nullable | Default | Description & Constraints |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key |
+| `property_id` | `BIGINT UNSIGNED` | No | — | References `properties(id)` `[CASCADE ON DELETE]` |
+| `reporter_user_id`| `BIGINT UNSIGNED` | Yes | `NULL` | Registered user reporting. References `users(id)`. |
+| `reporter_name` | `VARCHAR(255)` | Yes | `NULL` | Reporter name (if anonymous/guest) |
+| `reporter_email` | `VARCHAR(255)` | Yes | `NULL` | Reporter email |
+| `reporter_phone` | `VARCHAR(50)` | Yes | `NULL` | Reporter phone |
+| `reason` | `VARCHAR(255)` | No | — | `fake_listing`, `sold_already`, `wrong_location`, `wrong_price`, `suspicious_fraud`, `duplicate`, `other` |
+| `details` | `TEXT` | Yes | `NULL` | Reporter explanation |
+| `evidence_attachment`| `VARCHAR(255)`| Yes | `NULL` | Storage path of evidence document |
+| `status` | `VARCHAR(50)` | No | `'pending'` | `pending`, `reviewed`, `dismissed`, `action_taken` |
+| `admin_notes` | `TEXT` | Yes | `NULL` | Staff investigation notes |
+| `resolved_by_user_id`| `BIGINT UNSIGNED`| Yes | `NULL` | Moderator who resolved. References `users(id)`. |
+| `resolved_at` | `TIMESTAMP` | Yes | `NULL` | Resolution timestamp |

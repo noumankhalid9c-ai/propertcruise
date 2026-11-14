@@ -81,3 +81,4 @@ class RolePolicy
         return $user->company_id !== null && $user->company_id === $role->company_id;
     }
 }
+

@@ -100,3 +100,4 @@ class LoginHistory extends Model
         return 'Unknown OS';
     }
 }
+

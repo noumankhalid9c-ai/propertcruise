@@ -62,6 +62,35 @@ class PortalViewController extends Controller
     }
 
     /**
+     * Handle Public Property Report Submission.
+     */
+    public function submitPropertyReport(Request $request, int $id)
+    {
+        $property = Property::publicMarketplace()->findOrFail($id);
+
+        $validated = $request->validate([
+            'reason' => 'required|string|in:fake_listing,sold_already,wrong_location,wrong_price,suspicious_fraud,duplicate,other',
+            'details' => 'nullable|string|max:1000',
+            'reporter_name' => 'nullable|string|max:255',
+            'reporter_email' => 'nullable|email|max:255',
+            'reporter_phone' => 'nullable|string|max:50',
+        ]);
+
+        \App\Models\PropertyReport::create([
+            'property_id' => $property->id,
+            'reporter_user_id' => Auth::id(),
+            'reporter_name' => $validated['reporter_name'] ?? Auth::user()?->name,
+            'reporter_email' => $validated['reporter_email'] ?? Auth::user()?->email,
+            'reporter_phone' => $validated['reporter_phone'] ?? Auth::user()?->phone,
+            'reason' => $validated['reason'],
+            'details' => $validated['details'] ?? null,
+            'status' => 'pending',
+        ]);
+
+        return back()->with('success', 'Thank you for reporting this listing. Our moderation team will investigate.');
+    }
+
+    /**
      * Lahore Societies & Location Directory Explorer.
      */
     public function societies()
