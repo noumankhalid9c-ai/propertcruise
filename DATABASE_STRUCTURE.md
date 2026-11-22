@@ -22,7 +22,11 @@ The central entity representing an independent real estate agency, brokerage, or
 | Column | Data Type | Nullable | Default | Description & Constraints |
 | :--- | :--- | :--- | :--- | :--- |
 | `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key |
-| `name` | `VARCHAR(255)` | No | — | Legal business name of the agency |
+| `agency_code` | `VARCHAR(30)` | Yes | `NULL` | Platform unique agency ID (e.g. `PC-001`, `PC-002`) `[UNIQUE]` |
+| `name` | `VARCHAR(255)` | No | — | Public trading name of the agency |
+| `registered_business_name` | `VARCHAR(255)` | Yes | `NULL` | SECP or FBR legal business registration name |
+| `business_registration_number` | `VARCHAR(100)` | Yes | `NULL` | FBR NTN or SECP incorporation number |
+| `owner_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Foreign key referencing primary agency owner `[users.id]` |
 | `slug` | `VARCHAR(255)` | No | — | Unique URL identifier / subdomain (e.g. `apex`, `lahore-estates`) `[UNIQUE]` |
 | `email` | `VARCHAR(255)` | No | — | Primary corporate contact email `[UNIQUE]` |
 | `phone` | `VARCHAR(255)` | Yes | `NULL` | Business phone number |
@@ -33,8 +37,9 @@ The central entity representing an independent real estate agency, brokerage, or
 | `primary_color`| `VARCHAR(20)` | No | `'#0d6efd'`| Brand primary color hex code for workspace theming |
 | `is_active` | `TINYINT(1)` | No | `1` | Operational flag for active subscription / tenant status |
 | `is_verified` | `TINYINT(1)` | No | `0` | Platform verification status badge |
+| `verification_status` | `VARCHAR(50)` | No | `'not_submitted'` | Verification queue: `'not_submitted'`, `'pending'`, `'verified'`, `'rejected'`, `'suspended'` |
 | `verified_at` | `TIMESTAMP` | Yes | `NULL` | Timestamp when platform verified agency documentation |
-| `status` | `VARCHAR(255)` | No | `'active'` | Operational status: `'active'`, `'suspended'`, `'pending_approval'` |
+| `status` | `VARCHAR(255)` | No | `'active'` | Operational status: `'active'`, `'suspended'`, `'deactivated'` |
 | `created_at` | `TIMESTAMP` | Yes | `NULL` | Creation timestamp |
 | `updated_at` | `TIMESTAMP` | Yes | `NULL` | Last modification timestamp |
 | `deleted_at` | `TIMESTAMP` | Yes | `NULL` | Soft delete timestamp |
@@ -371,3 +376,55 @@ Community reports submitted against properties on the marketplace.
 | `admin_notes` | `TEXT` | Yes | `NULL` | Staff investigation notes |
 | `resolved_by_user_id`| `BIGINT UNSIGNED`| Yes | `NULL` | Moderator who resolved. References `users(id)`. |
 | `resolved_at` | `TIMESTAMP` | Yes | `NULL` | Resolution timestamp |
+
+---
+
+### 2.15 Table: `leads` (Global Marketplace & Agency CRM Leads)
+Inquiries, potential buyers, and property seekers routed through marketplace or entered via Super Admin.
+
+| Column | Data Type | Nullable | Default | Description & Constraints |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key |
+| `lead_code` | `VARCHAR(30)` | Yes | `NULL` | Platform unique tracking code (`PC-LD-XXXXX`) `[UNIQUE]` |
+| `company_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Tenant agency assigned (`NULL` = Unassigned Global Pool). References `companies(id)`. |
+| `pipeline_stage_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Active CRM Kanban pipeline stage. References `pipeline_stages(id)`. |
+| `assigned_user_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Specific internal sales consultant assigned (Level 2). References `users(id)`. |
+| `assigned_by_user_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Super Admin or Manager who assigned lead. References `users(id)`. |
+| `creator_user_id` | `BIGINT UNSIGNED` | Yes | `NULL` | User who created the lead record. References `users(id)`. |
+| `customer_name` | `VARCHAR(255)` | No | — | Client full name |
+| `phone` | `VARCHAR(50)` | No | — | Primary contact number |
+| `whatsapp` | `VARCHAR(50)` | Yes | `NULL` | Direct WhatsApp line |
+| `email` | `VARCHAR(255)` | Yes | `NULL` | Email address |
+| `purpose` | `VARCHAR(30)` | No | `'for_sale'` | Inquiry intention: `for_sale`, `for_rent`, `investment`, `wanted` |
+| `preferred_city` | `VARCHAR(100)` | No | `'Lahore'` | Operational target city |
+| `preferred_society` | `VARCHAR(100)` | Yes | `NULL` | Preferred housing society (e.g. DHA Phase 6, Bahria Town) |
+| `preferred_property_type`| `VARCHAR(50)` | Yes | `NULL` | `Residential Plot`, `House / Villa`, `Commercial Plot`, `Apartment` |
+| `preferred_size` | `VARCHAR(50)` | Yes | `NULL` | `1 Kanal`, `10 Marla`, `5 Marla` |
+| `budget` | `DECIMAL(15,2)` | Yes | `NULL` | Approximate client budget in PKR |
+| `source` | `VARCHAR(50)` | No | `'marketplace'` | Acquisition source: `marketplace`, `super_admin_manual`, `phone_inquiry`, `facebook_ads`, `referral` |
+| `status` | `VARCHAR(50)` | No | `'new'` | Lead lifecycle stage (`new`, `contacted`, `site_visit`, `closed_won`, `lost`) |
+| `assignment_status` | `VARCHAR(30)` | No | `'unassigned'`| `unassigned`, `assigned_to_agency`, `in_progress`, `converted`, `lost`, `transferred` |
+| `priority` | `VARCHAR(20)` | No | `'medium'` | `urgent`, `high`, `medium`, `low` |
+| `assigned_at` | `TIMESTAMP` | Yes | `NULL` | Timestamp of Level 1 agency assignment |
+| `notes` | `TEXT` | Yes | `NULL` | Special client instructions |
+| `created_at` | `TIMESTAMP` | Yes | `NULL` | Creation timestamp |
+| `updated_at` | `TIMESTAMP` | Yes | `NULL` | Modification timestamp |
+
+---
+
+### 2.16 Table: `lead_assignment_histories` (Two-Level Routing Audit Trail)
+Permanent immutable history of lead distributions, transfers between agencies, agent delegations, and unassignments.
+
+| Column | Data Type | Nullable | Default | Description & Constraints |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key |
+| `lead_id` | `BIGINT UNSIGNED` | No | — | References `leads(id)` `[CASCADE ON DELETE]` |
+| `from_company_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Source agency (`NULL` if from Global Pool). References `companies(id)`. |
+| `to_company_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Destination agency (`NULL` if unassigned). References `companies(id)`. |
+| `from_user_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Previous assigned agent. References `users(id)`. |
+| `to_user_id` | `BIGINT UNSIGNED` | Yes | `NULL` | New assigned agent. References `users(id)`. |
+| `assigned_by_user_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Super Admin or Agency Manager who authorized change. References `users(id)`. |
+| `assignment_type` | `VARCHAR(50)` | No | `'manual'` | Routing type: `manual`, `bulk`, `transfer`, `unassign`, `level2` |
+| `notes` | `TEXT` | Yes | `NULL` | Operational reason for assignment or transfer |
+| `created_at` | `TIMESTAMP` | Yes | `NULL` | Timestamp of action |
+

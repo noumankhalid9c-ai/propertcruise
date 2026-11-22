@@ -41,3 +41,4 @@ class PhoneVerification extends Model
         return !is_null($this->verified_at);
     }
 }
+

@@ -58,6 +58,62 @@ class AiAssistantService
     }
 
     /**
+     * Generate platform-specific social media caption (Facebook/Instagram).
+     */
+    public function generateSocialCaption(Property $property, string $platform = 'facebook', string $lang = 'en'): string
+    {
+        $loc = $property->location?->name ?? 'Lahore';
+        $size = "{$property->size} {$property->size_unit->value}";
+        $price = number_format($property->price) . ' ' . $property->currency;
+
+        if ($platform === 'instagram') {
+            return "✨ LUXURY PROPERTY ALERT ✨\n\n" .
+                "📍 {$loc}, Lahore\n" .
+                "📐 {$size} {$property->property_type}\n" .
+                "💰 {$price}\n" .
+                "💎 Verified Listing by Propert Cruise\n\n" .
+                "👉 Tap the link in bio or DM us to schedule a private viewing today!";
+        }
+
+        return "🏡 HOT LISTING IN LAHORE: Prime {$size} {$property->property_type} in {$loc}! " .
+            "Available now for {$property->purpose->value} at {$price}. " .
+            "Enjoy elite living with modern infrastructure, 24/7 security, and guaranteed appreciation potential. " .
+            "Contact our verified agency today to secure this deal!";
+    }
+
+    /**
+     * Generate trending real estate hashtags for Lahore properties.
+     */
+    public function generateHashtags(Property $property): array
+    {
+        $loc = str_replace(' ', '', $property->location?->name ?? 'Lahore');
+        $type = str_replace(' ', '', $property->property_type ?? 'RealEstate');
+
+        return [
+            '#PropertCruise',
+            "#{$loc}",
+            "#{$type}",
+            '#LahoreRealEstate',
+            '#DHALahore',
+            '#PakistanProperty',
+            '#LuxuryHomes',
+            '#RealEstateInvestment',
+        ];
+    }
+
+    /**
+     * Generate short promotional blurb for SMS or WhatsApp broadcasts.
+     */
+    public function generatePromotionalBlurb(Property $property): string
+    {
+        $loc = $property->location?->name ?? 'Lahore';
+        $size = "{$property->size} {$property->size_unit->value}";
+        $price = number_format($property->price) . ' ' . $property->currency;
+
+        return "🔥 Hot Deal: {$size} {$property->property_type} in {$loc} for {$price}. Verified by Propert Cruise. Inquire now before it's sold!";
+    }
+
+    /**
      * AI CRM Assistant: Draft a WhatsApp follow-up message for a lead.
      */
     public function draftLeadFollowup(string $customerName, string $propertyTitle, string $agentName): string
@@ -67,4 +123,3 @@ class AiAssistantService
                "Would you be available for a site visit this Saturday or Sunday? Looking forward to assisting you!";
     }
 }
-

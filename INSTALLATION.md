@@ -1,16 +1,17 @@
-# PROPERT CRUISE — Installation & Deployment Guide
+# PROPERT CRUISE — Installation & Production Deployment Guide
 **Multi-Tenant Real Estate SaaS Marketplace & CRM Platform**  
-*Initial Primary Market: Lahore, Pakistan*
+*Initial Primary Market: Lahore, Pakistan* | *Commercial Production Standard*
 
 ---
 
 ## 1. System Requirements
 
-- **PHP Version:** PHP 8.2.4 or newer (tested on PHP 8.2 & 8.3)
+- **PHP Version:** PHP 8.2.4 or newer (PHP 8.3 recommended for production)
 - **Required PHP Extensions:** `pdo`, `pdo_mysql` (or `pdo_sqlite`), `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `curl`, `fileinfo`, `bcmath`
-- **Database:** MySQL 8.0+ / MariaDB 10.4+ (Default Production) or SQLite 3.35+ (Local/Testing)
+- **Database:** MySQL 8.0+ / MariaDB 10.4+ (Production Default) or SQLite 3.35+ (Local/Testing)
 - **Composer:** Composer 2.2+
-- **Web Server:** Nginx, Apache 2.4+ (or XAMPP/macOS Apache), or Laravel built-in server
+- **Web Server:** Nginx (recommended) with wildcard SSL (`*.propertcruise.com`) or Apache 2.4+
+- **In-Memory Cache & Queue:** Redis 6.0+ (Production recommended)
 
 ---
 
@@ -25,15 +26,12 @@ cd /Users/apple/Documents/ahmad/new
 Copy `.env.example` to `.env` if not already present:
 ```bash
 cp .env.example .env
-```
-Generate an application encryption key:
-```bash
 php artisan key:generate
 ```
 
 ### Step 3: Database Setup
 
-#### Option A: SQLite (Zero Configuration, Active Local Default)
+#### Option A: SQLite (Active Local Default)
 ```bash
 touch database/database.sqlite
 ```
@@ -44,7 +42,6 @@ DB_DATABASE=/path/to/project/database/database.sqlite
 ```
 
 #### Option B: MySQL 8 (XAMPP / Production)
-Create the database:
 ```sql
 CREATE DATABASE propertcruise CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
@@ -59,35 +56,35 @@ DB_PASSWORD=
 ```
 
 ### Step 4: Run Migrations and Seeders
-Execute database migrations along with the complete Lahore location tree, packages, RBAC roles, and demo accounts:
 ```bash
 php artisan migrate:fresh --seed
 ```
-
-This seeds:
+Seeds:
 1. **Subscription Packages:** Basic, Premium, Gold, and Custom enterprise plans.
-2. **System Roles & Permissions:** Super Admin, Company Owner, Manager, Agent, Accountant, Marketing.
-3. **Lahore Location Tree:** DHA (Phases 1–10 & 9 Prism, Rahbar), Bahria Town (Sectors A–F), Lake City, Gulberg, Johar Town, LDA City, Wapda Town.
+2. **System Roles & Granular Permissions:** Super Admin, Company Owner, Manager, Agent, Accountant, HR Manager, Marketing Manager.
+3. **Lahore Location Tree:** DHA (Phases 1–10 & 9 Prism, Rahbar), Bahria Town (Sectors A–F), Lake City, Gulberg, Johar Town, LDA City, Model Town.
 4. **Property Amenities:** Utilities, Plot Features, Architecture, Community Features.
 5. **Super Admin Account:** Platform master credentials.
-6. **Demo B2B Agency Workspace:** "Apex Properties DHA" with staff, listings, leads, deals, and financials.
+6. **Demo B2B Agency Portals:** Apex Properties (`PC-001`), Lahore Estate Group (`PC-002`), Bahria Town Experts (`PC-003`).
 
 ### Step 5: Start the Development Server
 ```bash
 php artisan serve --host=127.0.0.1 --port=8000
 ```
-Open your browser at `http://127.0.0.1:8000`.
+Open browser: **`http://127.0.0.1:8000/`**
 
 ---
 
-## 3. Pre-Configured Demo Accounts
+## 3. Demo Credentials Directory
 
-| Role | Email | Password | Access Area |
-| :--- | :--- | :--- | :--- |
-| **Super Admin** | `admin@propertcruise.com` | `Admin@12345` | Platform Control Center (`/admin`, `/api/v1/super-admin/*`) |
-| **Agency Owner** | `tariq@apexproperties.pk` | `Apex@12345` | Agency CRM Workspace (`/workspace`, `/api/v1/tenant/*`) |
-| **Sales Manager** | `farhan@apexproperties.pk` | `Password@123` | Deals Approval, Lead Routing |
-| **Sales Agent** | `usman@apexproperties.pk` | `Password@123` | Assigned Leads Kanban, Inventory |
+| Role / Entity | Scope / Portal | Login Email | Password | Permissions |
+|:---|:---|:---|:---|:---|
+| **Platform Super Admin** | Central Admin Console (`/admin`) | `admin@propertcruise.com` | `Admin@12345` | Global Unrestricted Access |
+| **Apex Properties Owner** | Agency `PC-001` (DHA Lahore) | `tariq@apexproperties.pk` | `password` | Full Tenant Administrative Control |
+| **Apex Sales Manager** | Agency `PC-001` (DHA Lahore) | `farhan@apexproperties.pk` | `password` | CRM Pipeline & Staff Delegation |
+| **Apex Sales Consultant** | Agency `PC-001` (DHA Lahore) | `sara@apexproperties.pk` | `password` | Assigned Leads & Deals |
+| **Lahore Estate Owner** | Agency `PC-002` (Gulberg III) | `usman@lahoreestategroup.com` | `password` | Full Tenant Administrative Control |
+| **Bahria Experts Owner** | Agency `PC-003` (Bahria Town) | `rafique@bahriatownexperts.com` | `password` | Full Tenant Administrative Control |
 
 ---
 
@@ -97,71 +94,70 @@ Open your browser at `http://127.0.0.1:8000`.
 | :--- | :--- | :--- |
 | **Marketplace Home** | `http://127.0.0.1:8000/` | Public property discovery with Zameen-style hero search |
 | **Listings Search** | `http://127.0.0.1:8000/properties` | Dynamic filters (Marla/Kanal conversions, budget, verified) |
-| **Property Details** | `http://127.0.0.1:8000/properties/{slug}` | Image gallery, WhatsApp agent contact, lead inquiry |
-| **Lahore Societies** | `http://127.0.0.1:8000/societies` | DHA, Bahria, Lake City, Gulberg block/phase directory |
-| **B2B Packages** | `http://127.0.0.1:8000/packages` | Agency SaaS pricing & quota comparison table |
-| **Agency Registration**| `http://127.0.0.1:8000/register-agency` | Instant self-service B2B agency onboarding with 14-day trial |
-| **Agency Workspace** | `http://127.0.0.1:8000/workspace` | 13-stage CRM, inventory, deals, payroll, ledger P&L |
-| **Super Admin** | `http://127.0.0.1:8000/admin` | Platform MRR, moderation queue, dispute refunds |
-| **About Us** | `http://127.0.0.1:8000/about` | Platform vision, multi-tenancy trust pillars |
-| **Contact Us** | `http://127.0.0.1:8000/contact` | DHA Phase 5 Lahore office coordinates & inquiry form |
-| **FAQs** | `http://127.0.0.1:8000/faq` | Categorized questions for buyers, brokers, and developers |
-| **Terms & Privacy** | `http://127.0.0.1:8000/terms` | Listing verification policy & commission dispute terms |
+| **Property Details** | `http://127.0.0.1:8000/properties/{slug}` | Image gallery, WhatsApp agent contact, abuse reporting |
+| **Lahore Societies** | `http://127.0.0.1:8000/societies` | Hierarchical directory for DHA Phases, Bahria Town, etc. |
+| **Super Admin Dashboard** | `http://127.0.0.1:8000/admin` | 12 Central KPIs, agency directory, and lead distribution |
+| **Platform Settings** | `http://127.0.0.1:8000/admin/settings` | Operational SLA thresholds, integration credential readiness |
+| **Audit Logs Viewer** | `http://127.0.0.1:8000/admin/audit-logs` | Platform audit trail with filtering and CSV export |
+| **Global Lead Intake** | `http://127.0.0.1:8000/admin/leads/create` | Manual lead intake with real-time duplicate phone/email detection |
+| **Agency CRM Workspace** | `http://127.0.0.1:8000/workspace` | 13-stage visual sales Kanban pipeline |
 
 ---
 
-## 5. Queue Worker & Cron Scheduling
+## 5. Third-Party Integration Configuration (.env)
 
-### Queue Worker (Background Notifications & Lead Processing)
+Add these keys to your `.env` when connecting live production gateways:
+
+```env
+# 1. Official Meta WhatsApp Business Cloud API (v18.0)
+WHATSAPP_TOKEN=EAAG...
+WHATSAPP_PHONE_NUMBER_ID=100...
+WHATSAPP_WABA_ID=200...
+WHATSAPP_VERIFY_TOKEN=propert_cruise_secure_webhook_token_2026
+
+# 2. Pakistani Telco SMS Gateway (PTA-Approved Masking)
+SMS_PROVIDER=jazz
+SMS_API_KEY=your_telco_api_key
+SMS_MASKING=PROPERTCRUISE
+SMS_API_URL=https://api.jazzcmt.com/v1/sms/send
+
+# 3. JazzCash Corporate Merchant Online Payment Gateway
+JAZZCASH_MERCHANT_ID=MC12345
+JAZZCASH_PASSWORD=your_jazzcash_password
+JAZZCASH_INTEGRITY_SALT=your_jazzcash_salt
+JAZZCASH_RETURN_URL=https://propertcruise.com/api/v1/webhooks/payment/jazzcash
+
+# 4. EasyPaisa Merchant Gateway
+EASYPAISA_STORE_ID=12345
+EASYPAISA_HASH_KEY=your_easypaisa_hash_key
+EASYPAISA_ENV=live
+
+# 5. Stripe International Billing (Overseas Diaspora)
+STRIPE_KEY=pk_live_...
+STRIPE_SECRET=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+
+# 6. Meta Graph API (Facebook Pages & Instagram Business)
+META_FACEBOOK_PAGE_ID=1234567890
+META_INSTAGRAM_ACCOUNT_ID=9876543210
+META_FACEBOOK_ACCESS_TOKEN=EAAG...
+```
+
+---
+
+## 6. Production Deployment & Security Hardening
+
+### 6.1 Server Cron Configuration
+Add the Laravel scheduler to the server crontab (`crontab -e`):
 ```bash
-php artisan queue:work --tries=3 --timeout=90
+* * * * * cd /var/www/propertcruise && php artisan schedule:run >> /dev/null 2>&1
 ```
+This automatically executes:
+- Property expiry audit daemon (`propertcruise:check-property-expiry`) daily.
+- Lead SLA violation monitor every hour.
 
-### Cron Task Scheduler (SLA Checks & Daily Lead Allocation)
-Add the following entry to your crontab (`crontab -e`):
-```cron
-* * * * * cd /path/to/project && php artisan schedule:run >> /dev/null 2>&1
-```
-
----
-
-## 6. Production Deployment (Linux VPS with Nginx & MySQL 8)
-
-### Nginx Virtual Host Configuration
-```nginx
-server {
-    listen 80;
-    server_name propertcruise.com *.propertcruise.com;
-    root /var/www/propertcruise/public;
-
-    add_header X-Frame-Options "SAMEORIGIN";
-    add_header X-Content-Type-Options "nosniff";
-
-    index index.php;
-    charset utf-8;
-
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
-
-    location = /favicon.ico { access_log off; log_not_found off; }
-    location = /robots.txt  { access_log off; log_not_found off; }
-
-    error_page 404 /index.php;
-
-    location ~ \.php$ {
-        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
-        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
-        include fastcgi_params;
-    }
-
-    location ~ /\.(?!well-known).* {
-        deny all;
-    }
-}
-```
-
-### Supervisor Worker Configuration (`/etc/supervisor/conf.d/propertcruise-worker.conf`)
+### 6.2 Supervisor Queue Worker Configuration
+Create `/etc/supervisor/conf.d/propertcruise-worker.conf`:
 ```ini
 [program:propertcruise-worker]
 process_name=%(program_name)s_%(process_num)02d
@@ -177,77 +173,18 @@ stdout_logfile=/var/www/propertcruise/storage/logs/worker.log
 stopwaitsecs=3600
 ```
 
----
-
-## 7. cPanel / Shared Hosting Deployment
-
-1. Compress and upload project files to `/home/username/propertcruise`.
-2. Move the contents of `public/` into `public_html/` (or update DocumentRoot to point to `public/`).
-3. If public files are moved to `public_html`, update paths in `public_html/index.php`:
-   ```php
-   require __DIR__.'/../propertcruise/vendor/autoload.php';
-   $app = require_once __DIR__.'/../propertcruise/bootstrap/app.php';
-   ```
-4. Create a MySQL database and user in cPanel MySQL Database Wizard.
-5. Update `.env` with the cPanel database name, username, and password.
-6. Run migrations via SSH terminal or import the exported SQL database schema.
-7. Create a storage symlink:
-   ```bash
-   php artisan storage:link
-   ```
-
----
-
-## 8. Backup & Disaster Recovery
-
-### Automated Database Backup (Daily Cron)
+### 6.3 Performance Optimization
+Run before launching to production traffic:
 ```bash
-# MySQL Backup
-mysqldump -u root -p propertcruise > /backups/propertcruise_$(date +\%F).sql
-
-# SQLite Backup
-cp database/database.sqlite /backups/database_$(date +\%F).sqlite
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan optimize
 ```
 
-### Restore Database
+### 6.4 Automated Database Backups
+Schedule daily encrypted database dumps:
 ```bash
-# MySQL Restore
-mysql -u root -p propertcruise < /backups/propertcruise_YYYY-MM-DD.sql
-
-# SQLite Restore
-cp /backups/database_YYYY-MM-DD.sqlite database/database.sqlite
+mysqldump -u root -p propertcruise | gzip > /var/backups/propertcruise_$(date +\%Y\%m\%d_\%H\%M\%S).sql.gz
 ```
-
----
-
-## 9. Official Third-Party Integrations & Credentials
-
-The application uses official API architectures. Fill in the following credentials in `.env` when deploying live:
-
-```env
-# Official WhatsApp Cloud Platform API
-WHATSAPP_TOKEN="your_meta_system_user_token"
-WHATSAPP_PHONE_NUMBER_ID="your_phone_number_id"
-WHATSAPP_BUSINESS_ACCOUNT_ID="your_waba_id"
-WHATSAPP_WEBHOOK_VERIFY_TOKEN="your_custom_verify_token"
-
-# Meta Graph API (Facebook & Instagram Business Publishing)
-META_APP_ID="your_facebook_app_id"
-META_APP_SECRET="your_facebook_app_secret"
-
-# OpenAI / Gemini API (Urdu & English Real Estate Marketing Copywriter)
-GEMINI_API_KEY="your_api_key_here"
-```
-
-*Note: If credentials are not provided, the platform gracefully indicates an inactive/unconnected status without breaking any application features.*
-
----
-
-## 10. Automated Test Suite Execution
-
-Run all 17 feature test classes and 98 assertions:
-```bash
-php artisan test
-```
-Result: **17 passed, 98 assertions (0.76s)**.
-
+Transfer backups to an encrypted, offsite Amazon S3 or Google Cloud Storage bucket.

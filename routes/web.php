@@ -2,7 +2,11 @@
 
 use App\Enums\LocationType;
 use App\Http\Controllers\Auth\WebAuthController;
+use App\Http\Controllers\SuperAdmin\AgencyManagementWebController;
+use App\Http\Controllers\SuperAdmin\AuditLogWebController;
+use App\Http\Controllers\SuperAdmin\GlobalLeadWebController;
 use App\Http\Controllers\SuperAdmin\ModerationWebController;
+use App\Http\Controllers\SuperAdmin\PlatformSettingsController;
 use App\Http\Controllers\SuperAdmin\UserWebController as SuperAdminUserWebController;
 use App\Http\Controllers\Tenant\RoleWebController as TenantRoleWebController;
 use App\Http\Controllers\Tenant\UserWebController as TenantUserWebController;
@@ -29,10 +33,13 @@ Route::get('/', function () {
     return view('welcome', compact('societies', 'societiesCount', 'packages', 'packagesCount', 'properties'));
 });
 
-// 2. Public Marketplace Search & Single Details
-Route::get('/properties', [PortalViewController::class, 'properties']);
-Route::get('/properties/{slug}', [PortalViewController::class, 'propertyDetail']);
-Route::post('/properties/{id}/report', [PortalViewController::class, 'submitPropertyReport']);
+// 2. Public Marketplace Search, Listing Creation & Single Details
+Route::get('/properties', [PortalViewController::class, 'properties'])->name('properties.index');
+Route::get('/properties/create', [PortalViewController::class, 'createProperty'])->name('properties.create');
+Route::get('/list-property', [PortalViewController::class, 'createProperty'])->name('properties.list');
+Route::post('/properties', [PortalViewController::class, 'storeProperty'])->name('properties.store');
+Route::get('/properties/{slug}', [PortalViewController::class, 'propertyDetail'])->name('properties.show');
+Route::post('/properties/{id}/report', [PortalViewController::class, 'submitPropertyReport'])->name('properties.report');
 
 // 3. Lahore Housing Societies & Locations Directory
 Route::get('/societies', [PortalViewController::class, 'societies']);
@@ -78,6 +85,7 @@ Route::get('/suspended', function () {
 
 // 8. B2B Agency CRM Workspace & Super Admin Control Center
 Route::get('/workspace', [PortalViewController::class, 'workspace'])->name('workspace');
+Route::get('/workspace/dashboard', [PortalViewController::class, 'workspace'])->name('workspace.dashboard');
 Route::get('/admin', [PortalViewController::class, 'admin'])->name('admin.dashboard');
 
 // 9. Authenticated User Profile, Settings & Login History
@@ -119,14 +127,64 @@ Route::middleware(['auth', 'account.active'])->prefix('workspace')->group(functi
 });
 
 // 11. Super Admin Platform Control Center Management
+Route::get('/workspace/exit-inspection', [AgencyManagementWebController::class, 'exitWorkspaceInspection'])->name('workspace.exit_inspection');
+
 Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin')->group(function () {
     Route::prefix('users')->group(function () {
         Route::get('/', [SuperAdminUserWebController::class, 'index'])->name('admin.users.index');
+        Route::get('/create', [SuperAdminUserWebController::class, 'create'])->name('admin.users.create');
+        Route::post('/', [SuperAdminUserWebController::class, 'store'])->name('admin.users.store');
         Route::get('/{id}', [SuperAdminUserWebController::class, 'show'])->name('admin.users.show');
         Route::post('/{id}/status', [SuperAdminUserWebController::class, 'updateStatus'])->name('admin.users.status');
+        Route::post('/{id}/role', [SuperAdminUserWebController::class, 'updateRole'])->name('admin.users.role');
     });
 
     Route::get('/login-history', [SuperAdminUserWebController::class, 'loginHistory'])->name('admin.login_history');
+
+    // Agency Management & Cloning
+    Route::prefix('agencies')->group(function () {
+        Route::get('/', [AgencyManagementWebController::class, 'index'])->name('admin.agencies.index');
+        Route::get('/create', [AgencyManagementWebController::class, 'create'])->name('admin.agencies.create');
+        Route::post('/', [AgencyManagementWebController::class, 'store'])->name('admin.agencies.store');
+        Route::get('/{id}', [AgencyManagementWebController::class, 'show'])->name('admin.agencies.show');
+        Route::get('/{id}/edit', [AgencyManagementWebController::class, 'edit'])->name('admin.agencies.edit');
+        Route::put('/{id}', [AgencyManagementWebController::class, 'update'])->name('admin.agencies.update');
+        Route::post('/{id}/status', [AgencyManagementWebController::class, 'updateStatus'])->name('admin.agencies.status');
+        Route::delete('/{id}', [AgencyManagementWebController::class, 'destroy'])->name('admin.agencies.destroy');
+        Route::get('/{id}/workspace-access', [AgencyManagementWebController::class, 'accessWorkspace'])->name('admin.agencies.workspace_access');
+        Route::post('/{id}/reset-password', [AgencyManagementWebController::class, 'resetOwnerPassword'])->name('admin.agencies.reset_password');
+    });
+
+    // Agency Business Verification Queue
+    Route::prefix('agency-verification')->group(function () {
+        Route::get('/', [ModerationWebController::class, 'agencies'])->name('admin.agency_verification.index');
+        Route::get('/{id}', [ModerationWebController::class, 'agencyShow'])->name('admin.agency_verification.show');
+        Route::post('/{id}/verify', [ModerationWebController::class, 'agencyVerify'])->name('admin.agency_verification.verify');
+        Route::post('/{id}/reject', [ModerationWebController::class, 'agencyReject'])->name('admin.agency_verification.reject');
+        Route::post('/{id}/suspend', [ModerationWebController::class, 'agencySuspend'])->name('admin.agency_verification.suspend');
+    });
+
+    // Global Lead Management & Distribution
+    Route::prefix('leads')->group(function () {
+        Route::get('/', [GlobalLeadWebController::class, 'index'])->name('admin.leads.index');
+        Route::get('/create', [GlobalLeadWebController::class, 'create'])->name('admin.leads.create');
+        Route::post('/', [GlobalLeadWebController::class, 'store'])->name('admin.leads.store');
+        Route::post('/check-duplicates', [GlobalLeadWebController::class, 'checkDuplicates'])->name('admin.leads.check_duplicates');
+        Route::get('/distribution', [GlobalLeadWebController::class, 'distribution'])->name('admin.leads.distribution');
+        Route::get('/history', [GlobalLeadWebController::class, 'history'])->name('admin.leads.history');
+        Route::post('/bulk-assign', [GlobalLeadWebController::class, 'bulkAssign'])->name('admin.leads.bulk_assign');
+        Route::get('/{id}', [GlobalLeadWebController::class, 'show'])->name('admin.leads.show');
+        Route::post('/{id}/assign', [GlobalLeadWebController::class, 'assign'])->name('admin.leads.assign');
+        Route::post('/{id}/transfer', [GlobalLeadWebController::class, 'transfer'])->name('admin.leads.transfer');
+        Route::post('/{id}/unassign', [GlobalLeadWebController::class, 'unassign'])->name('admin.leads.unassign');
+    });
+
+    // Global Reports & Analytics
+    Route::prefix('reports')->group(function () {
+        Route::get('/', [GlobalLeadWebController::class, 'reports'])->name('admin.reports.index');
+        Route::get('/export-leads', [GlobalLeadWebController::class, 'exportLeadsCsv'])->name('admin.reports.export_leads_csv');
+        Route::get('/export-performance', [GlobalLeadWebController::class, 'exportPerformanceCsv'])->name('admin.reports.export_performance_csv');
+    });
 
     // Property Moderation
     Route::prefix('moderation')->group(function () {
@@ -137,12 +195,15 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
         Route::post('/{id}', [ModerationWebController::class, 'moderate'])->name('admin.moderation.action');
     });
 
-    // Agency Verification
-    Route::prefix('agencies/verification')->group(function () {
-        Route::get('/', [ModerationWebController::class, 'agencies'])->name('admin.agencies.index');
-        Route::get('/{id}', [ModerationWebController::class, 'agencyShow'])->name('admin.agencies.show');
-        Route::post('/{id}/verify', [ModerationWebController::class, 'agencyVerify'])->name('admin.agencies.verify');
-        Route::post('/{id}/reject', [ModerationWebController::class, 'agencyReject'])->name('admin.agencies.reject');
-        Route::post('/{id}/suspend', [ModerationWebController::class, 'agencySuspend'])->name('admin.agencies.suspend');
+    // Platform Operational Settings & Integrations
+    Route::prefix('settings')->group(function () {
+        Route::get('/', [PlatformSettingsController::class, 'index'])->name('admin.settings.index');
+        Route::post('/', [PlatformSettingsController::class, 'update'])->name('admin.settings.update');
+    });
+
+    // Immutable Audit Logs
+    Route::prefix('audit-logs')->group(function () {
+        Route::get('/', [AuditLogWebController::class, 'index'])->name('admin.audit_logs.index');
+        Route::get('/export', [AuditLogWebController::class, 'export'])->name('admin.audit_logs.export');
     });
 });

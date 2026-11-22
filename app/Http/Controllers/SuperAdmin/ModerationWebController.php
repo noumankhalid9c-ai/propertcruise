@@ -288,3 +288,4 @@ class ModerationWebController extends Controller
         return back()->with('success', 'Report status updated successfully.');
     }
 }
+

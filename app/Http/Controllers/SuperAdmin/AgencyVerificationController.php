@@ -96,3 +96,4 @@ class AgencyVerificationController extends Controller
         return $this->success($agency->fresh(), "Agency '{$agency->name}' verification was suspended.");
     }
 }
+

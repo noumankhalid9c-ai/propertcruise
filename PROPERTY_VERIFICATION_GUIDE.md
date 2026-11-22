@@ -140,3 +140,4 @@ Propert Cruise integrates a carrier-grade phone verification layer (`PhoneVerifi
 - Utilizes Laravel's standard signed verification URLs.
 - Protected by `verified` middleware.
 - Verifiable via web `/email/verify/{id}/{hash}` or resendable via `/email/verification-notification`.
+

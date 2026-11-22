@@ -9,9 +9,14 @@
             <h3 class="fw-extrabold text-dark mb-1"><i class="fa-solid fa-users-gear text-primary me-2"></i>Global Platform User Directory</h3>
             <p class="text-muted small mb-0">Platform-wide overview of all registered agencies, staff, and system administrators.</p>
         </div>
-        <a href="/admin/login-history" class="btn btn-outline-dark rounded-pill px-3 btn-sm">
-            <i class="fa-solid fa-clock-rotate-left me-1"></i> Global Login History
-        </a>
+        <div class="d-flex gap-2">
+            <a href="/admin/users/create" class="btn btn-primary rounded-pill px-3 btn-sm fw-bold">
+                <i class="fa-solid fa-user-plus me-1"></i> Create User / Agency Staff
+            </a>
+            <a href="/admin/login-history" class="btn btn-outline-dark rounded-pill px-3 btn-sm">
+                <i class="fa-solid fa-clock-rotate-left me-1"></i> Global Login History
+            </a>
+        </div>
     </div>
 
     <!-- FILTER BAR -->

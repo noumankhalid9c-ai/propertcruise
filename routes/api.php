@@ -15,10 +15,13 @@ use App\Http\Controllers\SuperAdmin\LocationDirectoryController;
 use App\Http\Controllers\SuperAdmin\PackageManagementController;
 use App\Http\Controllers\SuperAdmin\PropertyModerationController;
 use App\Http\Controllers\Tenant\AgencyVerificationController as TenantAgencyVerificationController;
+use App\Http\Controllers\Tenant\AttendanceController;
+use App\Http\Controllers\Tenant\CommissionWebController;
 use App\Http\Controllers\Tenant\CompanySettingsController;
 use App\Http\Controllers\Tenant\DealController;
 use App\Http\Controllers\Tenant\FinanceController;
 use App\Http\Controllers\Tenant\LeadCrmController;
+use App\Http\Controllers\Tenant\LeaveController;
 use App\Http\Controllers\Tenant\MarketingController;
 use App\Http\Controllers\Tenant\PayrollController;
 use App\Http\Controllers\Tenant\PropertyManagementController as TenantPropertyController;
@@ -176,6 +179,7 @@ Route::prefix('v1')->group(function () {
             Route::prefix('crm')->group(function () {
                 Route::get('kanban', [LeadCrmController::class, 'kanban']);
                 Route::post('leads/{id}/stage', [LeadCrmController::class, 'updateStage']);
+                Route::post('leads/{id}/assign-agent', [LeadCrmController::class, 'assignAgent']);
                 Route::post('leads/{id}/activity', [LeadCrmController::class, 'logActivity']);
                 Route::post('leads/{id}/dispute', [LeadCrmController::class, 'dispute']);
             });
@@ -202,6 +206,30 @@ Route::prefix('v1')->group(function () {
             // Internal Tasks & Assignments
             Route::apiResource('tasks', TaskController::class);
             Route::post('tasks/{id}/status', [TaskController::class, 'updateStatus']);
+
+            // HR, Attendance & Leave Management
+            Route::prefix('hr')->group(function () {
+                // Attendance
+                Route::post('attendance/check-in', [AttendanceController::class, 'checkIn']);
+                Route::post('attendance/check-out', [AttendanceController::class, 'checkOut']);
+                Route::get('attendance', [AttendanceController::class, 'index']);
+                Route::post('attendance/{id}/correct', [AttendanceController::class, 'correct']);
+
+                // Leave Management
+                Route::get('leaves', [LeaveController::class, 'index']);
+                Route::post('leaves', [LeaveController::class, 'store']);
+                Route::get('leaves/balance', [LeaveController::class, 'balance']);
+                Route::post('leaves/{id}/approve', [LeaveController::class, 'approve']);
+                Route::post('leaves/{id}/reject', [LeaveController::class, 'reject']);
+            });
+
+            // Configurable Commissions & Statements
+            Route::prefix('commissions')->group(function () {
+                Route::get('rules', [CommissionWebController::class, 'rules']);
+                Route::post('rules', [CommissionWebController::class, 'storeRule']);
+                Route::get('statement', [CommissionWebController::class, 'statement']);
+                Route::get('report', [CommissionWebController::class, 'report']);
+            });
 
             // Marketing & AI Tools
             Route::prefix('marketing')->group(function () {

@@ -22,6 +22,9 @@
                 <i class="fa-solid fa-compass text-primary me-2"></i>PROPERT <span class="text-primary">CRUISE</span>
             </a>
             <div class="d-flex align-items-center gap-3">
+                <a href="/properties/create" class="btn btn-success btn-sm fw-bold rounded-pill px-3 shadow-sm">
+                    <i class="fa-solid fa-circle-plus me-1"></i> + Add Property
+                </a>
                 <a href="/societies" class="btn btn-outline-secondary btn-sm fw-semibold rounded-pill px-3">Societies Directory</a>
                 <a href="/workspace" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3">Agency CRM</a>
                 <a href="/admin" class="btn btn-dark btn-sm fw-semibold rounded-pill px-3">Super Admin</a>

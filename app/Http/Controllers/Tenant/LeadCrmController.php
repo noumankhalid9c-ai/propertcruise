@@ -125,5 +125,30 @@ class LeadCrmController extends Controller
 
         return $this->success($dispute, 'Lead dispute submitted for Super Admin review.', 201);
     }
+
+    /**
+     * Level 2 Assignment: Agency Manager assigns lead to an agency agent.
+     */
+    public function assignAgent(Request $request, int $id, \App\Services\Lead\GlobalLeadManagementService $leadService): JsonResponse
+    {
+        $lead = Lead::findOrFail($id);
+
+        $validated = $request->validate([
+            'assigned_user_id' => 'required|exists:users,id',
+            'notes' => 'nullable|string|max:500',
+        ]);
+
+        $employee = \App\Models\User::where('company_id', $lead->company_id)->findOrFail($validated['assigned_user_id']);
+
+        $updatedLead = $leadService->assignToEmployee(
+            lead: $lead,
+            employee: $employee,
+            assigner: $request->user(),
+            notes: $validated['notes'] ?? null
+        );
+
+        return $this->success($updatedLead->fresh(['assignedAgent']), 'Lead successfully assigned to agent.');
+    }
 }
+
 

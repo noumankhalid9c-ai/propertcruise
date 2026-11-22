@@ -22,6 +22,9 @@
                 <i class="fa-solid fa-compass text-primary me-2"></i>PROPERT <span class="text-primary">CRUISE</span>
             </a>
             <div class="d-flex align-items-center gap-3">
+                <a href="/properties/create" class="btn btn-success btn-sm fw-bold rounded-pill px-3 shadow-sm">
+                    <i class="fa-solid fa-circle-plus me-1"></i> + Add Property
+                </a>
                 <a href="/properties" class="btn btn-outline-secondary btn-sm fw-semibold rounded-pill px-3">All Properties</a>
                 <a href="/workspace" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3">Agency CRM</a>
             </div>
@@ -29,6 +32,25 @@
     </nav>
 
     <div class="container py-4">
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show border-0 bg-success text-white py-3 mb-4 rounded-3 shadow-sm" role="alert">
+                <i class="fa-solid fa-circle-check me-2"></i> {{ session('success') }}
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if(!$property->isApproved() && !$property->isPublished())
+            <div class="alert border-0 text-dark py-3 px-4 mb-4 rounded-3 shadow-sm" style="background: #fef08a; border-left: 5px solid #eab308 !important;">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fa-solid fa-clock-rotate-left text-warning fs-3"></i>
+                    <div>
+                        <div class="fw-bold fs-6">MODERATION IN PROGRESS (Status: {{ strtoupper($property->moderation_status->value) }})</div>
+                        <div class="small text-muted">This property is currently under review by our moderation team. It is not yet publicly visible to other buyers on the marketplace.</div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb small">
                 <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Home</a></li>
@@ -62,9 +84,27 @@
         </div>
 
         <!-- GALLERY -->
-        <div class="hero-gallery mb-5 shadow-sm">
-            <img src="{{ $property->media->first()?->file_url ?? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80' }}" alt="{{ $property->title }}">
+        <div class="hero-gallery mb-3 shadow-sm position-relative">
+            <img id="mainGalleryImg" src="{{ $property->media->where('media_type', 'image')->first()?->file_url ?? $property->media->first()?->file_url ?? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80' }}" alt="{{ $property->title }}">
+            @if($property->media->where('media_type', 'image')->count() > 1)
+                <span class="position-absolute bottom-0 end-0 m-3 badge bg-dark text-white px-3 py-2 rounded-pill shadow">
+                    <i class="fa-solid fa-camera me-1"></i> {{ $property->media->where('media_type', 'image')->count() }} Photos Available
+                </span>
+            @endif
         </div>
+
+        @if($property->media->where('media_type', 'image')->count() > 1)
+            <!-- GALLERY THUMBNAILS -->
+            <div class="d-flex gap-2 overflow-x-auto pb-3 mb-5">
+                @foreach($property->media->where('media_type', 'image') as $img)
+                    <div class="rounded-3 border overflow-hidden shadow-sm" style="width: 100px; height: 70px; min-width: 100px; cursor: pointer;" onclick="document.getElementById('mainGalleryImg').src = '{{ $img->file_url }}'">
+                        <img src="{{ $img->file_url }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="mb-4"></div>
+        @endif
 
         <div class="row g-5">
             <div class="col-lg-8">
@@ -115,32 +155,82 @@
                         <div class="amenity-pill"><i class="fa-solid fa-droplet text-info me-2"></i> Clean Water Supply</div>
                     </div>
                 </div>
+
+                <!-- VIDEO VIRTUAL TOUR & WALKTHROUGH -->
+                @php
+                    $videoUrl = $property->specifications['video_url'] ?? null;
+                    if (!$videoUrl && $property->media->where('media_type', 'video')->count() > 0) {
+                        $videoUrl = $property->media->where('media_type', 'video')->first()->file_url;
+                    }
+
+                    $embedUrl = null;
+                    if ($videoUrl) {
+                        if (str_contains($videoUrl, 'youtube.com/watch?v=')) {
+                            $vId = explode('&', explode('watch?v=', $videoUrl)[1] ?? '')[0];
+                            $embedUrl = "https://www.youtube.com/embed/{$vId}";
+                        } elseif (str_contains($videoUrl, 'youtu.be/')) {
+                            $vId = explode('?', explode('youtu.be/', $videoUrl)[1] ?? '')[0];
+                            $embedUrl = "https://www.youtube.com/embed/{$vId}";
+                        } elseif (str_contains($videoUrl, 'vimeo.com/')) {
+                            $vId = explode('?', explode('vimeo.com/', $videoUrl)[1] ?? '')[0];
+                            $embedUrl = "https://player.vimeo.com/video/{$vId}";
+                        }
+                    }
+                @endphp
+
+                @if($embedUrl)
+                    <div class="bg-white p-4 rounded-4 border mb-4 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0 text-dark"><i class="fa-brands fa-youtube text-danger me-2"></i>Video Virtual Tour & Walkthrough</h5>
+                            <span class="badge bg-danger-subtle text-danger"><i class="fa-solid fa-play me-1"></i> HD Video Tour</span>
+                        </div>
+                        <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm border">
+                            <iframe src="{{ $embedUrl }}" title="Property Video Tour" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                @endif
             </div>
 
             <!-- CONTACT AGENT SIDEBAR -->
             <div class="col-lg-4">
                 <div class="contact-box shadow-sm">
+                    @php
+                        $contactName = $property->specifications['contact_name'] ?? $property->assignedAgent?->name ?? $property->company?->representative_name ?? 'Property Owner';
+                        $contactPhone = $property->specifications['contact_phone'] ?? $property->company?->phone ?? '+92 321 8889900';
+                        $contactWhatsapp = $property->specifications['contact_whatsapp'] ?? $contactPhone;
+                        $listedBy = $property->specifications['listed_by'] ?? ($property->company_id ? 'agency' : 'owner');
+                    @endphp
+
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 55px; height: 55px; font-size: 1.4rem;">
-                            <i class="fa-solid fa-user-tie"></i>
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 55px; height: 55px; font-size: 1.4rem;">
+                            <i class="fa-solid {{ $listedBy === 'owner' ? 'fa-user-check' : 'fa-user-tie' }}"></i>
                         </div>
                         <div>
-                            <h6 class="fw-bold mb-0">{{ $property->assignedAgent?->name ?? 'Malik Tariq' }}</h6>
-                            <span class="text-muted small">{{ $property->company?->name ?? 'Apex Properties DHA' }}</span>
-                            @if($property->isAgencyVerified())
-                                <div class="text-success small fw-semibold"><i class="fa-solid fa-certificate me-1"></i> Verified Agency</div>
-                            @else
-                                <div class="text-secondary small"><i class="fa-solid fa-building me-1"></i> Real Estate Agency</div>
-                            @endif
+                            <h6 class="fw-bold mb-0">{{ $contactName }}</h6>
+                            <span class="text-muted small">
+                                @if($listedBy === 'owner')
+                                    <span class="badge bg-success-subtle text-success">Direct Property Owner</span>
+                                @elseif($property->company)
+                                    {{ $property->company->name }}
+                                @else
+                                    <span class="badge bg-info-subtle text-info">Verified Lister</span>
+                                @endif
+                            </span>
                         </div>
                     </div>
 
                     <div class="d-grid gap-2 mb-4">
-                        <a href="https://wa.me/923218889900?text=I am interested in {{ urlencode($property->title) }} (Code: {{ $property->unique_code }})" target="_blank" class="btn btn-success fw-bold py-2 rounded-3">
-                            <i class="fa-brands fa-whatsapp me-2"></i> WhatsApp Agent
+                        @php
+                            $waNumber = preg_replace('/[^0-9]/', '', $contactWhatsapp);
+                            if (str_starts_with($waNumber, '0')) {
+                                $waNumber = '92' . substr($waNumber, 1);
+                            }
+                        @endphp
+                        <a href="https://wa.me/{{ $waNumber }}?text=Hello, I am interested in your property on Propert Cruise: {{ urlencode($property->title) }} (Code: {{ $property->unique_code }})" target="_blank" class="btn btn-success fw-bold py-2 rounded-3 shadow-sm">
+                            <i class="fa-brands fa-whatsapp me-2"></i> Chat on WhatsApp
                         </a>
-                        <button class="btn btn-outline-dark fw-bold py-2 rounded-3" onclick="alert('Direct Agency Contact: {{ $property->company?->phone ?? '+92 321 8889900' }}')">
-                            <i class="fa-solid fa-phone me-2"></i> Call Agency
+                        <button class="btn btn-outline-dark fw-bold py-2 rounded-3" onclick="alert('Contact Phone: {{ $contactPhone }}')">
+                            <i class="fa-solid fa-phone me-2"></i> Call: {{ $contactPhone }}
                         </button>
                     </div>
 

@@ -15,6 +15,7 @@ class Company extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'agency_code',
         'name',
         'registered_business_name',
         'business_registration_number',
@@ -24,6 +25,7 @@ class Company extends Model
         'whatsapp',
         'website',
         'representative_name',
+        'description',
         'address',
         'city',
         'logo_url',
@@ -35,6 +37,7 @@ class Company extends Model
         'verification_documents',
         'verified_at',
         'verified_by_user_id',
+        'owner_id',
         'status',
     ];
 
@@ -44,6 +47,23 @@ class Company extends Model
         'verification_documents' => 'array',
         'verified_at' => 'datetime',
     ];
+
+    protected static function boot(): void
+    {
+        parent::boot();
+
+        static::creating(function (Company $company) {
+            if (empty($company->agency_code)) {
+                $lastId = (int)(static::withTrashed()->max('id') ?? 0);
+                $company->agency_code = 'PC-' . str_pad((string)($lastId + 1), 3, '0', STR_PAD_LEFT);
+            }
+        });
+    }
+
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'owner_id');
+    }
 
     public function verifiedBy(): BelongsTo
     {
@@ -105,6 +125,26 @@ class Company extends Model
     public function leads(): HasMany
     {
         return $this->hasMany(Lead::class);
+    }
+
+    public function deals(): HasMany
+    {
+        return $this->hasMany(Deal::class);
+    }
+
+    public function commissions(): HasMany
+    {
+        return $this->hasMany(Commission::class);
+    }
+
+    public function platformInvoices(): HasMany
+    {
+        return $this->hasMany(PlatformInvoice::class);
+    }
+
+    public function leadAssignmentHistories(): HasMany
+    {
+        return $this->hasMany(LeadAssignmentHistory::class, 'to_company_id');
     }
 
     public function auditLogs(): HasMany

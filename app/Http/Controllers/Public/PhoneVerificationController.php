@@ -62,3 +62,4 @@ class PhoneVerificationController extends Controller
         ], 'Phone number verified successfully.');
     }
 }
+

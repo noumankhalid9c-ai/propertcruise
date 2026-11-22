@@ -41,9 +41,20 @@ class RolePermissionSeeder extends Seeder
             ['name' => 'Approve Leads', 'slug' => 'leads.approve', 'module' => 'leads'],
             ['name' => 'Assign Leads', 'slug' => 'leads.assign', 'module' => 'leads'],
             ['name' => 'Transfer Leads', 'slug' => 'leads.transfer', 'module' => 'leads'],
+            ['name' => 'Follow up Leads', 'slug' => 'leads.followup', 'module' => 'leads'],
             ['name' => 'Export Leads', 'slug' => 'leads.export', 'module' => 'leads'],
             ['name' => 'Manage Leads', 'slug' => 'leads.manage', 'module' => 'leads'],
+            ['name' => 'Manage CRM Pipeline', 'slug' => 'crm.manage', 'module' => 'leads'],
             ['name' => 'Dispute Leads', 'slug' => 'leads.dispute', 'module' => 'leads'],
+
+            // Global Leads (Platform Super Admin)
+            ['name' => 'View Global Leads', 'slug' => 'global_leads.view', 'module' => 'global_leads'],
+            ['name' => 'Create Global Leads', 'slug' => 'global_leads.create', 'module' => 'global_leads'],
+            ['name' => 'Edit Global Leads', 'slug' => 'global_leads.edit', 'module' => 'global_leads'],
+            ['name' => 'Assign Global Leads', 'slug' => 'global_leads.assign', 'module' => 'global_leads'],
+            ['name' => 'Transfer Global Leads', 'slug' => 'global_leads.transfer', 'module' => 'global_leads'],
+            ['name' => 'Export Global Leads', 'slug' => 'global_leads.export', 'module' => 'global_leads'],
+            ['name' => 'View Global Reports', 'slug' => 'global_reports.view', 'module' => 'global_leads'],
 
             // Properties module
             ['name' => 'View Properties', 'slug' => 'properties.view', 'module' => 'properties'],
@@ -65,6 +76,13 @@ class RolePermissionSeeder extends Seeder
 
             // Agencies & Verification
             ['name' => 'View Agencies', 'slug' => 'agencies.view', 'module' => 'agencies'],
+            ['name' => 'Create Agencies', 'slug' => 'agencies.create', 'module' => 'agencies'],
+            ['name' => 'Edit Agencies', 'slug' => 'agencies.edit', 'module' => 'agencies'],
+            ['name' => 'Delete Agencies', 'slug' => 'agencies.delete', 'module' => 'agencies'],
+            ['name' => 'Activate Agencies', 'slug' => 'agencies.activate', 'module' => 'agencies'],
+            ['name' => 'Suspend Agencies', 'slug' => 'agencies.suspend', 'module' => 'agencies'],
+            ['name' => 'Clone Agency Workspace', 'slug' => 'agencies.clone', 'module' => 'agencies'],
+            ['name' => 'Access Agency Workspace', 'slug' => 'agencies.access_workspace', 'module' => 'agencies'],
             ['name' => 'Verify Agencies', 'slug' => 'agencies.verify', 'module' => 'agencies'],
             ['name' => 'Manage Agencies', 'slug' => 'agencies.manage', 'module' => 'agencies'],
 
@@ -119,9 +137,24 @@ class RolePermissionSeeder extends Seeder
             'properties.approve',
             'properties.reject',
             'properties.verify',
-            'agencies.verify',
             'properties.duplicate.review',
             'properties.report.manage',
+            'agencies.create',
+            'agencies.edit',
+            'agencies.delete',
+            'agencies.activate',
+            'agencies.suspend',
+            'agencies.clone',
+            'agencies.access_workspace',
+            'agencies.verify',
+            'agencies.manage',
+            'global_leads.view',
+            'global_leads.create',
+            'global_leads.edit',
+            'global_leads.assign',
+            'global_leads.transfer',
+            'global_leads.export',
+            'global_reports.view',
         ];
         $companyOwnerPermissions = array_values(array_diff($allPermissionSlugs, $platformOnlyPermissions));
 
@@ -140,7 +173,11 @@ class RolePermissionSeeder extends Seeder
                     'users.view', 'properties.view', 'properties.submit', 'properties.approve', 'properties.reject',
                     'properties.publish', 'properties.archive', 'properties.verify', 'properties.report.view',
                     'properties.report.manage', 'properties.duplicate.review', 'properties.expiry.manage',
-                    'agencies.view', 'agencies.verify', 'reports.view', 'reports.export', 'audit.view',
+                    'agencies.view', 'agencies.create', 'agencies.edit', 'agencies.activate', 'agencies.suspend',
+                    'agencies.clone', 'agencies.access_workspace', 'agencies.verify', 'agencies.manage',
+                    'global_leads.view', 'global_leads.create', 'global_leads.edit', 'global_leads.assign',
+                    'global_leads.transfer', 'global_leads.export', 'global_reports.view',
+                    'reports.view', 'reports.export', 'audit.view',
                 ],
             ],
             UserRole::SUPPORT_ADMIN->value => [

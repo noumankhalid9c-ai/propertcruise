@@ -162,3 +162,4 @@ The `DuplicatePropertyDetectorService` protects buyers against duplicate and fak
     - `duration_days`: Integer listing lifespan (default 60).
     - `additional_days`: Integer days to extend.
     - `original_property_id`: Required when marking duplicate.
+

@@ -1,0 +1,1233 @@
+%PDF-1.4
+%����
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 9327 >>
+stream
+0.85 0.88 0.92 rg 40.00 32.00 515.28 0.8 re f
+BT /F1 8 Tf 40.00 22.00 Td (Propert Cruise SaaS — Operator Guide & Roadmap Matrix) Tj ET
+BT /F2 8 Tf 500.28 22.00 Td (Page 1 of 6) Tj ET
+0.043 0.071 0.137 rg
+40.00 716.89 515.28 95.00 re f
+0.961 0.643 0.094 rg
+40.00 716.89 6.00 95.00 re f
+1.000 1.000 1.000 rg
+BT /F2 22 Tf 60.00 776.89 Td (PROPERT CRUISE) Tj ET
+0.600 0.750 0.950 rg
+BT /F1 11 Tf 60.00 754.89 Td (Multi-Tenant Real Estate SaaS Marketplace & CRM Platform) Tj ET
+0.960 0.640 0.090 rg
+BT /F2 9 Tf 60.00 734.89 Td (OPERATOR USER MANUAL, VERIFICATION SUITE & PENDING ROADMAP) Tj ET
+0.930 0.960 1.000 rg
+40.00 586.89 515.28 100.00 re f
+0.200 0.500 0.900 rg
+40.00 586.89 4.00 100.00 re f
+0.200 0.500 0.900 rg
+BT /F2 9.5 Tf 54.00 670.89 Td (EXECUTIVE SYSTEM ARCHITECTURE) Tj ET
+0.050 0.300 0.700 rg
+BT /F1 8.5 Tf 54.00 654.89 Td (Platform: Propert Cruise Multi-Tenant Real Estate SaaS & Zameen-Style Marketplace) Tj ET
+0.050 0.300 0.700 rg
+BT /F1 8.5 Tf 54.00 641.89 Td (Target Market: Lahore, Pakistan \(Standardized Marla / Kanal to Sq Ft normalizer\)) Tj ET
+0.050 0.300 0.700 rg
+BT /F1 8.5 Tf 54.00 628.89 Td (Technology Stack: Laravel 12.72.0 | PHP 8.2+ | MySQL 8.0 & SQLite | Tailwind CSS | Blade) Tj ET
+0.050 0.300 0.700 rg
+BT /F1 8.5 Tf 54.00 615.89 Td (Multi-Tenancy: Cryptographically isolated company portals with independent subdomains) Tj ET
+0.050 0.300 0.700 rg
+BT /F1 8.5 Tf 54.00 602.89 Td (Active Local Server: http://127.0.0.1:8000 \(Running live on port 8000\)) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 564.89 Td (1. Authorized System Accounts Matrix) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 545.89 Td (The platform is pre-seeded with realistic demonstration accounts spanning all administrative) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 532.89 Td (and operational levels. Use the credentials below to test each user role:) Tj ET
+0.120 0.200 0.350 rg
+40.00 510.89 515.28 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 46.00 515.89 Td (Role Name) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 131.00 515.89 Td (Portal / Scope) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 236.00 515.89 Td (Login Email) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 376.00 515.89 Td (Password) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 451.00 515.89 Td (Permissions) Tj ET
+0.970 0.980 0.990 rg
+40.00 494.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 494.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 499.89 Td (Super Admin) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 131.00 499.89 Td (Central Platform \(/admin\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 236.00 499.89 Td (admin@propertcruise.com) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 376.00 499.89 Td (Admin@12345) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 451.00 499.89 Td (Global Unrestricted) Tj ET
+1.000 1.000 1.000 rg
+40.00 478.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 478.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 483.89 Td (Apex Owner) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 131.00 483.89 Td (Agency PC-001 \(DHA\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 236.00 483.89 Td (tariq@apexproperties.pk) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 376.00 483.89 Td (password) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 451.00 483.89 Td (Full Tenant Control) Tj ET
+0.970 0.980 0.990 rg
+40.00 462.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 462.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 467.89 Td (Apex Manager) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 131.00 467.89 Td (Agency PC-001 \(DHA\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 236.00 467.89 Td (farhan@apexproperties.pk) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 376.00 467.89 Td (password) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 451.00 467.89 Td (CRM & Staff Lead Assign) Tj ET
+1.000 1.000 1.000 rg
+40.00 446.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 446.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 451.89 Td (Apex Agent) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 131.00 451.89 Td (Agency PC-001 \(DHA\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 236.00 451.89 Td (sara@apexproperties.pk) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 376.00 451.89 Td (password) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 451.00 451.89 Td (Assigned Leads & Deals) Tj ET
+0.970 0.980 0.990 rg
+40.00 430.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 430.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 435.89 Td (Lahore Est. Owner) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 131.00 435.89 Td (Agency PC-002 \(Gulberg\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 236.00 435.89 Td (usman@lahoreestategroup.com) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 376.00 435.89 Td (password) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 451.00 435.89 Td (Full Tenant Control) Tj ET
+1.000 1.000 1.000 rg
+40.00 414.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 414.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 419.89 Td (Lahore Est. Agent) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 131.00 419.89 Td (Agency PC-002 \(Gulberg\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 236.00 419.89 Td (hamza@lahoreestategroup.com) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 376.00 419.89 Td (password) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 451.00 419.89 Td (Assigned Leads & Deals) Tj ET
+0.970 0.980 0.990 rg
+40.00 398.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 398.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 403.89 Td (Bahria Experts Owner) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 131.00 403.89 Td (Agency PC-003 \(Bahria\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 236.00 403.89 Td (rafique@bahriatownexperts.com) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 376.00 403.89 Td (password) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 451.00 403.89 Td (Full Tenant Control) Tj ET
+1.000 1.000 1.000 rg
+40.00 382.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 382.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 387.89 Td (Bahria Experts Agent) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 131.00 387.89 Td (Agency PC-003 \(Bahria\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 236.00 387.89 Td (ali@bahriatownexperts.com) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 376.00 387.89 Td (password) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 451.00 387.89 Td (Assigned Leads & Deals) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 362.89 Td (2. Primary Navigation Endpoints) Tj ET
+0.120 0.200 0.350 rg
+40.00 334.89 515.28 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 46.00 339.89 Td (Module / Function) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 146.00 339.89 Td (Direct Local URL) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 311.00 339.89 Td (Primary Capabilities) Tj ET
+0.970 0.980 0.990 rg
+40.00 318.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 318.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 323.89 Td (Public Marketplace) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 146.00 323.89 Td (http://127.0.0.1:8000/) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 311.00 323.89 Td (Zameen-style search, buy/rent tabs, Lahore filters) Tj ET
+1.000 1.000 1.000 rg
+40.00 302.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 302.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 307.89 Td (Property Search) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 146.00 307.89 Td (http://127.0.0.1:8000/properties) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 311.00 307.89 Td (Area filters \(Marla/Kanal\), verified badges, gallery) Tj ET
+0.970 0.980 0.990 rg
+40.00 286.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 286.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 291.89 Td (Lahore Societies) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 146.00 291.89 Td (http://127.0.0.1:8000/societies) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 311.00 291.89 Td (Hierarchy tree: DHA 1-10 & 9 Prism, Bahria, Lake City) Tj ET
+1.000 1.000 1.000 rg
+40.00 270.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 270.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 275.89 Td (B2B SaaS Pricing) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 146.00 275.89 Td (http://127.0.0.1:8000/packages) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 311.00 275.89 Td (Basic, Premium, Gold, Custom pricing tiers matrix) Tj ET
+0.970 0.980 0.990 rg
+40.00 254.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 254.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 259.89 Td (Agency Registration) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 146.00 259.89 Td (http://127.0.0.1:8000/register-agency) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 311.00 259.89 Td (Self-onboarding with 14-day automated trial provisioning) Tj ET
+1.000 1.000 1.000 rg
+40.00 238.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 238.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 243.89 Td (Super Admin Center) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 146.00 243.89 Td (http://127.0.0.1:8000/admin) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 311.00 243.89 Td (12 summary KPIs, agency provisioning, lead distribution) Tj ET
+0.970 0.980 0.990 rg
+40.00 222.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 222.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 227.89 Td (Agency CRM Workspace) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 146.00 227.89 Td (http://127.0.0.1:8000/workspace) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 311.00 227.89 Td (13-stage Kanban, deals, payroll payslips, P&L ledgers) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 8166 >>
+stream
+0.85 0.88 0.92 rg 40.00 806.89 515.28 0.8 re f
+BT /F2 8 Tf 40.00 813.89 Td (PROPERT CRUISE — USER MANUAL & SYSTEM VERIFICATION) Tj ET
+BT /F2 8 Tf 455.28 813.89 Td (MULTI-TENANT SAAS) Tj ET
+0.85 0.88 0.92 rg 40.00 32.00 515.28 0.8 re f
+BT /F1 8 Tf 40.00 22.00 Td (Propert Cruise SaaS — Operator Guide & Roadmap Matrix) Tj ET
+BT /F2 8 Tf 500.28 22.00 Td (Page 2 of 6) Tj ET
+0.080 0.180 0.360 rg
+40.00 748.89 515.28 24.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 50.00 754.89 Td (SECTION 1: SUPER ADMIN PLATFORM COMMAND CENTER) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 725.89 Td (The Super Admin Dashboard \(/admin\) serves as the centralized cockpit for platform owners to) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 712.89 Td (supervise multi-tenant agencies, moderate listings, route global leads, and manage system) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 699.89 Td (roles.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 685.89 Td (1.1 The 12 Platform Summary KPI Cards) Tj ET
+0.120 0.200 0.350 rg
+40.00 657.89 515.28 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 46.00 662.89 Td (KPI Metric) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 151.00 662.89 Td (Real-Time Value) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 246.00 662.89 Td (Operational Function & Business Significance) Tj ET
+0.970 0.980 0.990 rg
+40.00 641.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 641.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 646.89 Td (Total Agencies) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 646.89 Td (4 Agencies) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 646.89 Td (Total registered real estate agencies and B2B brokerages.) Tj ET
+1.000 1.000 1.000 rg
+40.00 625.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 625.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 630.89 Td (Active Agencies) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 630.89 Td (4 Active) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 630.89 Td (Agencies operational with open workspace access and publishing rights.) Tj ET
+0.970 0.980 0.990 rg
+40.00 609.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 609.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 614.89 Td (Suspended Agencies) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 614.89 Td (0 Suspended) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 614.89 Td (Restricted agencies blocked from workspace due to billing or compliance.) Tj ET
+1.000 1.000 1.000 rg
+40.00 593.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 593.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 598.89 Td (Total Agency Users) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 598.89 Td (10 Staff Members) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 598.89 Td (Agency owners, branch managers, and licensed real estate agents.) Tj ET
+0.970 0.980 0.990 rg
+40.00 577.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 577.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 582.89 Td (Total Leads) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 582.89 Td (25 Leads) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 582.89 Td (Aggregate property inquiries generated across all channels.) Tj ET
+1.000 1.000 1.000 rg
+40.00 561.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 561.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 566.89 Td (Unassigned Leads) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 566.89 Td (5 Unassigned) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 566.89 Td (Inquiries in the platform unassigned pool awaiting agency routing.) Tj ET
+0.970 0.980 0.990 rg
+40.00 545.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 545.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 550.89 Td (Assigned to Agencies) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 550.89 Td (20 Distributed) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 550.89 Td (Leads routed to licensed agencies for sales pipeline follow-up.) Tj ET
+1.000 1.000 1.000 rg
+40.00 529.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 529.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 534.89 Td (Leads in Progress) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 534.89 Td (11 Active Leads) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 534.89 Td (Leads actively in contacted, meeting scheduled, or site visit stages.) Tj ET
+0.970 0.980 0.990 rg
+40.00 513.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 513.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 518.89 Td (Converted Leads) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 518.89 Td (3 Deals Won) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 518.89 Td (Leads successfully converted into finalized property transactions.) Tj ET
+1.000 1.000 1.000 rg
+40.00 497.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 497.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 502.89 Td (Lost Leads) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 502.89 Td (4 Lost / Disqualified) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 502.89 Td (Inquiries marked unresponsive, out of budget, or lost to competitors.) Tj ET
+0.970 0.980 0.990 rg
+40.00 481.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 481.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 486.89 Td (Total Properties) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 486.89 Td (10 Listings) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 486.89 Td (Active moderated inventory listings published across all tenants.) Tj ET
+1.000 1.000 1.000 rg
+40.00 465.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 465.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 470.89 Td (Total Transactions) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 151.00 470.89 Td (4 Closed Deals) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 246.00 470.89 Td (Property sale agreements and token bayana transactions finalized.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 445.89 Td (1.2 Agency Management & Unique Agency IDs) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 426.89 Td (Every registered agency receives a sequential, standardized Agency Code \(e.g. PC-001, PC-002,) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 413.89 Td (PC-003\) paired with an independent Tenant ID and canonical subdomain) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 400.89 Td (\([slug].propertcruise.test\).) Tj ET
+1.000 0.980 0.900 rg
+40.00 296.89 515.28 100.00 re f
+0.900 0.600 0.100 rg
+40.00 296.89 4.00 100.00 re f
+0.900 0.600 0.100 rg
+BT /F2 9.5 Tf 54.00 380.89 Td (AGENCY LIFECYCLE MANAGEMENT RULES) Tj ET
+0.600 0.350 0.050 rg
+BT /F1 8.5 Tf 54.00 364.89 Td (1. Active Status: Agency staff have full access to their CRM workspace and can publish approved listings.) Tj ET
+0.600 0.350 0.050 rg
+BT /F1 8.5 Tf 54.00 351.89 Td (2. Suspended Status: Instantly restricts CRM workspace access across all agency staff \(returns HTTP 403 Forbidden\).) Tj ET
+0.600 0.350 0.050 rg
+BT /F1 8.5 Tf 54.00 338.89 Td (3. Deactivated / Soft-Deleted: Safely archives tenant data while preserving immutable financial and audit logs.) Tj ET
+0.600 0.350 0.050 rg
+BT /F1 8.5 Tf 54.00 325.89 Td (4. Workspace Inspection Mode: Super Admins can click 'Open Agency Workspace' to inspect any tenant CRM with a) Tj ET
+0.600 0.350 0.050 rg
+BT /F1 8.5 Tf 54.00 312.89 Td (   prominent sticky warning banner and an instant 1-click 'Return to Super Admin' button.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 274.89 Td (1.3 Workspace Cloning Accelerator) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 255.89 Td (The Workspace Cloning Engine \(AgencyWorkspaceCloningService\) enables rapid provisioning by) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 242.89 Td (replicating existing configurations while maintaining strict tenant isolation:) Tj ET
+0.150 0.200 0.280 rg
+BT /F3 8.5 Tf 40.00 230.39 Td (- Cloned Elements: 13 CRM Pipeline Stages & SLA hours, Custom Role Templates,) Tj ET
+0.150 0.200 0.280 rg
+BT /F3 8.5 Tf 40.00 217.39 Td (Workspace Currency & Marla Units.) Tj ET
+0.700 0.100 0.100 rg
+BT /F2 8.5 Tf 40.00 204.39 Td (- Strictly Excluded: Customer records, leads, deals, private property listings,) Tj ET
+0.700 0.100 0.100 rg
+BT /F2 8.5 Tf 40.00 191.39 Td (payroll records, and credentials.) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 6162 >>
+stream
+0.85 0.88 0.92 rg 40.00 806.89 515.28 0.8 re f
+BT /F2 8 Tf 40.00 813.89 Td (PROPERT CRUISE — USER MANUAL & SYSTEM VERIFICATION) Tj ET
+BT /F2 8 Tf 455.28 813.89 Td (MULTI-TENANT SAAS) Tj ET
+0.85 0.88 0.92 rg 40.00 32.00 515.28 0.8 re f
+BT /F1 8 Tf 40.00 22.00 Td (Propert Cruise SaaS — Operator Guide & Roadmap Matrix) Tj ET
+BT /F2 8 Tf 500.28 22.00 Td (Page 3 of 6) Tj ET
+0.080 0.180 0.360 rg
+40.00 748.89 515.28 24.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 50.00 754.89 Td (SECTION 2: GLOBAL LEAD MANAGEMENT & TWO-LEVEL ROUTING ENGINE) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 725.89 Td (Propert Cruise implements a two-level lead distribution architecture designed to ensure fair,) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 712.89 Td (transparent, and strictly tracked lead routing from platform intake to field sales conversion.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 698.89 Td (2.1 Two-Level Lead Distribution Flowchart) Tj ET
+0.950 0.960 0.980 rg
+40.00 560.89 515.28 128.00 re f
+0.400 0.450 0.550 rg
+40.00 560.89 4.00 128.00 re f
+0.400 0.450 0.550 rg
+BT /F2 9.5 Tf 54.00 672.89 Td (LEAD ROUTING ARCHITECTURE) Tj ET
+0.100 0.150 0.250 rg
+BT /F1 8.5 Tf 54.00 656.89 Td ([INCOMING LEADS] Public Marketplace Inquiries, Social Media Ads, Direct Super Admin Entry) Tj ET
+0.100 0.150 0.250 rg
+BT /F1 8.5 Tf 54.00 643.89 Td (        |) Tj ET
+0.100 0.150 0.250 rg
+BT /F1 8.5 Tf 54.00 630.89 Td (        v  LEVEL 1: Platform Super Admin -> Agency Selection \(/admin/leads/assign\)) Tj ET
+0.100 0.150 0.250 rg
+BT /F1 8.5 Tf 54.00 617.89 Td ([ASSIGNED AGENCY WORKSPACE] \(Scoped to Tenant ID, visible on Agency Kanban\)) Tj ET
+0.100 0.150 0.250 rg
+BT /F1 8.5 Tf 54.00 604.89 Td (        |) Tj ET
+0.100 0.150 0.250 rg
+BT /F1 8.5 Tf 54.00 591.89 Td (        v  LEVEL 2: Agency Owner / Manager -> Internal Staff Agent \(POST .../assign-agent\)) Tj ET
+0.100 0.150 0.250 rg
+BT /F1 8.5 Tf 54.00 578.89 Td ([LICENSED SALES CONSULTANT] Follows up via Phone/WhatsApp, logs activities, schedules site visits) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 538.89 Td (2.2 Manual Lead Intake & Real-Time Duplicate Detection) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 519.89 Td (Super Admins can manually enter hot inquiries via /admin/leads/create with automatic code) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 506.89 Td (generation \(PC-LD-XXXXX\):) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 493.89 Td (- Full Inquiry Profile: Customer name, phone, WhatsApp, email, purpose) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 480.89 Td (\(buy/rent/invest/wanted\), target society \(DHA, Bahria, Gulberg\), property category, size) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 467.89 Td (\(Marla/Kanal\), budget in PKR, source, priority, and client notes.) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 454.89 Td (- Real-Time Duplicate Check: An asynchronous verification scans phone numbers and email) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 441.89 Td (addresses across all platform records. If a matching lead exists, an alert highlights the) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 428.89 Td (existing lead code, assigned agency, and status.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 414.89 Td (2.3 Lead Reassignment, Transfers & Unassign Workflows) Tj ET
+0.120 0.200 0.350 rg
+40.00 386.89 515.28 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 46.00 391.89 Td (Action Type) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 141.00 391.89 Td (Endpoint / Trigger) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 286.00 391.89 Td (Operational Mechanics & Audit Behavior) Tj ET
+0.970 0.980 0.990 rg
+40.00 370.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 370.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 375.89 Td (Level 1 Assign) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 141.00 375.89 Td (POST /admin/leads/{id}/assign) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 286.00 375.89 Td (Assigns company_id, resets pipeline to agency's default stage, creates history log.) Tj ET
+1.000 1.000 1.000 rg
+40.00 354.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 354.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 359.89 Td (Bulk Assign) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 141.00 359.89 Td (POST /admin/leads/bulk-assign) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 286.00 359.89 Td (Distributes multiple selected leads to an agency in a single batch operation.) Tj ET
+0.970 0.980 0.990 rg
+40.00 338.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 338.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 343.89 Td (Inter-Agency Transfer) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 141.00 343.89 Td (POST /admin/leads/{id}/transfer) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 286.00 343.89 Td (Transfers lead from Agency A to Agency B \(e.g. client changed location to Bahria\).) Tj ET
+1.000 1.000 1.000 rg
+40.00 322.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 322.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 327.89 Td (Unassign to Pool) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 141.00 327.89 Td (POST /admin/leads/{id}/unassign) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 286.00 327.89 Td (Clears company_id back to NULL, returning lead to unassigned marketplace pool.) Tj ET
+0.970 0.980 0.990 rg
+40.00 306.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 306.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 311.89 Td (Level 2 Delegation) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 141.00 311.89 Td (POST .../crm/leads/{id}/assign-agent) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 286.00 311.89 Td (Agency Manager assigns lead to an internal sales agent within the tenant boundary.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 286.89 Td (2.4 Lead Assignment Audit Trail) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 267.89 Td (Every single routing action, agency transfer, internal delegation, and unassignment is) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 254.89 Td (permanently preserved in the lead_assignment_histories table \(/admin/leads/history\), recording) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 241.89 Td (timestamp, from_company, to_company, from_user, to_user, authorized_by, and reason.) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 9341 >>
+stream
+0.85 0.88 0.92 rg 40.00 806.89 515.28 0.8 re f
+BT /F2 8 Tf 40.00 813.89 Td (PROPERT CRUISE — USER MANUAL & SYSTEM VERIFICATION) Tj ET
+BT /F2 8 Tf 455.28 813.89 Td (MULTI-TENANT SAAS) Tj ET
+0.85 0.88 0.92 rg 40.00 32.00 515.28 0.8 re f
+BT /F1 8 Tf 40.00 22.00 Td (Propert Cruise SaaS — Operator Guide & Roadmap Matrix) Tj ET
+BT /F2 8 Tf 500.28 22.00 Td (Page 4 of 6) Tj ET
+0.080 0.180 0.360 rg
+40.00 748.89 515.28 24.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 50.00 754.89 Td (SECTION 3: B2B AGENCY CRM WORKSPACE & OPERATIONAL ENGINE) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 725.89 Td (Each real estate agency operates inside an independent CRM portal \(/workspace\) equipped with) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 712.89 Td (sales, inventory, commission, payroll, and accounting tools.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 698.89 Td (3.1 The Standard 13-Stage CRM Pipeline) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 679.89 Td (Inquiries advance through a standardized 13-stage sales funnel with SLA response tracking:) Tj ET
+0.120 0.200 0.350 rg
+40.00 657.89 515.28 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 46.00 662.89 Td (Stage #) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 91.00 662.89 Td (Stage Name) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 201.00 662.89 Td (Slug) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 306.00 662.89 Td (SLA Threshold) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 396.00 662.89 Td (Stage Category / Objective) Tj ET
+0.970 0.980 0.990 rg
+40.00 641.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 641.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 646.89 Td (Stage 1) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 646.89 Td (New Lead) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 646.89 Td (new) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 646.89 Td (2 Hours SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 646.89 Td (Uncontacted fresh inquiry.) Tj ET
+1.000 1.000 1.000 rg
+40.00 625.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 625.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 630.89 Td (Stage 2) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 630.89 Td (Assigned) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 630.89 Td (assigned) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 630.89 Td (4 Hours SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 630.89 Td (Lead routed to specific agent.) Tj ET
+0.970 0.980 0.990 rg
+40.00 609.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 609.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 614.89 Td (Stage 3) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 614.89 Td (Contact Attempted) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 614.89 Td (contact_attempted) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 614.89 Td (6 Hours SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 614.89 Td (First call/WhatsApp attempt.) Tj ET
+1.000 1.000 1.000 rg
+40.00 593.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 593.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 598.89 Td (Stage 4) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 598.89 Td (Contacted) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 598.89 Td (contacted) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 598.89 Td (12 Hours SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 598.89 Td (Successful two-way conversation.) Tj ET
+0.970 0.980 0.990 rg
+40.00 577.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 577.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 582.89 Td (Stage 5) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 582.89 Td (Interested) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 582.89 Td (interested) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 582.89 Td (No SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 582.89 Td (Verified buyer with matching budget.) Tj ET
+1.000 1.000 1.000 rg
+40.00 561.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 561.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 566.89 Td (Stage 6) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 566.89 Td (Follow-up Required) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 566.89 Td (follow_up_required) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 566.89 Td (24 Hours SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 566.89 Td (Pending client decision/callback.) Tj ET
+0.970 0.980 0.990 rg
+40.00 545.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 545.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 550.89 Td (Stage 7) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 550.89 Td (Meeting Scheduled) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 550.89 Td (meeting_scheduled) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 550.89 Td (No SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 550.89 Td (In-office consultation arranged.) Tj ET
+1.000 1.000 1.000 rg
+40.00 529.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 529.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 534.89 Td (Stage 8) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 534.89 Td (Site Visit) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 534.89 Td (site_visit) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 534.89 Td (No SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 534.89 Td (Physical inspection of property.) Tj ET
+0.970 0.980 0.990 rg
+40.00 513.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 513.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 518.89 Td (Stage 9) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 518.89 Td (Negotiation) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 518.89 Td (negotiation) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 518.89 Td (No SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 518.89 Td (Offer, counter-offer, bayana talks.) Tj ET
+1.000 1.000 1.000 rg
+40.00 497.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 497.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 502.89 Td (Stage 10) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 502.89 Td (Booking) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 502.89 Td (booking) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 502.89 Td (No SLA) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 502.89 Td (Token money received.) Tj ET
+0.970 0.980 0.990 rg
+40.00 481.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 481.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 486.89 Td (Stage 11) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 486.89 Td (Closed Won) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 486.89 Td (closed_won) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 486.89 Td (Deal Finalized) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 486.89 Td (Sale deed executed \(Triggers Commission\).) Tj ET
+1.000 1.000 1.000 rg
+40.00 465.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 465.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 470.89 Td (Stage 12) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 470.89 Td (Lost) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 470.89 Td (lost) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 470.89 Td (Disqualified) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 470.89 Td (Client bought elsewhere or unresponsive.) Tj ET
+0.970 0.980 0.990 rg
+40.00 449.89 515.28 16.00 re f
+0.880 0.900 0.930 rg
+40.00 449.89 515.28 0.50 re f
+0.050 0.100 0.200 rg
+BT /F2 7.5 Tf 46.00 454.89 Td (Stage 13) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 91.00 454.89 Td (Not Interested) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 201.00 454.89 Td (not_interested) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 306.00 454.89 Td (Disqualified) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.5 Tf 396.00 454.89 Td (Client dropped out or invalid requirement.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 429.89 Td (3.2 60/15/25 Automated Commission Engine) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 410.89 Td (When a deal is marked Approved / Closed Won, the platform calculates commission splits) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 397.89 Td (automatically:) Tj ET
+0.100 0.450 0.200 rg
+BT /F2 8.5 Tf 40.00 385.39 Td (- 60% Selling Agent Commission: Direct incentive credited to the closing consultant.) Tj ET
+0.100 0.350 0.600 rg
+BT /F2 8.5 Tf 40.00 372.39 Td (- 15% Sales Manager Override: Supervision incentive credited to the team manager.) Tj ET
+0.500 0.250 0.100 rg
+BT /F2 8.5 Tf 40.00 359.39 Td (- 25% Agency Brokerage Retained: Operating brokerage gross margin credited to company) Tj ET
+0.500 0.250 0.100 rg
+BT /F2 8.5 Tf 40.00 346.39 Td (ledger.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 331.89 Td (3.3 Itemized Monthly Payroll & Payslips) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 312.89 Td (Agency managers can generate monthly payroll records itemizing: Basic Salary + Earned Deal) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 299.89 Td (Commissions + Performance Bonuses - Tax/Deductions = Net Disbursed Salary.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 285.89 Td (3.4 Double-Entry Financial Accounting \(P&L\)) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 266.89 Td (Real-time income vs. expense tracking across cash in hand and commercial bank accounts,) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 253.89 Td (reconciling property commission earnings against office rent, marketing spend, utilities, and) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 240.89 Td (payroll disbursements.) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 7080 >>
+stream
+0.85 0.88 0.92 rg 40.00 806.89 515.28 0.8 re f
+BT /F2 8 Tf 40.00 813.89 Td (PROPERT CRUISE — USER MANUAL & SYSTEM VERIFICATION) Tj ET
+BT /F2 8 Tf 455.28 813.89 Td (MULTI-TENANT SAAS) Tj ET
+0.85 0.88 0.92 rg 40.00 32.00 515.28 0.8 re f
+BT /F1 8 Tf 40.00 22.00 Td (Propert Cruise SaaS — Operator Guide & Roadmap Matrix) Tj ET
+BT /F2 8 Tf 500.28 22.00 Td (Page 5 of 6) Tj ET
+0.080 0.180 0.360 rg
+40.00 748.89 515.28 24.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 50.00 754.89 Td (SECTION 4: STEP-BY-STEP OPERATOR TESTING WALKTHROUGH) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 725.89 Td (Follow these exact steps to test the entire Propert Cruise platform on your local browser:) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 711.89 Td (Step 1: Test Public Marketplace & Lahore Search) Tj ET
+0.130 0.650 0.350 rg
+40.00 690.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 692.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 692.89 Td (Open http://127.0.0.1:8000/ in your browser.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 679.89 Td (Verify the hero search bar, Buy/Rent toggles, and featured Lahore listings load.) Tj ET
+0.130 0.650 0.350 rg
+40.00 664.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 666.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 666.89 Td (Click on 'Properties' in the top menu \(http://127.0.0.1:8000/properties\).) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 653.89 Td (Test Marla/Kanal size normalization filters and verify listing badges.) Tj ET
+0.130 0.650 0.350 rg
+40.00 638.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 640.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 640.89 Td (Click on 'Societies' \(http://127.0.0.1:8000/societies\).) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 627.89 Td (Browse the hierarchy tree for DHA Phases 1-10 & 9 Prism, Bahria Town, and Lake City.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 613.89 Td (Step 2: Log in as Platform Super Admin) Tj ET
+0.130 0.650 0.350 rg
+40.00 592.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 594.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 594.89 Td (Go to http://127.0.0.1:8000/admin/login and enter:) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 581.89 Td (Email: admin@propertcruise.com | Password: Admin@12345 \(or password\)) Tj ET
+0.130 0.650 0.350 rg
+40.00 566.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 568.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 568.89 Td (Verify the 12 KPI Summary Counters on /admin.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 555.89 Td (Verify Total Agencies \(4\), Leads \(25\), Active \(4\), and MRR calculations.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 541.89 Td (Step 3: Test Agency Provisioning & Workspace Cloning) Tj ET
+0.130 0.650 0.350 rg
+40.00 520.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 522.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 522.89 Td (Navigate to http://127.0.0.1:8000/admin/agencies.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 509.89 Td (Inspect the directory of registered agencies \(PC-001, PC-002, PC-003\).) Tj ET
+0.130 0.650 0.350 rg
+40.00 494.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 496.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 496.89 Td (Click 'Clone Agency Workspace' or visit /admin/agencies/create?clone=1.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 483.89 Td (Select 'Apex Properties DHA' as template, leave checkboxes checked, and submit.) Tj ET
+0.130 0.650 0.350 rg
+40.00 468.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 470.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 470.89 Td (Verify the newly cloned agency receives a fresh PC-00X code and clean database context.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 457.89 Td (Zero confidential leads or listings from Apex are inherited.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 443.89 Td (Step 4: Test Manual Lead Entry with Real-Time Duplicate Check) Tj ET
+0.130 0.650 0.350 rg
+40.00 422.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 424.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 424.89 Td (Open http://127.0.0.1:8000/admin/leads/create.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 411.89 Td (Enter customer name, budget, society, and phone number.) Tj ET
+0.130 0.650 0.350 rg
+40.00 396.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 398.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 398.89 Td (Test duplicate check: Type '+923001230001' into the phone field and blur out.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 385.89 Td (Notice the red duplicate warning alert showing existing lead PC-LD-10001.) Tj ET
+0.130 0.650 0.350 rg
+40.00 370.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 372.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 372.89 Td (Enter a new phone number, select 'Apex Properties DHA', and click 'Record & Distribute Lead'.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 359.89 Td (Verify the lead is created with unique PC-LD-XXXXX code and routed to Apex.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 345.89 Td (Step 5: Test Super Admin Workspace Inspection Mode) Tj ET
+0.130 0.650 0.350 rg
+40.00 324.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 326.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 326.89 Td (Visit http://127.0.0.1:8000/admin/agencies/1 \(Apex Properties DHA\).) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 313.89 Td (Click the prominent 'Open Agency Workspace' button.) Tj ET
+0.130 0.650 0.350 rg
+40.00 298.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 300.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 300.89 Td (Verify the workspace opens with a yellow top banner:) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 287.89 Td ('SUPER ADMIN INSPECTION MODE: Viewing workspace for Apex Properties DHA') Tj ET
+0.130 0.650 0.350 rg
+40.00 272.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 274.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 274.89 Td (Click 'Exit Workspace / Return to Super Admin' in the banner.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 261.89 Td (Verify you are cleanly returned to the Super Admin console.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 247.89 Td (Step 6: Test Reports & CSV Downloads) Tj ET
+0.130 0.650 0.350 rg
+40.00 226.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 228.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 228.89 Td (Navigate to http://127.0.0.1:8000/admin/reports.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 215.89 Td (Inspect the Agency Conversion Scorecard matrix.) Tj ET
+0.130 0.650 0.350 rg
+40.00 200.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 202.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 202.89 Td (Click 'Export Leads CSV' and 'Export Agency Performance CSV'.) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 189.89 Td (Verify the downloaded CSV files open properly in Excel or Numbers.) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 8947 >>
+stream
+0.85 0.88 0.92 rg 40.00 806.89 515.28 0.8 re f
+BT /F2 8 Tf 40.00 813.89 Td (PROPERT CRUISE — USER MANUAL & SYSTEM VERIFICATION) Tj ET
+BT /F2 8 Tf 455.28 813.89 Td (MULTI-TENANT SAAS) Tj ET
+0.85 0.88 0.92 rg 40.00 32.00 515.28 0.8 re f
+BT /F1 8 Tf 40.00 22.00 Td (Propert Cruise SaaS — Operator Guide & Roadmap Matrix) Tj ET
+BT /F2 8 Tf 500.28 22.00 Td (Page 6 of 6) Tj ET
+0.080 0.180 0.360 rg
+40.00 748.89 515.28 24.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 50.00 754.89 Td (SECTION 5: IMPLEMENTATION STATUS & PENDING ROADMAP CHECKLIST) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 725.89 Td (Below is the complete engineering matrix showing what is currently built, verified, and) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 712.89 Td (operational versus upcoming production integrations:) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 698.89 Td (5.1 Completed & Production-Verified Modules \(82/82 Tests Passed\)) Tj ET
+0.130 0.650 0.350 rg
+40.00 677.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 679.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 679.89 Td (Multi-Tenant Architecture & Dynamic Isolation) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 666.89 Td (TenantContext, subdomains \([slug].propertcruise.test\), global scopes.) Tj ET
+0.130 0.650 0.350 rg
+40.00 651.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 653.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 653.89 Td (Granular Role-Based Access Control \(RBAC\)) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 640.89 Td (Super Admin, Platform Manager, Owner, Manager, Agent, Accountant, Marketing.) Tj ET
+0.130 0.650 0.350 rg
+40.00 625.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 627.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 627.89 Td (Public B2C Property Marketplace & Lahore Societies) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 614.89 Td (Zameen-style search, Marla/Kanal normalization, WhatsApp routing.) Tj ET
+0.130 0.650 0.350 rg
+40.00 599.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 601.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 601.89 Td (Property Moderation Review Queue & Expiry Daemon) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 588.89 Td (7-stage status workflow, heuristic duplicate detection, automated cron.) Tj ET
+0.130 0.650 0.350 rg
+40.00 573.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 575.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 575.89 Td (SECP Agency Business Verification & Phone OTP) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 562.89 Td (NTN/SECP badges, rate-limited OTP verification engine.) Tj ET
+0.130 0.650 0.350 rg
+40.00 547.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 549.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 549.89 Td (Super Admin Command Center \(12 KPI Counters\)) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 536.89 Td (Total Agencies, Active/Suspended, Global Leads, MRR, listings, deals.) Tj ET
+0.130 0.650 0.350 rg
+40.00 521.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 523.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 523.89 Td (Unique Agency Identifiers \(PC-00X Standard\)) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 510.89 Td (Auto-generated sequence, tenant scoping, soft delete/suspension toggles.) Tj ET
+0.130 0.650 0.350 rg
+40.00 495.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 497.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 497.89 Td (Workspace Cloning Engine \(Zero Data Contamination\)) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 484.89 Td (Clones pipeline stages, roles, settings; excludes all private data.) Tj ET
+0.130 0.650 0.350 rg
+40.00 469.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 471.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 471.89 Td (Manual Lead Intake & Real-Time Duplicate Detector) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 458.89 Td (PC-LD-XXXXX code generator, asynchronous phone/email duplicate alert.) Tj ET
+0.130 0.650 0.350 rg
+40.00 443.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 445.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 445.89 Td (Two-Level Lead Distribution & Reassignment Engine) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 432.89 Td (Level 1: Super Admin -> Agency | Level 2: Manager -> Agent | Transfer & Unassign.) Tj ET
+0.130 0.650 0.350 rg
+40.00 417.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 419.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 419.89 Td (Lead Assignment History Audit Trail) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 406.89 Td (lead_assignment_histories logging every transfer, routing, and delegation.) Tj ET
+0.130 0.650 0.350 rg
+40.00 391.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 393.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 393.89 Td (Super Admin Workspace Inspection Mode) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 380.89 Td (Session-based inspection banner with 1-click return to admin.) Tj ET
+0.130 0.650 0.350 rg
+40.00 365.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 367.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 367.89 Td (B2B Agency CRM Workspace & 13-Stage Kanban) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 354.89 Td (Drag-and-drop pipeline, SLA timers, customer profiles, activity timeline.) Tj ET
+0.130 0.650 0.350 rg
+40.00 339.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 341.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 341.89 Td (60/15/25 Commission Calculation Engine) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 328.89 Td (60% Selling Agent / 15% Manager Override / 25% Brokerage Gross Margin.) Tj ET
+0.130 0.650 0.350 rg
+40.00 313.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 315.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 315.89 Td (Itemized Monthly Payroll Payslips) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 302.89 Td (Basic Salary + Commissions + Bonuses - Deductions = Net Disbursed.) Tj ET
+0.130 0.650 0.350 rg
+40.00 287.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 289.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 289.89 Td (Financial Ledgers & Double-Entry P&L) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 276.89 Td (Income vs expense ledgers, cash/bank accounts, profit reconciliation.) Tj ET
+0.130 0.650 0.350 rg
+40.00 261.89 10.00 10.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7 Tf 42.00 263.89 Td (V) Tj ET
+0.100 0.150 0.250 rg
+BT /F2 8.5 Tf 56.00 263.89 Td (Streamed CSV Exports) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 250.89 Td (Full platform leads dataset and agency conversion scorecard exports.) Tj ET
+0.080 0.250 0.550 rg
+BT /F2 11 Tf 40.00 236.89 Td (5.2 Pending External Production Integrations \(Next Roadmap Milestones\)) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 217.89 Td (The following items represent third-party external integrations and services to be connected) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 40.00 204.89 Td (prior to public commercial launch:) Tj ET
+0.900 0.500 0.100 rg
+40.00 189.89 10.00 10.00 re S
+0.900 0.500 0.100 rg
+BT /F2 8 Tf 43.00 191.89 Td (-) Tj ET
+0.300 0.350 0.450 rg
+BT /F2 8.5 Tf 56.00 191.89 Td (Live SMS Gateway API Credentials \(Telco Integration\)) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 178.89 Td (Currently simulated with rate-limited database tokens. Needs Jazz/Telenor/Twilio SMS key.) Tj ET
+0.900 0.500 0.100 rg
+40.00 163.89 10.00 10.00 re S
+0.900 0.500 0.100 rg
+BT /F2 8 Tf 43.00 165.89 Td (-) Tj ET
+0.300 0.350 0.450 rg
+BT /F2 8.5 Tf 56.00 165.89 Td (Official Meta WhatsApp Cloud API Production Account) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 152.89 Td (Architecture and webhook receivers are fully built. Needs approved Meta Business WABA key.) Tj ET
+0.900 0.500 0.100 rg
+40.00 137.89 10.00 10.00 re S
+0.900 0.500 0.100 rg
+BT /F2 8 Tf 43.00 139.89 Td (-) Tj ET
+0.300 0.350 0.450 rg
+BT /F2 8.5 Tf 56.00 139.89 Td (Payment Gateway for SaaS Billing \(JazzCash / EasyPaisa / Stripe\)) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 126.89 Td (Subscription pricing and tiers are ready. Needs live merchant account API integration.) Tj ET
+0.900 0.500 0.100 rg
+40.00 111.89 10.00 10.00 re S
+0.900 0.500 0.100 rg
+BT /F2 8 Tf 43.00 113.89 Td (-) Tj ET
+0.300 0.350 0.450 rg
+BT /F2 8.5 Tf 56.00 113.89 Td (Mobile App Native Builds \(iOS & Android\)) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 100.89 Td (Sanctum token authentication and mobile endpoints are active. Needs Flutter client app UI.) Tj ET
+0.900 0.500 0.100 rg
+40.00 85.89 10.00 10.00 re S
+0.900 0.500 0.100 rg
+BT /F2 8 Tf 43.00 87.89 Td (-) Tj ET
+0.300 0.350 0.450 rg
+BT /F2 8.5 Tf 56.00 87.89 Td (Elasticsearch / Meilisearch High-Volume Indexing) Tj ET
+0.450 0.500 0.600 rg
+BT /F3 7.5 Tf 56.00 74.89 Td (MySQL full-text and indexed queries are active. Recommended when listings exceed 500k+.) Tj ET
+endstream
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000156 00000 n 
+0000000226 00000 n 
+0000000301 00000 n 
+0000000379 00000 n 
+0000000447 00000 n 
+0000000520 00000 n 
+0000000692 00000 n 
+0000010071 00000 n 
+0000010245 00000 n 
+0000018464 00000 n 
+0000018638 00000 n 
+0000024853 00000 n 
+0000025027 00000 n 
+0000034421 00000 n 
+0000034595 00000 n 
+0000041728 00000 n 
+0000041902 00000 n 
+trailer
+<< /Size 20 /Root 1 0 R >>
+startxref
+50902
+%%EOF

@@ -10,6 +10,8 @@ class WhatsAppMessage extends Model
 {
     use BelongsToTenant;
 
+    protected $table = 'whatsapp_messages';
+
     protected $fillable = [
         'company_id',
         'lead_id',

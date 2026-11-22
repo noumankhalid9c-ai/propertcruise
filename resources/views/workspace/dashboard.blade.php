@@ -19,6 +19,41 @@
     </style>
 </head>
 <body>
+    @if(session('super_admin_inspecting_agency_id') || (!empty($isSuperAdmin) && $isSuperAdmin))
+        <div class="alert alert-warning py-2 px-4 mb-0 rounded-0 border-bottom border-warning shadow-sm sticky-top" style="background: #fef08a; color: #854d0e; z-index: 1050;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="badge bg-danger text-uppercase px-2 py-1"><i class="fa-solid fa-crown me-1"></i> SUPER ADMIN INSPECTION MODE</span>
+                    <span class="small fw-bold">Active Agency Workspace:</span>
+
+                    @if(isset($allAgencies) && $allAgencies->count() > 0)
+                        <!-- 1-CLICK AGENCY WORKSPACE SWITCHER -->
+                        <div class="d-inline-flex align-items-center gap-1">
+                            <select class="form-select form-select-sm fw-bold border-dark bg-white shadow-sm" style="min-width: 300px;" onchange="if(this.value) window.location.href='/admin/agencies/' + this.value + '/workspace-access'">
+                                @foreach($allAgencies as $ag)
+                                    <option value="{{ $ag->id }}" {{ $ag->id === $company->id ? 'selected' : '' }}>
+                                        🏢 {{ $ag->name }} ({{ $ag->agency_code ?? ('PC-00' . $ag->id) }}) — {{ $ag->city }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <span class="badge bg-dark text-white small" title="Total active agencies">{{ $allAgencies->count() }} Agencies</span>
+                        </div>
+                    @else
+                        <strong>{{ $company->name }}</strong> ({{ $company->agency_code ?? ('PC-00' . $company->id) }})
+                    @endif
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <a href="/admin/agencies/{{ $company->id }}" class="btn btn-outline-dark btn-sm rounded-pill fw-bold" title="View Agency Credentials & Management">
+                        <i class="fa-solid fa-key me-1"></i> Agency Credentials
+                    </a>
+                    <a href="/workspace/exit-inspection" class="btn btn-dark btn-sm rounded-pill px-3 fw-bold">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Return to Super Admin Console
+                    </a>
+                </div>
+            </div>
+        </div>
+    @endif
     <div class="container-fluid">
         <div class="row">
             <!-- SIDEBAR -->
@@ -243,10 +278,18 @@
                     <div class="tab-pane fade" id="tab-staff">
                         <div class="bg-white p-4 rounded-4 border shadow-sm">
                             <div class="d-flex justify-content-between align-items-center mb-4">
-                                <h5 class="fw-bold mb-0">Agency Staff, Roles & Itemized Payroll</h5>
-                                <button class="btn btn-primary btn-sm rounded-3 fw-bold" onclick="alert('Add staff modal checks: QuotaManager::canAddStaff()')">
-                                    <i class="fa-solid fa-user-plus me-1"></i> Invite Employee
-                                </button>
+                                <div>
+                                    <h5 class="fw-bold mb-0">Agency Staff, Roles & Itemized Payroll</h5>
+                                    <div class="text-muted small">Manage real estate agents, managers, accountants, and staff accounts.</div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a href="/workspace/users" class="btn btn-outline-secondary btn-sm rounded-3 fw-bold">
+                                        <i class="fa-solid fa-users me-1"></i> All Staff Directory
+                                    </a>
+                                    <a href="/workspace/users/create" class="btn btn-primary btn-sm rounded-3 fw-bold">
+                                        <i class="fa-solid fa-user-plus me-1"></i> Add Agency Employee
+                                    </a>
+                                </div>
                             </div>
 
                             <div class="table-responsive">

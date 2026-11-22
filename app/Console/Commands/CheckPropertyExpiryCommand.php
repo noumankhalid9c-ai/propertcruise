@@ -21,3 +21,4 @@ class CheckPropertyExpiryCommand extends Command
         return Command::SUCCESS;
     }
 }
+

@@ -55,6 +55,13 @@
             <a class="navbar-brand fw-extrabold fs-4 text-white" href="/admin">
                 <i class="fa-solid fa-crown text-warning me-2"></i>PROPERT CRUISE <span class="badge bg-danger ms-2 fs-6">SUPER ADMIN</span>
             </a>
+            <div class="d-none d-lg-flex align-items-center gap-2 px-3 py-1 rounded-pill border border-secondary" style="background: rgba(30, 41, 59, 0.6); font-size: 0.8rem;">
+                <i class="fa-regular fa-calendar-days text-primary"></i>
+                <span id="navLiveDate" class="text-white fw-semibold">{{ now()->format('D, d M Y') }}</span>
+                <span class="text-secondary mx-1">•</span>
+                <i class="fa-regular fa-clock text-warning"></i>
+                <span id="navLiveTime" class="text-warning font-monospace fw-bold">{{ now()->format('h:i A') }}</span>
+            </div>
             <div class="d-flex align-items-center gap-3">
                 <a href="/admin" class="btn btn-outline-light btn-sm rounded-pill px-3 {{ request()->is('admin') ? 'active' : '' }}"><i class="fa-solid fa-gauge-high me-1"></i> Dashboard</a>
                 <a href="/admin/users" class="btn btn-outline-light btn-sm rounded-pill px-3 {{ request()->is('admin/users*') ? 'active' : '' }}"><i class="fa-solid fa-users me-1"></i> Users</a>
@@ -72,6 +79,19 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function updateNavLiveClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            const d = document.getElementById('navLiveDate');
+            const t = document.getElementById('navLiveTime');
+            if (d) d.textContent = dateStr;
+            if (t) t.textContent = timeStr;
+        }
+        setInterval(updateNavLiveClock, 1000);
+        updateNavLiveClock();
+    </script>
     @stack('scripts')
 </body>
 </html>

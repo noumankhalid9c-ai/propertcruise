@@ -117,7 +117,10 @@
                     <li class="nav-item"><a class="nav-link" href="/workspace">Agency CRM</a></li>
                     <li class="nav-item"><a class="nav-link" href="/admin">Platform Admin</a></li>
                 </ul>
-                <div class="d-flex gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <a href="/properties/create" class="btn btn-success btn-sm px-3 fw-bold rounded-pill shadow-sm">
+                        <i class="fa-solid fa-circle-plus me-1"></i> + Add Property
+                    </a>
                     <a href="/login" class="btn btn-outline-secondary btn-sm px-3 fw-semibold rounded-3">
                         <i class="fa-regular fa-user me-1"></i> Portal Login
                     </a>
@@ -143,6 +146,14 @@
                     <p class="lead text-light mb-4" style="opacity: 0.9;">
                         Connect buyers, sellers, and premier Lahore agencies. Search DHA, Bahria Town, Lake City, and Gulberg with full multi-tenant CRM automation.
                     </p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="/properties/create" class="btn btn-success btn-lg px-4 rounded-pill fw-bold shadow">
+                            <i class="fa-solid fa-plus-circle me-2"></i> + List Your Property Free
+                        </a>
+                        <a href="/properties" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold">
+                            <i class="fa-solid fa-magnifying-glass me-2"></i> Explore Marketplace
+                        </a>
+                    </div>
                     <div class="d-flex flex-wrap gap-4 text-white small">
                         <div><i class="fa-solid fa-shield-halved text-success me-2 fs-5"></i> 100% Verified Listings</div>
                         <div><i class="fa-solid fa-building text-info me-2 fs-5"></i> Multi-Tenant Workspaces</div>

@@ -51,6 +51,24 @@
                     </div>
                     <input type="text" name="reason" class="form-control form-control-sm" placeholder="Reason for status change (optional)">
                 </form>
+
+                <hr>
+
+                <h6 class="fw-bold text-start mb-2 small"><i class="fa-solid fa-shield-halved text-primary me-1"></i> Assign / Change Role</h6>
+                <form action="/admin/users/{{ $user->id }}/role" method="POST" class="d-grid gap-2">
+                    @csrf
+                    <div class="input-group input-group-sm mb-2">
+                        <select name="role_id" class="form-select" required>
+                            <option value="">-- Choose Role --</option>
+                            @foreach($roles as $role)
+                                <option value="{{ $role->id }}" {{ $user->roles->contains('id', $role->id) ? 'selected' : '' }}>
+                                    {{ $role->name }} {{ $role->is_system ? '(System)' : '' }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <button type="submit" class="btn btn-primary fw-bold">Update Role</button>
+                    </div>
+                </form>
             </div>
         </div>
 
