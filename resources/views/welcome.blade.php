@@ -93,38 +93,96 @@
         .btn-primary:hover {
             background-color: var(--primary-dark);
         }
+        .navbar-public .navbar-brand {
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+        }
+        .navbar-public .nav-link {
+            white-space: nowrap;
+            font-size: 0.86rem;
+            padding: 0.45rem 0.65rem !important;
+            color: #475569;
+            border-radius: 8px;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+        .navbar-public .nav-link:hover {
+            color: var(--primary);
+            background-color: rgba(2, 132, 199, 0.06);
+        }
+        .navbar-public .nav-link.active {
+            color: var(--primary);
+            background-color: rgba(2, 132, 199, 0.1);
+            font-weight: 700;
+        }
+        .navbar-public .nav-action-btn {
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            padding: 0.46rem 0.9rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-add-property-pro {
+            background: linear-gradient(135deg, #059669 0%, #10b981 55%, #0d9488 100%);
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-add-property-pro:hover {
+            background: linear-gradient(135deg, #047857 0%, #059669 60%, #0f766e 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        .btn-add-property-pro .free-tag {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 2px 6px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
     </style>
 </head>
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 border-bottom sticky-top">
-        <div class="container">
-            <a class="navbar-brand fs-4" href="/">
-                <i class="fa-solid fa-compass text-primary me-2"></i>PROPERT <span class="text-primary">CRUISE</span>
-            </a>
-            <span class="badge bg-primary-subtle text-primary ms-2 px-2 py-1 rounded-pill small">
-                <i class="fa-solid fa-location-dot me-1"></i> Lahore
-            </span>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <nav class="navbar navbar-expand-xl navbar-light bg-white py-2.5 border-bottom sticky-top shadow-sm navbar-public">
+        <div class="container-fluid px-3 px-lg-4" style="max-width: 1400px;">
+            <div class="d-flex align-items-center gap-2">
+                <a class="navbar-brand fs-4 mb-0" href="/">
+                    <i class="fa-solid fa-compass text-primary me-2"></i>PROPERT <span class="text-primary ms-1">CRUISE</span>
+                </a>
+                <span class="badge bg-primary-subtle text-primary px-2 py-1 rounded-pill small fw-semibold" style="white-space: nowrap;">
+                    <i class="fa-solid fa-location-dot me-1"></i> Lahore
+                </span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navMenu">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold">
-                    <li class="nav-item"><a class="nav-link text-primary active" href="/properties">Marketplace</a></li>
+            <div class="collapse navbar-collapse align-items-center" id="navMenu">
+                <ul class="navbar-nav mx-auto my-2 my-xl-0 align-items-xl-center gap-1 fw-semibold">
+                    <li class="nav-item"><a class="nav-link active" href="/properties">Marketplace</a></li>
                     <li class="nav-item"><a class="nav-link" href="/societies">Lahore Societies</a></li>
                     <li class="nav-item"><a class="nav-link" href="/packages">B2B Packages</a></li>
                     <li class="nav-item"><a class="nav-link" href="/workspace">Agency CRM</a></li>
                     <li class="nav-item"><a class="nav-link" href="/admin">Platform Admin</a></li>
                 </ul>
-                <div class="d-flex align-items-center gap-2">
-                    <a href="/properties/create" class="btn btn-success btn-sm px-3 fw-bold rounded-pill shadow-sm">
-                        <i class="fa-solid fa-circle-plus me-1"></i> + Add Property
+                <div class="d-flex align-items-center flex-wrap flex-xl-nowrap gap-2 mt-2 mt-xl-0">
+                    <a href="/properties/create" class="btn btn-add-property-pro fw-bold rounded-pill nav-action-btn">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span>Add Property</span>
+                        <span class="free-tag">Free</span>
                     </a>
-                    <a href="/login" class="btn btn-outline-secondary btn-sm px-3 fw-semibold rounded-3">
-                        <i class="fa-regular fa-user me-1"></i> Portal Login
+                    <a href="/login" class="btn btn-outline-secondary fw-semibold rounded-3 nav-action-btn">
+                        <i class="fa-regular fa-user"></i> Portal Login
                     </a>
-                    <a href="/register-agency" class="btn btn-primary btn-sm px-3 fw-semibold rounded-3">
+                    <a href="/register-agency" class="btn btn-primary fw-semibold rounded-3 nav-action-btn">
                         Join as Agency
                     </a>
                 </div>
