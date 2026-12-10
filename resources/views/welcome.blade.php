@@ -147,6 +147,84 @@
             border-radius: 999px;
             text-transform: uppercase;
         }
+        /* Live Ticker Multi-Card Slider */
+        .home-ticker-section {
+            background: linear-gradient(155deg, #070b14 0%, #0f172a 60%, #0c1a30 100%);
+            color: #f8fafc;
+            position: relative;
+            overflow: hidden;
+        }
+        .home-ticker-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            animation: homeTickerPulse 1.6s infinite ease-in-out;
+        }
+        @keyframes homeTickerPulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+        .ticker-slider-viewport {
+            overflow: hidden;
+            width: 100%;
+            mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+        }
+        .ticker-rows-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .ticker-slider-track {
+            display: flex;
+            gap: 16px;
+            will-change: transform;
+        }
+        .home-ticker-card {
+            flex: 0 0 340px;
+            width: 340px;
+            background: rgba(30, 41, 59, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 16px;
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .home-ticker-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #38bdf8, #10b981, #f59e0b);
+        }
+        .home-ticker-card:hover {
+            border-color: rgba(56, 189, 248, 0.65);
+            background: rgba(30, 41, 59, 0.96);
+            box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.6);
+        }
+        .ticker-mini-field {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: 9px;
+            padding: 5px 8px;
+            font-size: 0.73rem;
+        }
+        @media (max-width: 767.98px) {
+            .home-ticker-card {
+                flex: 0 0 285px;
+                width: 285px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -309,6 +387,76 @@
             </div>
         </div>
     </section>
+
+    <!-- LIVE GOOGLE SHEETS MULTIPLE TICKERS SLIDER -->
+    <section class="py-5 home-ticker-section border-bottom border-secondary" id="live-ticker-slider">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h3 class="fw-extrabold text-white mb-0">Live Market Inventory Ticker</h3>
+                    <div class="text-secondary small mt-1" id="homeTickerSyncTime">
+                        Updated {{ $tickerFeed['last_synced_human'] ?? 'recently' }}
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="badge bg-dark border border-secondary text-light px-3 py-2 rounded-pill" id="homeTickerRangeBadge">
+                        0 of 0
+                    </span>
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-circle" style="width: 34px; height: 34px;" onclick="slideHomeTicker(-1)" title="Previous">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-circle" style="width: 34px; height: 34px;" onclick="slideHomeTicker(1)" title="Next">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <a href="/ticker" class="btn btn-info btn-sm rounded-pill px-3 fw-bold text-dark">
+                        <i class="fa-solid fa-tv me-1"></i> Full Board
+                    </a>
+                </div>
+            </div>
+
+            <div class="ticker-slider-viewport" onmouseenter="window.homeTickerHover=true" onmouseleave="window.homeTickerHover=false">
+                <div class="ticker-rows-stack">
+                    <div class="ticker-slider-track" id="homeTickerTrackRow1"></div>
+                    <div class="ticker-slider-track" id="homeTickerTrackRow2"></div>
+                </div>
+            </div>
+
+            <div id="homeTickerEmpty" class="text-center py-4 text-secondary d-none">
+                <i class="fa-solid fa-table-list fs-3 mb-2 text-info"></i>
+                <div>No active ticker slides synced yet. <a href="/ticker" class="text-info">Open Live Ticker Board</a>.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOME TICKER DETAIL MODAL -->
+    <div class="modal fade" id="homeTickerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border border-secondary rounded-4 text-white" style="background: #0f172a;">
+                <div class="modal-header border-bottom border-secondary py-3 px-4">
+                    <div>
+                        <span id="htModalBadge" class="badge bg-info-subtle text-info rounded-pill px-3 py-1 mb-1">Listing</span>
+                        <h5 id="htModalTitle" class="modal-title fw-extrabold text-white mb-0">Details</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="p-3 rounded-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);">
+                        <div>
+                            <div class="small text-uppercase fw-bold text-secondary">Demand / Value</div>
+                            <div id="htModalMetric" class="fs-4 fw-extrabold text-success">—</div>
+                        </div>
+                        <div id="htModalActions" class="d-flex gap-2 flex-wrap"></div>
+                    </div>
+                    <div id="htModalGrid" class="row g-2"></div>
+                </div>
+                <div class="modal-footer border-top border-secondary py-2 px-4">
+                    <a href="/ticker" class="btn btn-outline-info btn-sm rounded-pill px-3">Open Full TV Board</a>
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- FEATURED PROPERTIES -->
     <section class="py-5" id="explore">
@@ -480,6 +628,229 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            let htFeed = @json($tickerFeed ?? ['slides' => []]);
+            let htSlides = htFeed.slides || [];
+            let htPlaying = Boolean(htFeed.auto_play ?? true);
+            window.homeTickerHover = false;
+
+            const BUFFER_CARDS = 10;
+            const CARD_GAP = 16;
+            const SPEED_ROW1 = 42; // px per second (right -> left)
+            const SPEED_ROW2 = 34; // px per second (subtle parallax right -> left)
+
+            let row1State = { el: null, items: [], nextPtr: 0, offset: 0 };
+            let row2State = { el: null, items: [], nextPtr: 0, offset: 0 };
+            let lastFrameTs = null;
+
+            function esc(str) {
+                return String(str ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function badgeStyle(status) {
+                const s = (status || '').toLowerCase();
+                if (s.includes('biana') || s.includes('sold')) return 'background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.4);';
+                if (s.includes('direct')) return 'background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.4);';
+                if (s.includes('not confirm') || s.includes('pending')) return 'background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4);';
+                return 'background: rgba(148,163,184,0.2); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35);';
+            }
+
+            function formatTel(val) {
+                let d = String(val || '').replace(/[^\d+]/g, '');
+                if (/^3\d{9}$/.test(d)) d = '+92' + d;
+                return d;
+            }
+
+            function buildCardHtml(s, idx) {
+                const raw = s.raw_data || {};
+                const fields = Object.entries(raw).filter(([k, v]) => {
+                    const val = String(v ?? '').trim();
+                    return val !== '' && val.toLowerCase() !== 'send whatsapp' && !['phase', 'block', 'plot no.', 'demand', 'status'].includes(k.toLowerCase());
+                }).slice(0, 4);
+
+                return `
+                    <div class="home-ticker-card" onclick="openHomeTickerModal(${idx})">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                                <span class="badge rounded-pill px-2 py-1 fw-bold" style="font-size: 0.68rem; ${badgeStyle(s.badge_text)}">${esc(s.badge_text || 'Active')}</span>
+                                <span class="text-secondary" style="font-size: 0.7rem;">Row #${s.row_number}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                                <h6 class="fw-bold text-white mb-0 text-truncate">${esc(s.title)}</h6>
+                                ${s.primary_metric ? `<span class="fw-extrabold text-success text-nowrap" style="font-size: 0.95rem;">${esc(s.primary_metric)}</span>` : ''}
+                            </div>
+                            ${s.subtitle ? `<div class="small text-secondary mb-2 text-truncate" style="font-size: 0.76rem;">${esc(s.subtitle)}</div>` : ''}
+                            <div class="row g-1 mt-1">
+                                ${fields.map(([k, v]) => `
+                                    <div class="col-6">
+                                        <div class="ticker-mini-field text-truncate">
+                                            <span class="text-secondary">${esc(k)}:</span>
+                                            <span class="text-light fw-semibold ms-1">${esc(v)}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center border-top border-secondary pt-2 mt-2" style="font-size: 0.72rem;">
+                            <span class="text-info fw-semibold"><i class="fa-regular fa-hand-pointer me-1"></i> View Details</span>
+                            <span class="text-secondary">#${idx + 1}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function initRow(state, elementId, pool) {
+                state.el = document.getElementById(elementId);
+                state.items = pool;
+                state.offset = 0;
+                state.el.innerHTML = '';
+
+                if (!pool.length) return;
+                const count = Math.min(BUFFER_CARDS, pool.length);
+                let html = '';
+                for (let i = 0; i < count; i++) {
+                    const entry = pool[i % pool.length];
+                    html += buildCardHtml(entry.s, entry.idx);
+                }
+                state.nextPtr = count % pool.length;
+                state.el.innerHTML = html;
+                state.el.style.transform = 'translate3d(0, 0, 0)';
+            }
+
+            function renderHomeTickerCards() {
+                const emptyEl = document.getElementById('homeTickerEmpty');
+                const rangeBadge = document.getElementById('homeTickerRangeBadge');
+
+                if (!htSlides.length) {
+                    document.getElementById('homeTickerTrackRow1').innerHTML = '';
+                    document.getElementById('homeTickerTrackRow2').innerHTML = '';
+                    emptyEl.classList.remove('d-none');
+                    rangeBadge.textContent = '0 of 0';
+                    return;
+                }
+
+                emptyEl.classList.add('d-none');
+                const row1Pool = [];
+                const row2Pool = [];
+                htSlides.forEach((s, idx) => {
+                    if (idx % 2 === 0) row1Pool.push({ s, idx });
+                    else row2Pool.push({ s, idx });
+                });
+
+                initRow(row1State, 'homeTickerTrackRow1', row1Pool);
+                initRow(row2State, 'homeTickerTrackRow2', row2Pool.length ? row2Pool : row1Pool);
+                rangeBadge.textContent = `${htSlides.length.toLocaleString()} Live Properties`;
+            }
+
+            function advanceRow(state, deltaPx) {
+                if (!state.el || !state.items.length || !state.el.firstElementChild) return;
+                const firstCard = state.el.firstElementChild;
+                const stepWidth = firstCard.getBoundingClientRect().width + CARD_GAP;
+                state.offset += deltaPx;
+
+                while (state.offset >= stepWidth) {
+                    state.offset -= stepWidth;
+                    state.el.removeChild(state.el.firstElementChild);
+                    const nextEntry = state.items[state.nextPtr];
+                    state.nextPtr = (state.nextPtr + 1) % state.items.length;
+                    const temp = document.createElement('div');
+                    temp.innerHTML = buildCardHtml(nextEntry.s, nextEntry.idx).trim();
+                    state.el.appendChild(temp.firstElementChild);
+                }
+
+                while (state.offset < 0) {
+                    const lastCard = state.el.lastElementChild;
+                    if (!lastCard) break;
+                    state.el.removeChild(lastCard);
+                    state.el.insertBefore(lastCard, state.el.firstElementChild);
+                    state.offset += stepWidth;
+                }
+
+                state.el.style.transform = `translate3d(-${state.offset.toFixed(2)}px, 0, 0)`;
+            }
+
+            function animateTickers(ts) {
+                if (lastFrameTs !== null && htPlaying && !window.homeTickerHover && htSlides.length) {
+                    const dt = Math.min(0.05, (ts - lastFrameTs) / 1000);
+                    advanceRow(row1State, SPEED_ROW1 * dt);
+                    advanceRow(row2State, SPEED_ROW2 * dt);
+                }
+                lastFrameTs = ts;
+                requestAnimationFrame(animateTickers);
+            }
+
+            window.slideHomeTicker = function (delta) {
+                if (!htSlides.length) return;
+                const step = (window.innerWidth < 768 ? 301 : 356) * delta;
+                advanceRow(row1State, step);
+                advanceRow(row2State, step);
+            };
+
+            window.openHomeTickerModal = function (idx) {
+                const s = htSlides[idx];
+                if (!s) return;
+                document.getElementById('htModalTitle').textContent = s.title || 'Listing Details';
+                document.getElementById('htModalBadge').textContent = s.badge_text || `Row #${s.row_number}`;
+                document.getElementById('htModalMetric').textContent = s.primary_metric || 'Active';
+
+                const raw = s.raw_data || {};
+                const entries = Object.entries(raw).filter(([, v]) => String(v ?? '').trim() !== '');
+                document.getElementById('htModalGrid').innerHTML = entries.map(([k, v]) => {
+                    const str = String(v).trim();
+                    let rendered = esc(str);
+                    if (/^https?:\/\//i.test(str)) rendered = `<a href="${esc(str)}" target="_blank" class="text-info">${esc(str)}</a>`;
+                    else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str)) rendered = `<a href="mailto:${esc(str)}" class="text-info">${esc(str)}</a>`;
+                    return `
+                        <div class="col-md-6">
+                            <div class="p-2 px-3 rounded-3 border border-secondary" style="background: rgba(30,41,59,0.65);">
+                                <div class="text-secondary text-uppercase fw-bold" style="font-size: 0.68rem;">${esc(k)}</div>
+                                <div class="text-white fw-semibold small">${rendered}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const tel = formatTel(raw['Number'] || raw['Phone'] || raw['Mobile'] || '');
+                const actionsEl = document.getElementById('htModalActions');
+                if (tel && tel.length >= 7) {
+                    actionsEl.innerHTML = `
+                        <a href="tel:${esc(tel)}" class="btn btn-primary btn-sm rounded-pill px-3 fw-bold"><i class="fa-solid fa-phone me-1"></i> ${esc(tel)}</a>
+                        <a href="https://wa.me/${esc(tel.replace(/^\+/, ''))}" target="_blank" class="btn btn-success btn-sm rounded-pill px-3 fw-bold"><i class="fa-brands fa-whatsapp me-1"></i> WhatsApp</a>
+                    `;
+                } else {
+                    actionsEl.innerHTML = '';
+                }
+
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('homeTickerModal')).show();
+            };
+
+            async function pollHomeTicker() {
+                try {
+                    const url = `/ticker/feed?hash=${encodeURIComponent(htFeed.sync_hash || '')}&updated_at=${encodeURIComponent(htFeed.last_synced_at || '')}`;
+                    const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
+                    if (!resp.ok) return;
+                    const json = await resp.json();
+                    if (json.last_synced_human) {
+                        document.getElementById('homeTickerSyncTime').textContent = 'Updated ' + json.last_synced_human;
+                    }
+                    if (json.changed && json.data) {
+                        htFeed = json.data;
+                        htSlides = htFeed.slides || [];
+                        renderHomeTickerCards();
+                    }
+                } catch (e) {}
+            }
+
+            renderHomeTickerCards();
+            requestAnimationFrame(animateTickers);
+            setInterval(pollHomeTicker, Math.max(15000, (htFeed.sync_interval_seconds || 60) * 1000));
+        })();
+    </script>
 </body>
 </html>
 

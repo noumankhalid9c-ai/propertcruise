@@ -320,6 +320,9 @@
                     <a class="nav-link {{ request()->is('admin/leads/history') ? 'active' : '' }}" href="/admin/leads/history">
                         <i class="fa-solid fa-timeline"></i> Lead History
                     </a>
+                    <a class="nav-link {{ request()->is('admin/ticker*') ? 'active' : '' }}" href="/admin/ticker">
+                        <i class="fa-solid fa-tv"></i> Live Sheet Ticker
+                    </a>
                 </nav>
 
                 <div class="sidebar-section-label">Governance &amp; Trust</div>

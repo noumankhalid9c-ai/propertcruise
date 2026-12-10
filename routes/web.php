@@ -2,11 +2,13 @@
 
 use App\Enums\LocationType;
 use App\Http\Controllers\Auth\WebAuthController;
+use App\Http\Controllers\Public\LiveTickerController;
 use App\Http\Controllers\SuperAdmin\AgencyManagementWebController;
 use App\Http\Controllers\SuperAdmin\AuditLogWebController;
 use App\Http\Controllers\SuperAdmin\GlobalLeadWebController;
 use App\Http\Controllers\SuperAdmin\ModerationWebController;
 use App\Http\Controllers\SuperAdmin\PlatformSettingsController;
+use App\Http\Controllers\SuperAdmin\TickerAdminController;
 use App\Http\Controllers\SuperAdmin\UserWebController as SuperAdminUserWebController;
 use App\Http\Controllers\Tenant\RoleWebController as TenantRoleWebController;
 use App\Http\Controllers\Tenant\UserWebController as TenantUserWebController;
@@ -29,8 +31,9 @@ Route::get('/', function () {
     $packages = Package::where('is_public', true)->orderBy('monthly_price')->get();
     $packagesCount = Package::where('is_public', true)->count();
     $properties = Property::publicMarketplace()->with(['location', 'media', 'company'])->latest()->limit(6)->get();
+    $tickerFeed = app(\App\Services\Ticker\GoogleSheetsTickerService::class)->getFeedPayload();
 
-    return view('welcome', compact('societies', 'societiesCount', 'packages', 'packagesCount', 'properties'));
+    return view('welcome', compact('societies', 'societiesCount', 'packages', 'packagesCount', 'properties', 'tickerFeed'));
 });
 
 // 2. Public Marketplace Search, Listing Creation & Single Details
@@ -46,6 +49,11 @@ Route::get('/societies', [PortalViewController::class, 'societies']);
 
 // 4. B2B SaaS Packages & Pricing
 Route::get('/packages', [PortalViewController::class, 'packages']);
+
+// 4b. Google Sheets Live Ticker & Automatic Slideshow
+Route::get('/ticker', [LiveTickerController::class, 'show'])->name('ticker.show');
+Route::get('/ticker/tv', [LiveTickerController::class, 'show'])->name('ticker.tv');
+Route::get('/ticker/feed', [LiveTickerController::class, 'feed'])->name('ticker.feed');
 
 // 5. Agency Onboarding / Registration
 Route::get('/register-agency', [PortalViewController::class, 'registerAgency']);
@@ -199,6 +207,14 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
     Route::prefix('settings')->group(function () {
         Route::get('/', [PlatformSettingsController::class, 'index'])->name('admin.settings.index');
         Route::post('/', [PlatformSettingsController::class, 'update'])->name('admin.settings.update');
+    });
+
+    // Google Sheets Live Ticker & Slideshow Admin
+    Route::prefix('ticker')->group(function () {
+        Route::get('/', [TickerAdminController::class, 'index'])->name('admin.ticker.index');
+        Route::post('/', [TickerAdminController::class, 'update'])->name('admin.ticker.update');
+        Route::post('/sync', [TickerAdminController::class, 'syncNow'])->name('admin.ticker.sync');
+        Route::post('/slides/{id}/toggle', [TickerAdminController::class, 'toggleSlide'])->name('admin.ticker.slides.toggle');
     });
 
     // Immutable Audit Logs

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\TenantRegistrationController;
 use App\Http\Controllers\Public\AmenityController;
+use App\Http\Controllers\Public\LiveTickerController;
 use App\Http\Controllers\Public\LocationLookupController;
 use App\Http\Controllers\Public\PhoneVerificationController;
 use App\Http\Controllers\Public\PublicListingController;
@@ -72,6 +73,9 @@ Route::prefix('v1')->group(function () {
         Route::post('{id}/enquire', [PublicListingController::class, 'enquire']);
         Route::post('{id}/report', [PublicListingController::class, 'report']);
     });
+
+    // Google Sheets Apps Script Webhook for Instant Ticker Sync
+    Route::post('ticker/webhook', [LiveTickerController::class, 'webhook'])->name('api.ticker.webhook');
 
     // ==========================================
     // 2. AUTHENTICATED USER ROUTES
