@@ -1,0 +1,219 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\UserRole;
+use App\Enums\UserType;
+use App\Models\InventoryProperty;
+use App\Models\Lead;
+use App\Models\Role;
+use App\Models\ScraperBatch;
+use App\Models\ScraperExtractedProperty;
+use App\Models\ScraperMessage;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Tests\TestCase;
+
+class DataScraperTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function makeSuperAdmin(): User
+    {
+        $role = Role::firstOrCreate(
+            ['slug' => UserRole::SUPER_ADMIN->value],
+            ['name' => 'Super Admin', 'scope' => 'global', 'is_system' => true]
+        );
+
+        $user = User::withoutGlobalScopes()->create([
+            'name' => 'Super Admin',
+            'email' => 'superadmin-scraper@propertcruise.com',
+            'password' => Hash::make('Password123!'),
+            'user_type' => UserType::PLATFORM,
+            'is_active' => true,
+        ]);
+        $user->roles()->attach($role->id);
+
+        return $user;
+    }
+
+    public function test_b2b_user_cannot_access_data_scraper(): void
+    {
+        $b2b = User::withoutGlobalScopes()->create([
+            'name' => 'Agency Staff',
+            'email' => 'staff-scraper@propertcruise.com',
+            'password' => Hash::make('Password123!'),
+            'user_type' => UserType::TENANT_STAFF,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($b2b)->get(route('admin.scraper.index'))->assertStatus(403);
+    }
+
+    public function test_extracts_all_special_formats_and_separates_dealers_by_hash_separator(): void
+    {
+        $admin = $this->makeSuperAdmin();
+
+        $raw = <<<TEXT
+Phase 8
+T (3 kanal 17marla Tow side open) @ 3250 Lac
+V 1244+45 @ 1150 Lac
+Broadway Commercial
+W 88 (21.5 Marla) @ 800 Lac
+🌎 Muhammad Ateeq
+03214739748
+###
+Phase 6
+Y 2568+2569 @ 950Lacs
+Y_5252 @65Lacs
+T_3677/9 = 225lac
+Alhamdulillah Zatii biyana
+Ch Husnain
+03215268577
+TEXT;
+
+        $res = $this->actingAs($admin)->post(route('admin.scraper.extract'), [
+            'raw_messages' => $raw,
+        ]);
+
+        $res->assertRedirect();
+        $this->assertDatabaseCount('scraper_batches', 1);
+        $this->assertDatabaseCount('scraper_messages', 2);
+        $this->assertDatabaseCount('scraper_extracted_properties', 6);
+        // Save-First rule: NEVER auto-insert into Inventory Bank or Global Leads
+        $this->assertDatabaseCount('inventory_properties', 0);
+        $this->assertDatabaseCount('leads', 0);
+
+        $batch = ScraperBatch::firstOrFail();
+        $this->assertSame(2, $batch->total_messages);
+        $this->assertSame(6, $batch->total_properties);
+
+        // Verify Message 1 dealer isolation & formats
+        $msg1 = ScraperMessage::where('message_index', 1)->firstOrFail();
+        $this->assertSame('Muhammad Ateeq', $msg1->dealer_name);
+        $this->assertSame('03214739748', $msg1->dealer_phone);
+
+        $kanal = ScraperExtractedProperty::where('scraper_message_id', $msg1->id)->where('block', 'T')->firstOrFail();
+        $this->assertSame('3 Kanal 17 Marla', $kanal->size);
+        $this->assertSame('Two Side Open', $kanal->facing);
+        $this->assertSame(3250.0, (float) $kanal->demand);
+        $this->assertSame('Lac', $kanal->demand_unit);
+        $this->assertSame('Muhammad Ateeq', $kanal->dealer_name);
+
+        $pair1 = ScraperExtractedProperty::where('plot_number', '1244+45')->firstOrFail();
+        $this->assertSame('V', $pair1->block);
+        $this->assertSame('1244+45', $pair1->property_pair);
+        $this->assertSame(1150.0, (float) $pair1->demand);
+
+        $comm = ScraperExtractedProperty::where('plot_number', '88')->firstOrFail();
+        $this->assertSame('Commercial', $comm->property_type);
+        $this->assertSame('21.5 Marla', $comm->size);
+        $this->assertSame(800.0, (float) $comm->demand);
+
+        // Verify Message 2 dealer isolation & exact plot format preservation
+        $msg2 = ScraperMessage::where('message_index', 2)->firstOrFail();
+        $this->assertSame('Ch Husnain', $msg2->dealer_name);
+        $this->assertSame('03215268577', $msg2->dealer_phone);
+
+        $slashPlot = ScraperExtractedProperty::where('plot_number', '3677/9')->firstOrFail();
+        $this->assertSame('T', $slashPlot->block);
+        $this->assertSame(225.0, (float) $slashPlot->demand);
+        $this->assertSame('Ch Husnain', $slashPlot->dealer_name);
+
+        $underscorePlot = ScraperExtractedProperty::where('plot_number', '5252')->firstOrFail();
+        $this->assertSame('Y', $underscorePlot->block);
+        $this->assertSame(65.0, (float) $underscorePlot->demand);
+    }
+
+    public function test_save_to_inventory_and_convert_to_global_leads_prevent_duplicates(): void
+    {
+        $admin = $this->makeSuperAdmin();
+
+        $this->actingAs($admin)->post(route('admin.scraper.extract'), [
+            'raw_messages' => "Phase 8\nY_5252 @65Lacs\nCh Husnain\n03215268577",
+        ]);
+
+        $row = ScraperExtractedProperty::firstOrFail();
+
+        // Save to Inventory Bank
+        $this->actingAs($admin)
+            ->postJson(route('admin.scraper.save_to_inventory'), ['ids' => [$row->id]])
+            ->assertStatus(200)
+            ->assertJson(['ok' => true, 'converted_count' => 1, 'already_converted_count' => 0]);
+
+        $this->assertDatabaseCount('inventory_properties', 1);
+        $inv = InventoryProperty::firstOrFail();
+        $this->assertSame('5252', $inv->plot_no);
+        $this->assertSame('Ch Husnain', $inv->dealer_name);
+
+        // Second save is idempotent (prevent duplicate)
+        $this->actingAs($admin)
+            ->postJson(route('admin.scraper.save_to_inventory'), ['ids' => [$row->id]])
+            ->assertStatus(200)
+            ->assertJson(['ok' => true, 'converted_count' => 0, 'already_converted_count' => 1]);
+
+        // Convert to Global Leads
+        $this->actingAs($admin)
+            ->postJson(route('admin.scraper.convert_to_leads'), ['ids' => [$row->id], 'priority' => 'high'])
+            ->assertStatus(200)
+            ->assertJson(['ok' => true, 'converted_count' => 1, 'already_converted_count' => 0]);
+
+        $this->assertDatabaseCount('leads', 1);
+        $lead = Lead::firstOrFail();
+        $this->assertSame('scraper:' . $row->id, $lead->inventory_source_ref);
+
+        // Second conversion prevented
+        $this->actingAs($admin)
+            ->postJson(route('admin.scraper.convert_to_leads'), ['ids' => [$row->id]])
+            ->assertStatus(200)
+            ->assertJson(['ok' => true, 'converted_count' => 0, 'already_converted_count' => 1]);
+    }
+
+    public function test_individual_conversion_duplicate_guard_and_incomplete_record_flagging(): void
+    {
+        $admin = $this->makeSuperAdmin();
+
+        $this->actingAs($admin)->post(route('admin.scraper.extract'), [
+            'raw_messages' => "Phase 8\nT_1022+1023 @ 900 Lac\nZ 44 (10 Marla)\n03214739748",
+        ]);
+
+        // Record 1: T_1022+1023 preserved with pair_plots in original_data
+        $pair = ScraperExtractedProperty::where('plot_number', '1022+1023')->firstOrFail();
+        $this->assertSame('1022+1023', $pair->property_pair);
+        $this->assertSame(['1022', '1023'], $pair->original_data['pair_plots'] ?? []);
+
+        // Record 2: Z 44 missing demand -> saved with Needs Review, not discarded
+        $incomplete = ScraperExtractedProperty::where('plot_number', '44')->firstOrFail();
+        $this->assertSame('Needs Review', $incomplete->extraction_status);
+        $this->assertContains('demand', $incomplete->uncertain_fields);
+
+        // Individual conversion with correction
+        $this->actingAs($admin)
+            ->postJson(route('admin.scraper.convert_single_inventory', $pair->id), [
+                'phase' => 'Phase 8',
+                'block' => 'T',
+                'plot_number' => '1022+1023',
+                'demand' => 925,
+                'demand_unit' => 'Lac',
+            ])
+            ->assertStatus(200)
+            ->assertJson(['ok' => true]);
+
+        $pair->refresh();
+        $this->assertSame('Converted', $pair->inventory_conversion_status);
+        $this->assertNotNull($pair->inventory_property_id);
+
+        // Duplicate individual conversion blocked
+        $this->actingAs($admin)
+            ->postJson(route('admin.scraper.convert_single_inventory', $pair->id), [])
+            ->assertStatus(409)
+            ->assertJson(['already_converted' => true]);
+
+        // Dashboard filter works
+        $this->actingAs($admin)
+            ->get(route('admin.scraper.index', ['conversion_status' => 'Converted']))
+            ->assertStatus(200)
+            ->assertSee('1022+1023');
+    }
+}

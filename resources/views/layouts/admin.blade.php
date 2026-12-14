@@ -324,6 +324,9 @@
                     <a class="nav-link {{ request()->is('admin/inventory*') ? 'active' : '' }}" href="/admin/inventory">
                         <i class="fa-solid fa-boxes-stacked"></i> Inventory Bank
                     </a>
+                    <a class="nav-link {{ request()->is('admin/data-scraper*') ? 'active' : '' }}" href="/admin/data-scraper">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Data Scraper
+                    </a>
                     <a class="nav-link {{ request()->is('admin/ticker*') ? 'active' : '' }}" href="/admin/ticker">
                         <i class="fa-solid fa-tv"></i> Live Sheet Ticker
                     </a>
