@@ -24,6 +24,8 @@ class Lead extends Model
         'assigned_by_user_id',
         'creator_user_id',
         'property_id',
+        'inventory_property_id',
+        'inventory_source_ref',
         'preferred_location_id',
         'customer_name',
         'phone',
@@ -104,6 +106,11 @@ class Lead extends Model
     public function property(): BelongsTo
     {
         return $this->belongsTo(Property::class);
+    }
+
+    public function inventoryProperty(): BelongsTo
+    {
+        return $this->belongsTo(InventoryProperty::class);
     }
 
     public function preferredLocation(): BelongsTo

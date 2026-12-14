@@ -36,4 +36,15 @@ return [
     'webhook_secret' => env('GOOGLE_SHEETS_WEBHOOK_SECRET', ''),
 
     'verify_ssl' => env('GOOGLE_SHEETS_VERIFY_SSL', true),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Super Admin Inventory Bank Configuration
+    |--------------------------------------------------------------------------
+    */
+    'inventory' => [
+        'spreadsheet_id' => env('GOOGLE_SHEETS_INVENTORY_SPREADSHEET_ID', '1JysdC1ZA_0Cl1hLhWi2ec-6itbpAbDRD3LHJsWlW6BE'),
+        'worksheet_name' => env('GOOGLE_SHEETS_INVENTORY_WORKSHEET_NAME', 'Pc Sheet'),
+        'sync_interval_seconds' => (int) env('INVENTORY_SYNC_INTERVAL', 60),
+    ],
 ];

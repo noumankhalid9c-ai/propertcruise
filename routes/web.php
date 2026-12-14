@@ -6,6 +6,7 @@ use App\Http\Controllers\Public\LiveTickerController;
 use App\Http\Controllers\SuperAdmin\AgencyManagementWebController;
 use App\Http\Controllers\SuperAdmin\AuditLogWebController;
 use App\Http\Controllers\SuperAdmin\GlobalLeadWebController;
+use App\Http\Controllers\SuperAdmin\InventoryBankController;
 use App\Http\Controllers\SuperAdmin\ModerationWebController;
 use App\Http\Controllers\SuperAdmin\PlatformSettingsController;
 use App\Http\Controllers\SuperAdmin\TickerAdminController;
@@ -215,6 +216,17 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
         Route::post('/', [TickerAdminController::class, 'update'])->name('admin.ticker.update');
         Route::post('/sync', [TickerAdminController::class, 'syncNow'])->name('admin.ticker.sync');
         Route::post('/slides/{id}/toggle', [TickerAdminController::class, 'toggleSlide'])->name('admin.ticker.slides.toggle');
+    });
+
+    // Super Admin Inventory Bank (Master Google Sheets Inventory)
+    Route::prefix('inventory')->group(function () {
+        Route::get('/', [InventoryBankController::class, 'index'])->name('admin.inventory.index');
+        Route::post('/sync', [InventoryBankController::class, 'syncNow'])->name('admin.inventory.sync');
+        Route::get('/sync-status', [InventoryBankController::class, 'syncStatus'])->name('admin.inventory.sync_status');
+        Route::post('/bulk-status', [InventoryBankController::class, 'bulkStatus'])->name('admin.inventory.bulk_status');
+        Route::post('/convert-leads', [InventoryBankController::class, 'convertToLeads'])->name('admin.inventory.convert_leads');
+        Route::post('/manual', [InventoryBankController::class, 'storeManual'])->name('admin.inventory.store_manual');
+        Route::get('/export', [InventoryBankController::class, 'exportCsv'])->name('admin.inventory.export');
     });
 
     // Immutable Audit Logs
