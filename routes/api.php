@@ -242,4 +242,31 @@ Route::prefix('v1')->group(function () {
                 Route::post('whatsapp', [MarketingController::class, 'sendWhatsApp']);
             });
         });
+
+    // Global Property Leads Intelligence API (Sanctum + Rate Limited)
+    Route::middleware(['auth:sanctum', 'account.active', 'role.super_admin', 'throttle:60,1'])
+        ->prefix('intelligence')
+        ->group(function () {
+            Route::post('ingest', function (\App\Http\Requests\Intelligence\IngestScraperMessageRequest $request) {
+                $msg = \App\Models\ScraperMessage::create([
+                    'user_id' => $request->user()->id,
+                    'batch_uuid' => (string) \Illuminate\Support\Str::uuid(),
+                    'message_index' => 1,
+                    'raw_message' => $request->validated('raw_message'),
+                    'status' => 'queued',
+                    'received_at' => now(),
+                ]);
+                \App\Jobs\ProcessScrapedMessageIntelligenceJob::dispatch($msg->id);
+                return response()->json(['ok' => true, 'message_id' => $msg->id], 201);
+            });
+
+            Route::get('properties', function (\Illuminate\Http\Request $request) {
+                return response()->json(
+                    \App\Models\IntelProperty::with(['country:id,name', 'city:id,name', 'society:id,name', 'phase:id,name', 'block:id,name'])
+                        ->where('status', '!=', 'merged')
+                        ->latest()
+                        ->paginate(25)
+                );
+            });
+        });
 });

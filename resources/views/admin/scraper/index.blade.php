@@ -213,14 +213,14 @@
                 <i class="fa-brands fa-whatsapp me-2 text-success"></i>Paste Raw WhatsApp Dealer Messages
             </h6>
             <span class="badge bg-dark border border-secondary text-light">
-                Separate multiple dealer messages using <code class="text-warning fw-bold">###</code> (Saved to Scraper DB first)
+                Separate dealer messages using <code class="text-warning fw-bold">###</code>, <code class="text-warning fw-bold">---</code>, or <code class="text-warning fw-bold">----------</code>
             </span>
         </div>
 
         <form method="POST" action="{{ route('admin.scraper.extract') }}">
             @csrf
             <textarea name="raw_messages" id="rawMessagesInput" rows="6" class="form-control sc-textarea mb-3"
-                      placeholder="Paste one or multiple WhatsApp dealer messages separated by ### ...">{{ old('raw_messages', $rawTextPreview) }}</textarea>
+                      placeholder="Paste one or multiple WhatsApp dealer messages separated by ---------- ...">{{ old('raw_messages', $rawTextPreview) }}</textarea>
 
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div class="d-flex gap-2 flex-wrap">
@@ -229,6 +229,12 @@
                     </button>
                     <button type="submit" formaction="{{ route('admin.scraper.save_draft') }}" class="btn btn-dark-outline">
                         <i class="fa-solid fa-floppy-disk me-1 text-info"></i> Save Draft
+                    </button>
+                    <button type="submit" formaction="{{ route('property-cruise.parser.export-csv') }}" class="btn btn-dark-outline">
+                        <i class="fa-solid fa-file-export me-1 text-success"></i> v1.3 Direct CSV
+                    </button>
+                    <button type="button" class="btn btn-dark-outline" onclick="loadSampleScraperText()">
+                        <i class="fa-solid fa-flask me-1 text-warning"></i> Load Sample
                     </button>
                     <button type="button" class="btn btn-dark-outline" onclick="document.getElementById('rawMessagesInput').value='';">
                         <i class="fa-solid fa-eraser me-1 text-danger"></i> Clear Text
@@ -893,6 +899,24 @@
         const ids = getSelectedRowIds();
         if (!ids.length) return;
         window.location.href = `{{ route('admin.scraper.export') }}?ids=${ids.join(',')}`;
+    }
+
+    function loadSampleScraperText() {
+        document.getElementById('rawMessagesInput').value =
+`Phase 8
+1. T (3 kanal 17marla Tow side open) @ 3250 Lac
+2. V 1244+45 @ 1150 Lac
+Block D
+320 1K Corner Park Facing @ 5.75 Cr
+480 @ 400 Lac
+🌎 Muhammad Ateeq
++92 321 473 9748
+----------
+Phase 6
+Y 2568+2569 @ 950Lacs
+Y_5252 10M @ 65Lacs | T_3677/9 = 225lac
+Ch Husnain
+03215268577`;
     }
 
     function esc(s) {

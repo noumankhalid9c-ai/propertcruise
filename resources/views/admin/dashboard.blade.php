@@ -192,7 +192,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                     <div>
                         <h5 class="fw-bold text-white mb-0"><i class="fa-solid fa-building text-primary me-2"></i>Agency Workspaces</h5>
-                        <div class="small" style="color: #94a3b8;">Real estate agencies managed under Propert Cruise</div>
+                        <div class="small" style="color: #94a3b8;">Real estate agencies managed under Property Cruise</div>
                     </div>
                     <div class="d-flex gap-2">
                         <a href="/admin/agencies" class="btn btn-outline-light btn-sm rounded-3">View All Agencies</a>

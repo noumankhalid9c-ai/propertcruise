@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $property->title }} — Propert Cruise Lahore</title>
+    <title>{{ $property->title }} — Property Cruise Lahore</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -226,7 +226,7 @@
                                 $waNumber = '92' . substr($waNumber, 1);
                             }
                         @endphp
-                        <a href="https://wa.me/{{ $waNumber }}?text=Hello, I am interested in your property on Propert Cruise: {{ urlencode($property->title) }} (Code: {{ $property->unique_code }})" target="_blank" class="btn btn-success fw-bold py-2 rounded-3 shadow-sm">
+                        <a href="https://wa.me/{{ $waNumber }}?text=Hello, I am interested in your property on Property Cruise: {{ urlencode($property->title) }} (Code: {{ $property->unique_code }})" target="_blank" class="btn btn-success fw-bold py-2 rounded-3 shadow-sm">
                             <i class="fa-brands fa-whatsapp me-2"></i> Chat on WhatsApp
                         </a>
                         <button class="btn btn-outline-dark fw-bold py-2 rounded-3" onclick="alert('Contact Phone: {{ $contactPhone }}')">

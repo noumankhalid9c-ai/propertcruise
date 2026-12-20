@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listing Reports Queue — Propert Cruise</title>
+    <title>Listing Reports Queue — Property Cruise</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     <nav class="navbar navbar-dark border-bottom border-secondary py-3 sticky-top" style="background: #0b1120;">
         <div class="container-fluid px-4">
             <a class="navbar-brand fw-extrabold fs-4 text-white" href="/admin">
-                <i class="fa-solid fa-crown text-warning me-2"></i>PROPERT CRUISE <span class="badge bg-danger ms-2 fs-6">SUPER ADMIN</span>
+                <i class="fa-solid fa-crown text-warning me-2"></i>PROPERTY CRUISE <span class="badge bg-danger ms-2 fs-6">SUPER ADMIN</span>
             </a>
             <div class="d-flex align-items-center gap-3">
                 <a href="/admin" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="fa-solid fa-gauge me-1"></i> Dashboard</a>

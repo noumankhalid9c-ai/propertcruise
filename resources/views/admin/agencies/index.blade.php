@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agency Management & Portals — Propert Cruise Super Admin</title>
+    <title>Agency Management & Portals — Property Cruise Super Admin</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary py-3 sticky-top" style="background: #080d1a;">
         <div class="container-fluid px-4">
             <a class="navbar-brand fw-extrabold fs-4 text-white d-flex align-items-center" href="/admin">
-                <i class="fa-solid fa-crown text-warning me-2 fs-5"></i>PROPERT CRUISE
+                <i class="fa-solid fa-crown text-warning me-2 fs-5"></i>PROPERTY CRUISE
                 <span class="badge bg-danger ms-2 fs-7 px-2 py-1">SUPER ADMIN</span>
             </a>
 

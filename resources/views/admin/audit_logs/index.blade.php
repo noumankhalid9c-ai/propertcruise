@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Platform Audit Logs — Propert Cruise Super Admin')
+@section('title', 'Platform Audit Logs — Property Cruise Super Admin')
 
 @section('content')
 <div class="container-fluid px-4 py-4">

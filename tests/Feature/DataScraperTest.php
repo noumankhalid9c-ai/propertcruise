@@ -63,7 +63,7 @@ Broadway Commercial
 W 88 (21.5 Marla) @ 800 Lac
 🌎 Muhammad Ateeq
 03214739748
-###
+----------
 Phase 6
 Y 2568+2569 @ 950Lacs
 Y_5252 @65Lacs
@@ -215,5 +215,65 @@ TEXT;
             ->get(route('admin.scraper.index', ['conversion_status' => 'Converted']))
             ->assertStatus(200)
             ->assertSee('1022+1023');
+    }
+
+    public function test_handles_block_headers_abbreviations_hyphens_bullets_and_inline_splits(): void
+    {
+        $admin = $this->makeSuperAdmin();
+
+        $raw = <<<TEXT
+Phase 8
+Block V
+1. 80 1K Corner @ 4.50 Cr
+2. 1102+1103 @ 750L
+Phase 7
+Q-821 10M 70ft @ 335 Lac | F/660 2K @ 325 Lac
+Sh Rizwan
++92 321 945 0484
+TEXT;
+
+        $this->actingAs($admin)->post(route('admin.scraper.extract'), [
+            'raw_messages' => $raw,
+        ])->assertRedirect();
+
+        $this->assertDatabaseCount('scraper_extracted_properties', 4);
+
+        $p80 = ScraperExtractedProperty::where('plot_number', '80')->firstOrFail();
+        $this->assertSame('V', $p80->block);
+        $this->assertSame('1 Kanal', $p80->size);
+        $this->assertSame('Corner', $p80->corner);
+        $this->assertSame(4.5, (float) $p80->demand);
+        $this->assertSame('Crore', $p80->demand_unit);
+        $this->assertSame('923219450484', $p80->dealer_phone);
+
+        $q821 = ScraperExtractedProperty::where('plot_number', '821')->firstOrFail();
+        $this->assertSame('Q', $q821->block);
+        $this->assertSame('10 Marla', $q821->size);
+        $this->assertSame('70 FT', $q821->road_width);
+
+        $f660 = ScraperExtractedProperty::where('plot_number', '660')->firstOrFail();
+        $this->assertSame('F', $f660->block);
+        $this->assertSame('2 Kanal', $f660->size);
+        $this->assertSame(325.0, (float) $f660->demand);
+    }
+
+    public function test_v13_parser_endpoints_and_plot_first_format_work(): void
+    {
+        $admin = $this->makeSuperAdmin();
+
+        $raw = "DHA Phase 8\n379-A @ 550 Lac Corner DB Pole Clear\nTariq 03001234567";
+        $res = $this->actingAs($admin)
+            ->postJson(route('property-cruise.parser.parse'), ['raw_messages' => $raw])
+            ->assertOk()
+            ->assertJsonPath('message_count', 1)
+            ->assertJsonPath('inventory_count', 1)
+            ->assertJsonPath('inventory.0.Block', 'A')
+            ->assertJsonPath('inventory.0.Demand', 550);
+
+        $this->assertSame('379', $res->json('inventory.0')['Plot No.']);
+
+        $this->actingAs($admin)
+            ->post(route('property-cruise.parser.export-csv'), ['raw_messages' => $raw])
+            ->assertOk();
     }
 }

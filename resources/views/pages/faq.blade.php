@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frequently Asked Questions — Propert Cruise Lahore</title>
+    <title>Frequently Asked Questions — Property Cruise Lahore</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@
             <span class="badge bg-white text-primary px-3 py-1 rounded-pill fw-bold mb-2">HELP CENTER & FAQ</span>
             <h1 class="display-5 fw-extrabold text-white mb-2">Frequently Asked Questions</h1>
             <p class="lead text-light opacity-75 max-w-xl mx-auto">
-                Everything you need to know about Propert Cruise marketplace, multi-tenant agency CRM, lead distribution, and Lahore property transactions.
+                Everything you need to know about Property Cruise marketplace, multi-tenant agency CRM, lead distribution, and Lahore property transactions.
             </p>
         </div>
     </div>
@@ -88,7 +88,7 @@
                             </h2>
                             <div id="agency1" class="accordion-collapse collapse show" data-bs-parent="#faqAgencies">
                                 <div class="accordion-body text-muted">
-                                    Propert Cruise enforces single-database scoped multi-tenancy at the ORM layer (via <code>TenantScope</code> and <code>TenantContext</code>). Your leads, client contacts, private inventory, commissions, and staff payroll are strictly segregated by your unique <code>company_id</code>. Competitor agencies on the platform cannot access, view, or query your proprietary records.
+                                    Property Cruise enforces single-database scoped multi-tenancy at the ORM layer (via <code>TenantScope</code> and <code>TenantContext</code>). Your leads, client contacts, private inventory, commissions, and staff payroll are strictly segregated by your unique <code>company_id</code>. Competitor agencies on the platform cannot access, view, or query your proprietary records.
                                 </div>
                             </div>
                         </div>
@@ -222,12 +222,12 @@
                         <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tech2">
-                                    Can we integrate Propert Cruise with our custom website or external CRM?
+                                    Can we integrate Property Cruise with our custom website or external CRM?
                                 </button>
                             </h2>
                             <div id="tech2" class="accordion-collapse collapse" data-bs-parent="#faqTech">
                                 <div class="accordion-body text-muted">
-                                    Yes. Propert Cruise provides RESTful API endpoints (<code>/api/v1/properties</code>, <code>/api/v1/leads</code>, etc.) secured by Laravel Sanctum personal access tokens, allowing real-time synchronization with custom portals, mobile apps, or external ERP systems.
+                                    Yes. Property Cruise provides RESTful API endpoints (<code>/api/v1/properties</code>, <code>/api/v1/leads</code>, etc.) secured by Laravel Sanctum personal access tokens, allowing real-time synchronization with custom portals, mobile apps, or external ERP systems.
                                 </div>
                             </div>
                         </div>
@@ -241,7 +241,7 @@
     <!-- FOOTER -->
     <footer class="bg-dark text-white-50 py-4 border-top border-secondary text-center small">
         <div class="container">
-            <p class="mb-1">© {{ date('Y') }} Propert Cruise Pakistan. Engineered for Lahore Real Estate.</p>
+            <p class="mb-1">© {{ date('Y') }} Property Cruise Pakistan. Engineered for Lahore Real Estate.</p>
             <div class="d-flex justify-content-center gap-3">
                 <a href="/" class="text-white-50 text-decoration-none">Home</a>
                 <a href="/properties" class="text-white-50 text-decoration-none">Properties</a>

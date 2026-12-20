@@ -85,7 +85,7 @@ class DataScraperController extends Controller
         if ($activeMessageId > 0) {
             $rawTextPreview = (string) (ScraperMessage::find($activeMessageId)?->raw_message ?? '');
         } elseif ($activeBatch !== '') {
-            $rawTextPreview = ScraperMessage::where('batch_uuid', $activeBatch)->orderBy('message_index')->pluck('raw_message')->implode("\n###\n");
+            $rawTextPreview = ScraperMessage::where('batch_uuid', $activeBatch)->orderBy('message_index')->pluck('raw_message')->implode("\n----------\n");
         }
 
         return view('admin.scraper.index', compact(

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>List Your Property — Sell or Rent Free | Propert Cruise</title>
+    <title>List Your Property — Sell or Rent Free | Property Cruise</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -366,7 +366,7 @@
                     <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.72rem;">
                         <i class="fa-solid fa-shield-check me-1"></i> Verified Marketplace Listing Studio
                     </span>
-                    <h2 class="fw-extrabold mb-1">List Your Property on Propert Cruise</h2>
+                    <h2 class="fw-extrabold mb-1">List Your Property on Property Cruise</h2>
                     <p class="text-white-50 mb-0 small">Smart pricing &amp; area tools, live buyer card preview, photo gallery &amp; video virtual tour.</p>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -905,7 +905,7 @@
                         <div class="alert alert-info py-2 px-3 mb-0 rounded-3 d-flex align-items-center gap-2 small">
                             <i class="fa-solid fa-circle-info fs-5 text-primary"></i>
                             <div>
-                                <strong>Anti-Fraud Verification:</strong> All submitted listings are reviewed by Propert Cruise moderation team within 2 hours. Your property will receive a <strong>Verified Listing Badge</strong> once approved.
+                                <strong>Anti-Fraud Verification:</strong> All submitted listings are reviewed by Property Cruise moderation team within 2 hours. Your property will receive a <strong>Verified Listing Badge</strong> once approved.
                             </div>
                         </div>
                     </div>

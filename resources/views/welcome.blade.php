@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Propert Cruise — Real Estate B2B & B2C Marketplace | Lahore, Pakistan</title>
+    <title>Property Cruise — Real Estate B2B & B2C Marketplace | Lahore, Pakistan</title>
     <!-- Bootstrap 5 CSS & FontAwesome Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -586,12 +586,12 @@
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-compass text-primary me-2"></i>PROPERT CRUISE</h5>
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-compass text-primary me-2"></i>PROPERTY CRUISE</h5>
                     <p class="text-white-50 small mb-4">
                         A scalable multi-tenant real estate ecosystem for property discovery, agency operations, lead distribution, and business management.
                     </p>
                     <div class="text-white-50 small">
-                        © 2026 Propert Cruise. Initial Launch: Lahore, Pakistan.
+                        © 2026 Property Cruise. Initial Launch: Lahore, Pakistan.
                     </div>
                 </div>
                 <div class="col-6 col-lg-2">

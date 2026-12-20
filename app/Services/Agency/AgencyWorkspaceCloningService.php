@@ -68,7 +68,7 @@ class AgencyWorkspaceCloningService
             ]);
 
             // 4. Create Canonical Domain
-            $baseDomain = config('app.base_domain', 'propertcruise.test');
+            $baseDomain = config('app.base_domain', 'propertycruise.com');
             CompanyDomain::create([
                 'company_id' => $newCompany->id,
                 'domain' => "{$slug}.{$baseDomain}",

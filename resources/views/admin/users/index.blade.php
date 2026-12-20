@@ -94,7 +94,7 @@
                                     <span class="fw-medium text-primary">{{ $user->company->name }}</span>
                                     <span class="d-block small text-muted">{{ $user->company->city }}</span>
                                 @else
-                                    <span class="badge bg-dark-subtle text-dark border">Propert Cruise Global</span>
+                                    <span class="badge bg-dark-subtle text-dark border">Property Cruise Global</span>
                                 @endif
                             </td>
                             <td>

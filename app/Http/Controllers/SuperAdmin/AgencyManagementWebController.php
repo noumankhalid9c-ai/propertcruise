@@ -190,7 +190,7 @@ class AgencyManagementWebController extends Controller
             ]);
 
             // Domain
-            $baseDomain = config('app.base_domain', 'propertcruise.test');
+            $baseDomain = config('app.base_domain', 'propertycruise.com');
             CompanyDomain::create([
                 'company_id' => $company->id,
                 'domain' => "{$slug}.{$baseDomain}",

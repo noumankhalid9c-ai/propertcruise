@@ -39,7 +39,7 @@ class PublicPropertyListingTest extends TestCase
     {
         $response = $this->get('/properties/create');
         $response->assertOk();
-        $response->assertSee('List Your Property on Propert Cruise');
+        $response->assertSee('List Your Property on Property Cruise');
         $response->assertSee('DHA Phase 6');
         $response->assertSee('Video Virtual Tour');
         $response->assertSee('Auto Title');
@@ -47,7 +47,7 @@ class PublicPropertyListingTest extends TestCase
         // Alias URL /list-property also renders
         $aliasResponse = $this->get('/list-property');
         $aliasResponse->assertOk();
-        $aliasResponse->assertSee('List Your Property on Propert Cruise');
+        $aliasResponse->assertSee('List Your Property on Property Cruise');
     }
 
     /**

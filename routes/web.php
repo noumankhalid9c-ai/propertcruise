@@ -8,6 +8,7 @@ use App\Http\Controllers\SuperAdmin\AuditLogWebController;
 use App\Http\Controllers\SuperAdmin\DataScraperController;
 use App\Http\Controllers\SuperAdmin\GlobalLeadWebController;
 use App\Http\Controllers\SuperAdmin\InventoryBankController;
+use App\Http\Controllers\SuperAdmin\LeadsIntelligenceController;
 use App\Http\Controllers\SuperAdmin\ModerationWebController;
 use App\Http\Controllers\SuperAdmin\PlatformSettingsController;
 use App\Http\Controllers\SuperAdmin\TickerAdminController;
@@ -246,9 +247,32 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
         Route::get('/export', [DataScraperController::class, 'exportCsv'])->name('admin.scraper.export');
     });
 
+    // Global Property Leads Intelligence System
+    Route::prefix('intelligence')->group(function () {
+        Route::get('/', [LeadsIntelligenceController::class, 'dashboard'])->name('admin.intel.dashboard');
+        Route::post('/ingest', [LeadsIntelligenceController::class, 'ingestMessage'])->name('admin.intel.ingest');
+        Route::get('/search', [LeadsIntelligenceController::class, 'search'])->name('admin.intel.search');
+        Route::post('/saved-searches', [LeadsIntelligenceController::class, 'saveSearch'])->name('admin.intel.save_search');
+        Route::get('/properties/{id}', [LeadsIntelligenceController::class, 'showProperty'])->name('admin.intel.property_show');
+        Route::get('/review', [LeadsIntelligenceController::class, 'reviewQueue'])->name('admin.intel.review');
+        Route::post('/review/{id}', [LeadsIntelligenceController::class, 'reviewProperty'])->name('admin.intel.review_action');
+        Route::post('/duplicates/{id}/resolve', [LeadsIntelligenceController::class, 'resolveDuplicate'])->name('admin.intel.resolve_duplicate');
+        Route::post('/reprocess/{messageId}', [LeadsIntelligenceController::class, 'reprocessMessage'])->name('admin.intel.reprocess');
+        Route::get('/agents', [LeadsIntelligenceController::class, 'agents'])->name('admin.intel.agents');
+        Route::get('/locations', [LeadsIntelligenceController::class, 'locations'])->name('admin.intel.locations');
+        Route::post('/locations', [LeadsIntelligenceController::class, 'storeLocation'])->name('admin.intel.locations.store');
+        Route::post('/locations/verify-all', [LeadsIntelligenceController::class, 'verifyAllLocations'])->name('admin.intel.locations.verify_all');
+        Route::post('/import', [LeadsIntelligenceController::class, 'importProperties'])->name('admin.intel.import');
+        Route::get('/export/properties', [LeadsIntelligenceController::class, 'exportProperties'])->name('admin.intel.export_properties');
+        Route::get('/export/agents', [LeadsIntelligenceController::class, 'exportAgents'])->name('admin.intel.export_agents');
+        Route::get('/export/demands', [LeadsIntelligenceController::class, 'exportDemands'])->name('admin.intel.export_demands');
+    });
+
     // Immutable Audit Logs
     Route::prefix('audit-logs')->group(function () {
         Route::get('/', [AuditLogWebController::class, 'index'])->name('admin.audit_logs.index');
         Route::get('/export', [AuditLogWebController::class, 'export'])->name('admin.audit_logs.export');
     });
 });
+
+require __DIR__ . "/property_cruise_parser.php";

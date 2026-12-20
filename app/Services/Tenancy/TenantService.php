@@ -80,7 +80,7 @@ class TenantService
 
         // 3. Resolve via Subdomain (e.g. apex.propertcruise.test)
         $host = $request->getHost();
-        $baseDomain = config('app.base_domain', 'localhost');
+        $baseDomain = config('app.base_domain', 'propertycruise.com');
         if (str_contains($host, '.') && !in_array($host, ['localhost', '127.0.0.1'])) {
             $subdomain = explode('.', $host)[0];
             $company = Company::where('slug', $subdomain)->first();

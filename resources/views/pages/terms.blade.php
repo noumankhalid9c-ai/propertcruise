@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service & Privacy Policy — Propert Cruise Lahore</title>
+    <title>Terms of Service & Privacy Policy — Property Cruise Lahore</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -78,12 +78,12 @@
 
                     <h4>1. Acceptance of Terms</h4>
                     <p class="text-muted">
-                        By accessing or using the Propert Cruise platform (including both the consumer marketplace at propertcruise.pk and the B2B Agency CRM Workspace), you agree to be bound by these Terms of Service. If you are registering an agency account, you warrant that you are authorized to bind that entity to these terms.
+                        By accessing or using the Property Cruise platform (including both the consumer marketplace at propertcruise.pk and the B2B Agency CRM Workspace), you agree to be bound by these Terms of Service. If you are registering an agency account, you warrant that you are authorized to bind that entity to these terms.
                     </p>
 
                     <h4>2. Multi-Tenancy & Confidential Agency Data</h4>
                     <p class="text-muted">
-                        Propert Cruise provides dedicated, cryptographically isolated multi-tenant workspaces. All agency internal records—including unverified private inventory, offline client contacts, lead activities, pipeline stage movements, agent sales commissions, and payroll records—remain strictly the proprietary property of the subscriber agency. Propert Cruise does not share, monetize, or disclose your agency's private records to competing brokers.
+                        Property Cruise provides dedicated, cryptographically isolated multi-tenant workspaces. All agency internal records—including unverified private inventory, offline client contacts, lead activities, pipeline stage movements, agent sales commissions, and payroll records—remain strictly the proprietary property of the subscriber agency. Property Cruise does not share, monetize, or disclose your agency's private records to competing brokers.
                     </p>
 
                     <h4>3. Property Listing Guidelines & Verified Badges</h4>
@@ -104,7 +104,7 @@
 
                     <h4>5. Commission Engine & Payouts</h4>
                     <p class="text-muted">
-                        Propert Cruise provides automated calculation tools for deal commissions (e.g. 60% closing agent, 15% team manager, 25% agency). Propert Cruise acts solely as an operational software platform and does not act as an escrow agent or legal escrow depository unless explicitly agreed under a signed enterprise contract.
+                        Property Cruise provides automated calculation tools for deal commissions (e.g. 60% closing agent, 15% team manager, 25% agency). Property Cruise acts solely as an operational software platform and does not act as an escrow agent or legal escrow depository unless explicitly agreed under a signed enterprise contract.
                     </p>
 
                     <h4>6. Privacy Policy & Security</h4>
@@ -114,7 +114,7 @@
 
                     <h4>7. Governing Law</h4>
                     <p class="text-muted mb-0">
-                        These Terms and any dispute arising from the use of Propert Cruise shall be governed by and construed in accordance with the laws of the Islamic Republic of Pakistan, with exclusive jurisdiction in the courts of Lahore, Punjab.
+                        These Terms and any dispute arising from the use of Property Cruise shall be governed by and construed in accordance with the laws of the Islamic Republic of Pakistan, with exclusive jurisdiction in the courts of Lahore, Punjab.
                     </p>
                 </div>
             </div>
@@ -124,7 +124,7 @@
     <!-- FOOTER -->
     <footer class="bg-dark text-white-50 py-4 border-top border-secondary text-center small">
         <div class="container">
-            <p class="mb-1">© {{ date('Y') }} Propert Cruise Pakistan. Engineered for Lahore Real Estate.</p>
+            <p class="mb-1">© {{ date('Y') }} Property Cruise Pakistan. Engineered for Lahore Real Estate.</p>
             <div class="d-flex justify-content-center gap-3">
                 <a href="/" class="text-white-50 text-decoration-none">Home</a>
                 <a href="/properties" class="text-white-50 text-decoration-none">Properties</a>

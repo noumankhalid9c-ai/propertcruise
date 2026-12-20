@@ -16,7 +16,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary py-3 sticky-top" style="background: #080d1a;">
         <div class="container-fluid px-4">
             <a class="navbar-brand fw-extrabold fs-4 text-white" href="/admin">
-                <i class="fa-solid fa-crown text-warning me-2"></i>PROPERT CRUISE <span class="badge bg-danger ms-2 fs-7">SUPER ADMIN</span>
+                <i class="fa-solid fa-crown text-warning me-2"></i>PROPERTY CRUISE <span class="badge bg-danger ms-2 fs-7">SUPER ADMIN</span>
             </a>
             <div class="d-flex align-items-center gap-3">
                 <a href="/admin/agencies/{{ $agency->id }}" class="btn btn-outline-light btn-sm rounded-pill px-3">

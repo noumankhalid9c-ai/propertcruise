@@ -7,7 +7,7 @@ return [
     |--------------------------------------------------------------------------
     | Domains where the main marketplace, landing page, and Super Admin run.
     */
-    'central_domains' => array_filter(explode(',', env('TENANCY_CENTRAL_DOMAINS', 'propertcruise.test,localhost,127.0.0.1'))),
+    'central_domains' => array_filter(explode(',', env('TENANCY_CENTRAL_DOMAINS', 'propertycruise.com,www.propertycruise.com,localhost,127.0.0.1'))),
 
     /*
     |--------------------------------------------------------------------------

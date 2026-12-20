@@ -5,6 +5,7 @@ namespace App\Services\Scraper;
 use App\Models\ScraperBatch;
 use App\Models\ScraperExtractedProperty;
 use App\Models\ScraperMessage;
+use App\Services\PropertyCruise\Parser\DealerMessageParser;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -14,13 +15,14 @@ use Throwable;
 class PropertyMessageExtractorService
 {
     /**
-     * Split raw pasted WhatsApp text into individual dealer messages using ### separator.
+     * Split raw pasted WhatsApp text into individual dealer messages using ---------- separator.
      *
      * @return array<int, string>
      */
     public function splitMessages(string $rawInput): array
     {
-        $parts = preg_split('/###/u', $rawInput) ?: [];
+        $regex = config('property_cruise_parser.message_separator_regex', '/^[\t ]*(?:\\\\?###|-{3,})[\t ]*$/m');
+        $parts = preg_split($regex, str_replace(["\r\n", "\r"], "\n", $rawInput)) ?: [];
         $messages = [];
 
         foreach ($parts as $part) {
@@ -346,36 +348,105 @@ PROMPT;
      */
     public function extractViaSmartParser(string $rawMessage): array
     {
+        // 1. Run v1.3 DealerMessageParser (DhaReferenceData + SingleDealerMessageParser)
+        $v13 = app(DealerMessageParser::class)->parse($rawMessage);
+        $v13Msg = $v13['messages'][0] ?? null;
+
         $lines = preg_split('/\r\n|\r|\n/', $rawMessage) ?: [];
         $dealerInfo = $this->detectDealerInfo($lines);
 
-        $currentProject = 'DHA';
-        $currentPhase = null;
-        $currentPropertyType = 'Residential';
+        if ($v13Msg) {
+            if (! empty($v13Msg['dealer']['name'])) {
+                $cleanName = trim(preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{200D}\x{FE0F}]/u', '', (string) $v13Msg['dealer']['name']) ?? '');
+                if ($cleanName !== '') {
+                    $dealerInfo['dealer_name'] = $cleanName;
+                }
+            }
+            if (! empty($v13Msg['dealer']['phone'])) {
+                $dealerInfo['dealer_phone'] = $v13Msg['dealer']['phone'];
+            }
+            if (! empty($v13Msg['dealer']['estate_name'])) {
+                $dealerInfo['estate_agency'] = $v13Msg['dealer']['estate_name'];
+            }
+        }
+
         $properties = [];
+        $coveredPlots = [];
 
-        foreach ($lines as $rawLine) {
-            $line = trim(preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]/u', ' ', $rawLine) ?? $rawLine);
-            $line = trim(preg_replace('/\s+/', ' ', $line) ?? $line);
+        foreach (($v13['inventory'] ?? []) as $row) {
+            $plot = $row['Plot No.'] ?? null;
+            $block = $row['Block'] ?? null;
+            $phaseNum = $row['Phase'] ?? null;
+            $subProj = $row['_meta']['sub_project'] ?? null;
+            $cornerRoad = (string) ($row['Corner/Road'] ?? '');
+            $remarksStr = (string) ($row['Remarks'] ?? '');
 
-            if ($line === '' || mb_strlen($line) < 3) {
-                continue;
+            if ($plot) {
+                $coveredPlots[strtoupper(($block ?? '') . ':' . $plot)] = true;
             }
 
-            // Skip pure dealer/contact/greeting lines
+            $properties[] = [
+                'project' => $subProj ? ($subProj === 'Prism' ? 'DHA 9 Prism' : ($subProj === 'Town' ? 'DHA 9 Town' : $subProj)) : 'DHA',
+                'phase' => $phaseNum ? ('Phase ' . $phaseNum) : null,
+                'block' => $block,
+                'plot_number' => $plot,
+                'property_pair' => ($plot && str_contains($plot, '+')) ? $plot : null,
+                'size' => $row['Size'] ? $this->formatSize((string) $row['Size']) : null,
+                'property_type' => stripos($remarksStr, 'Commercial') !== false || stripos((string) $subProj, 'Broadway') !== false || stripos((string) $subProj, 'CBW') !== false ? 'Commercial' : 'Residential',
+                'demand' => $row['Demand'],
+                'demand_unit' => $row['Demand'] !== null ? 'Lac' : null,
+                'corner' => stripos($cornerRoad, 'Corner') !== false ? 'Corner' : null,
+                'facing' => stripos($cornerRoad, 'Park Facing') !== false ? 'Park Facing' : (stripos($cornerRoad, 'Near Park') !== false ? 'Near Park' : null),
+                'park_facing' => stripos($cornerRoad, 'Park Facing') !== false,
+                'road_facing' => stripos($cornerRoad, 'Road') !== false,
+                'two_side_open' => false,
+                'road_width' => preg_match('/(\d{2,3})FT/i', $cornerRoad, $rm) ? ($rm[1] . ' FT') : null,
+                'possession' => stripos($remarksStr, 'Non possession') !== false ? 'Non-possession' : (stripos($remarksStr, 'Possession') !== false ? 'Available' : 'Unknown'),
+                'ndc_status' => stripos($remarksStr, 'NDC') !== false ? 'Ready' : 'Unknown',
+                'transfer_status' => 'Unknown',
+                'documents' => stripos($remarksStr, 'Paper') !== false ? 'Paper available' : (stripos($remarksStr, 'Affidavit') !== false ? 'Affidavit' : null),
+                'remarks' => $remarksStr !== '' ? $remarksStr : null,
+                'source_line' => trim(($block ?? '') . ' ' . ($plot ?? '') . ' @ ' . ($row['Demand'] ?? '')),
+            ];
+        }
+
+        // 2. Fallback pass for non-standard lines (e.g. "T (3 kanal 17marla Tow side open) @ 3250 Lac" or Block header inheritance)
+        $currentProject = 'DHA';
+        $currentPhase = $v13Msg['phase'] ? ('Phase ' . $v13Msg['phase']) : null;
+        $currentBlock = null;
+        $currentPropertyType = 'Residential';
+
+        foreach ($lines as $rawLine) {
+            $line = trim(preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{200D}\x{FE0F}]/u', ' ', $rawLine) ?? $rawLine);
+            $line = preg_replace('/^(?:\d+[.)]\s*|[*•●▪\-]+\s+)/', '', $line) ?? $line;
+            $line = trim(preg_replace('/\s+/', ' ', $line) ?? $line);
+
+            if ($line === '' || mb_strlen($line) < 2) {
+                continue;
+            }
             if ($this->isContactOrGreetingLine($line, $dealerInfo)) {
                 continue;
             }
-
-            // Check if this line is a section header (e.g., "Phase 8", "Broadway Commercial", "DHA 9 Prism")
-            if ($this->isSectionHeader($line, $currentProject, $currentPhase, $currentPropertyType)) {
+            if ($this->isSectionHeader($line, $currentProject, $currentPhase, $currentBlock, $currentPropertyType)) {
                 continue;
             }
 
-            // Try parsing as a property listing line
-            $parsed = $this->parsePropertyLine($line, $currentProject, $currentPhase, $currentPropertyType);
-            if ($parsed !== null) {
-                $properties[] = $parsed;
+            $segments = [$line];
+            if (str_contains($line, '|') || str_contains($line, ';')) {
+                $segments = array_values(array_filter(array_map('trim', preg_split('/[|;]+/', $line) ?: [])));
+            } elseif (substr_count($line, '@') >= 2 || substr_count($line, '=') >= 2) {
+                $segments = array_values(array_filter(array_map('trim', explode(',', $line))));
+            }
+
+            foreach ($segments as $segment) {
+                $parsed = $this->parsePropertyLine($segment, $currentProject, $currentPhase, $currentBlock, $currentPropertyType);
+                if ($parsed !== null) {
+                    $key = strtoupper(($parsed['block'] ?? '') . ':' . ($parsed['plot_number'] ?? ''));
+                    if ($parsed['plot_number'] && isset($coveredPlots[$key])) {
+                        continue;
+                    }
+                    $properties[] = $parsed;
+                }
             }
         }
 
@@ -407,8 +478,8 @@ PROMPT;
                 continue;
             }
 
-            // Detect phone number
-            if (! $dealerPhone && preg_match('/(?:\+?92|0092|0)?[\s\-]*(3\d{2}[\s\-]*\d{7})\b/', $line, $m)) {
+            // Detect phone number (supports spaces/dashes like 0321 473 9748 or +92-321-9450484)
+            if (! $dealerPhone && preg_match('/(?:\+?92|0092|0)?[\s\-]*(3\d{2}[\s\-]*\d{3}[\s\-]*\d{4})\b/', $line, $m)) {
                 $digits = preg_replace('/\D+/', '', $m[0]);
                 if (strlen($digits) === 10 && str_starts_with($digits, '3')) {
                     $digits = '0' . $digits;
@@ -470,7 +541,7 @@ PROMPT;
 
     protected function isContactOrGreetingLine(string $line, array $dealerInfo): bool
     {
-        if (preg_match('/^(?:\+?92|0092|0)?[\s\-]*3\d{2}[\s\-]*\d{7}$/', $line)) {
+        if (preg_match('/^(?:mob|cell|call|ph|phone|wa|w\.a|whatsapp|contact)?[\s:.\-]*(?:\+?92|0092|0)?[\s\-]*3\d{2}[\s\-]*\d{3}[\s\-]*\d{4}$/i', $line)) {
             return true;
         }
         if ($dealerInfo['dealer_name'] && strcasecmp($line, $dealerInfo['dealer_name']) === 0) {
@@ -486,16 +557,22 @@ PROMPT;
         return false;
     }
 
-    protected function isSectionHeader(string $line, ?string &$project, ?string &$phase, ?string &$propertyType): bool
+    protected function isSectionHeader(string $line, ?string &$project, ?string &$phase, ?string &$block, ?string &$propertyType): bool
     {
         // Only treat as section header if it does NOT contain a price/demand (@ / = / lac / crore)
         if (preg_match('/[@=]|\b(lac|lacs|lakh|crore|cr)\b/i', $line)) {
             return false;
         }
 
+        if (preg_match('/^block[\s\-:]*([A-Z]{1,3})$/i', $line, $bm)) {
+            $block = strtoupper($bm[1]);
+            return true;
+        }
+
         if (preg_match('/\b(broadway\s*commercial)\b/i', $line)) {
             $project = 'DHA';
             $phase = 'Phase 8';
+            $block = null;
             $propertyType = 'Commercial';
             return true;
         }
@@ -503,6 +580,7 @@ PROMPT;
         if (preg_match('/\b(ex[\s\-]*park\s*view|park\s*view)\b/i', $line)) {
             $project = 'Ex Park View';
             $phase = 'Phase 8';
+            $block = null;
             $propertyType = 'Residential';
             return true;
         }
@@ -510,6 +588,7 @@ PROMPT;
         if (preg_match('/\b(?:dha\s*)?(?:phase\s*)?9\s*prism\b/i', $line)) {
             $project = 'DHA 9 Prism';
             $phase = 'Phase 9 Prism';
+            $block = null;
             $propertyType = 'Residential';
             return true;
         }
@@ -517,13 +596,15 @@ PROMPT;
         if (preg_match('/\b(?:dha\s*)?(?:phase\s*)?9\s*town\b/i', $line)) {
             $project = 'DHA 9 Town';
             $phase = 'Phase 9 Town';
+            $block = null;
             $propertyType = 'Residential';
             return true;
         }
 
-        if (preg_match('/^(?:dha\s*)?(?:phase|ph)[\s\-]*([0-9]{1,2}[a-z]?)(?:\s+(commercial|residential))?$/i', $line, $m)) {
+        if (preg_match('/^(?:dha\s*)?(?:phase|ph|p)[\s\-]*([0-9]{1,2}[a-z]?)(?:\s+(commercial|residential))?$/i', $line, $m)) {
             $project = 'DHA';
             $phase = 'Phase ' . strtoupper($m[1]);
+            $block = null;
             $propertyType = ! empty($m[2]) ? ucfirst(strtolower($m[2])) : 'Residential';
             return true;
         }
@@ -541,12 +622,12 @@ PROMPT;
      *
      * @return array<string, mixed>|null
      */
-    protected function parsePropertyLine(string $line, ?string $defaultProject, ?string $defaultPhase, ?string $defaultType): ?array
+    protected function parsePropertyLine(string $line, ?string $defaultProject, ?string $defaultPhase, ?string $defaultBlock, ?string $defaultType): ?array
     {
-        // Must have at least a block+number, size, or demand indicator
-        $hasDemand = (bool) preg_match('/[@=]|\b\d+(?:\.\d+)?\s*(?:lac|lacs|lakh|crore|cr)\b/i', $line);
-        $hasBlockPlot = (bool) preg_match('/\b[A-Z]{1,3}[\s_]+\d+(?:[\/+]\d+)?\b/i', $line);
-        $hasSize = (bool) preg_match('/\b\d+(?:\.\d+)?\s*(?:kanal|marla)\b/i', $line);
+        // Must have at least a block+number, standalone plot+demand, size, or demand indicator
+        $hasDemand = (bool) preg_match('/[@=]|\b\d+(?:\.\d+)?\s*(?:lac|lacs|lakh|crore|cr|l)\b|\b(?:demand|rate|price)[\s:]*\d+/i', $line);
+        $hasBlockPlot = (bool) preg_match('/\b[A-Z]{1,3}[\s_\-\/]+\d+(?:[\/+]\d+)?\b/i', $line);
+        $hasSize = (bool) preg_match('/\b\d+(?:\.\d+)?\s*(?:kanal|marla|k|m)\b/i', $line);
 
         if (! $hasDemand && ! $hasBlockPlot && ! $hasSize) {
             return null;
@@ -557,51 +638,65 @@ PROMPT;
         $propertyType = $defaultType ?: 'Residential';
 
         // Inline phase/project overrides
-        if (preg_match('/\b(?:phase|ph)[\s\-]*([0-9]{1,2})\b/i', $line, $pm)) {
+        if (preg_match('/\b(?:phase|ph|p)[\s\-]*([0-9]{1,2})\b/i', $line, $pm)) {
             $phase = 'Phase ' . $pm[1];
         }
-        if (preg_match('/\b(commercial|cca|plaza|shop)\b/i', $line)) {
+        if (preg_match('/\b(commercial|cca|plaza|shop|semi[\s\-]*commercial)\b/i', $line)) {
             $propertyType = 'Commercial';
         }
 
-        // Demand & Unit extraction: "@ 3250 Lac", "@65Lacs", "= 225lac", "11.50 Crore"
+        // Demand & Unit extraction: "@ 3250 Lac", "@65Lacs", "= 225lac", "3.25 Cr", "Demand 325", "325L"
         $demand = null;
         $demandUnit = null;
-        if (preg_match('/(?:[@=]\s*)?(\d+(?:\.\d+)?)\s*(lacs?|lakhs?|crores?|cr)\b/i', $line, $dm)) {
+        if (preg_match('/(?:[@=]\s*)?(\d+(?:\.\d+)?)\s*(lacs?|lakhs?|crores?|cr|l)\b/i', $line, $dm)) {
             $demand = (float) $dm[1];
             $demandUnit = str_starts_with(strtolower($dm[2]), 'c') ? 'Crore' : 'Lac';
-        } elseif (preg_match('/[@=]\s*(\d+(?:\.\d+)?)\b/', $line, $dm)) {
+        } elseif (preg_match('/(?:[@=]|demand|rate|price)[\s:]*(\d+(?:\.\d+)?)\b/i', $line, $dm)) {
             $demand = (float) $dm[1];
             $demandUnit = 'Lac';
         }
 
-        // Size extraction: "(3 kanal 17marla ...)" or "(21.5 Marla)" or "1 Kanal"
+        // Size extraction: "(3 kanal 17marla ...)", "21.5 Marla", "1K", "10M"
         $size = null;
         if (preg_match('/(\d+(?:\.\d+)?\s*kanal(?:\s*\d+(?:\.\d+)?\s*marla)?)/i', $line, $sm)) {
             $size = $this->formatSize($sm[1]);
         } elseif (preg_match('/(\d+(?:\.\d+)?\s*marla)/i', $line, $sm)) {
             $size = $this->formatSize($sm[1]);
+        } elseif (preg_match('/\b(\d+(?:\.\d+)?)\s*(k|m)\b/i', $line, $sm)) {
+            $unit = strtolower($sm[2]) === 'k' ? 'Kanal' : 'Marla';
+            $size = $sm[1] . ' ' . $unit;
         }
 
         // Block & Plot Number extraction
-        // Handles: "V 1244+45", "Y 2568+2569", "Y_5252", "T_3677/9", "W 88", "T (3 kanal..."
-        $block = null;
+        // Handles: "V 1244+45", "Y 2568+2569", "Y_5252", "T_3677/9", "T-320", "F/660", "W 88", or inherited block "320 @ 575"
+        $block = $defaultBlock;
         $plotNumber = null;
         $propertyPair = null;
 
-        if (preg_match('/\b([A-Z]{1,3})[\s_]+(\d+(?:\.\d+)?(?:[\/+]\d+)+|\d+[A-Z]?)\b/i', $line, $bm)) {
+        if (preg_match('/\b([A-Z]{1,3})[\s_\-]+(\d+(?:\.\d+)?(?:[\/+]\d+)+|\d+[A-Z]?)\b/i', $line, $bm)) {
             $candidateBlock = strtoupper($bm[1]);
-            if (! in_array($candidateBlock, ['PH', 'FT', 'RS'], true)) {
+            if (! in_array($candidateBlock, ['PH', 'FT', 'RS', 'NO', 'OF', 'AT'], true)) {
                 $block = $candidateBlock;
                 $plotNumber = $bm[2];
                 if (str_contains($plotNumber, '+')) {
                     $propertyPair = $plotNumber;
                 }
             }
+        } elseif (preg_match('/\b([A-Z]{1,2})\/(\d+(?:[\/+]\d+)?)\b/i', $line, $bm)) {
+            $block = strtoupper($bm[1]);
+            $plotNumber = $bm[2];
+            if (str_contains($plotNumber, '+')) {
+                $propertyPair = $plotNumber;
+            }
         } elseif (preg_match('/^([A-Z]{1,3})\s*\(/i', $line, $bm)) {
             $block = strtoupper($bm[1]);
         } elseif (preg_match('/\bblock[\s\-:]*([A-Z]{1,3})\b/i', $line, $bm)) {
             $block = strtoupper($bm[1]);
+        } elseif ($defaultBlock && preg_match('/^(?:plot[\s\-:#]*)?(\d+(?:[\/+]\d+)?)\b/i', $line, $pm)) {
+            $plotNumber = $pm[1];
+            if (str_contains($plotNumber, '+')) {
+                $propertyPair = $plotNumber;
+            }
         }
 
         // Corner, Facing, Road Width
