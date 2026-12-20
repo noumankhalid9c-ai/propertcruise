@@ -11,7 +11,9 @@ use App\Models\ScraperBatch;
 use App\Models\ScraperExtractedProperty;
 use App\Models\ScraperMessage;
 use App\Models\User;
+use App\Services\PropertyCruise\Parser\DealerMessageParser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -244,7 +246,7 @@ TEXT;
         $this->assertSame('Corner', $p80->corner);
         $this->assertSame(4.5, (float) $p80->demand);
         $this->assertSame('Crore', $p80->demand_unit);
-        $this->assertSame('923219450484', $p80->dealer_phone);
+        $this->assertSame('03219450484', $p80->dealer_phone);
 
         $q821 = ScraperExtractedProperty::where('plot_number', '821')->firstOrFail();
         $this->assertSame('Q', $q821->block);
@@ -275,5 +277,34 @@ TEXT;
         $this->actingAs($admin)
             ->post(route('property-cruise.parser.export-csv'), ['raw_messages' => $raw])
             ->assertOk();
+    }
+
+    public function test_v13_full_fixture_regression_and_txt_file_upload(): void
+    {
+        $admin = $this->makeSuperAdmin();
+        $rawInput = file_get_contents(base_path('tests/fixtures/v13/dealer_messages_input.txt'));
+        $res = app(DealerMessageParser::class)->parse($rawInput);
+
+        $this->assertSame(66, $res['message_count']);
+        $this->assertGreaterThanOrEqual(464, $res['inventory_count']);
+
+        // Verify TXT file upload into Data Scraper
+        $file = UploadedFile::fake()->createWithContent(
+            'dealers.txt',
+            "DHA Phase 8\nD-35 @ 4.25 Crore Corner\nN-510+511 @ 13 Crore\nAhmad Ali\n0321-4000071"
+        );
+
+        $this->actingAs($admin)
+            ->post(route('admin.scraper.extract'), ['txt_file' => $file])
+            ->assertRedirect();
+
+        $d35 = ScraperExtractedProperty::where('plot_number', '35')->firstOrFail();
+        $this->assertSame('D', $d35->block);
+        $this->assertSame(425.0, (float) $d35->demand);
+        $this->assertSame('Corner', $d35->corner);
+
+        $pair = ScraperExtractedProperty::where('plot_number', '510+511')->firstOrFail();
+        $this->assertSame('N', $pair->block);
+        $this->assertSame(1300.0, (float) $pair->demand);
     }
 }

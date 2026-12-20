@@ -28,12 +28,12 @@ class PlatformSettingsController extends Controller
         $smsStatus = $this->smsService->getStatus();
 
         $platformSettings = [
-            'platform_name' => config('app.name', 'Propert Cruise'),
+            'platform_name' => config('app.name', 'Property Cruise'),
             'platform_url' => config('app.url', 'http://127.0.0.1:8000'),
             'lead_sla_hours' => 2, // 2-hour first response SLA threshold
             'property_expiry_days' => 90, // 90 days default listing lifetime
             'default_currency' => 'PKR',
-            'support_email' => 'support@propertcruise.com',
+            'support_email' => 'support@propertycruise.com',
             'support_phone' => '+92-42-35780000',
         ];
 

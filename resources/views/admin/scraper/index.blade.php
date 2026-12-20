@@ -172,12 +172,30 @@
         </div>
     </div>
 
-    <!-- KPI SUMMARY -->
+    <!-- EXTRACTION SUMMARY KPI -->
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-4 col-xl">
             <div class="sc-kpi">
-                <div class="sc-kpi-label">Saved in Scraper DB</div>
+                <div class="sc-kpi-label">Messages Detected</div>
+                <div class="sc-kpi-val text-white">{{ number_format($stats['total_messages']) }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="sc-kpi">
+                <div class="sc-kpi-label">Dealers Detected</div>
+                <div class="sc-kpi-val text-info">{{ number_format($stats['total_dealers']) }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="sc-kpi">
+                <div class="sc-kpi-label">Listings Extracted</div>
                 <div class="sc-kpi-val text-warning">{{ number_format($stats['total_saved']) }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="sc-kpi">
+                <div class="sc-kpi-label">Identified Cleanly</div>
+                <div class="sc-kpi-val text-success">{{ number_format($stats['verified_or_extracted']) }}</div>
             </div>
         </div>
         <div class="col-6 col-md-4 col-xl">
@@ -188,20 +206,8 @@
         </div>
         <div class="col-6 col-md-4 col-xl">
             <div class="sc-kpi">
-                <div class="sc-kpi-label">High Confidence</div>
-                <div class="sc-kpi-val text-success">{{ number_format($stats['high_confidence']) }}</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-6 col-xl">
-            <div class="sc-kpi">
                 <div class="sc-kpi-label">Converted to Inventory</div>
                 <div class="sc-kpi-val text-info">{{ number_format($stats['converted']) }}</div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 col-xl">
-            <div class="sc-kpi">
-                <div class="sc-kpi-label">Pending Conversion</div>
-                <div class="sc-kpi-val text-white">{{ number_format($stats['not_converted']) }}</div>
             </div>
         </div>
     </div>
@@ -217,10 +223,17 @@
             </span>
         </div>
 
-        <form method="POST" action="{{ route('admin.scraper.extract') }}">
+        <form method="POST" action="{{ route('admin.scraper.extract') }}" enctype="multipart/form-data">
             @csrf
             <textarea name="raw_messages" id="rawMessagesInput" rows="6" class="form-control sc-textarea mb-3"
-                      placeholder="Paste one or multiple WhatsApp dealer messages separated by ---------- ...">{{ old('raw_messages', $rawTextPreview) }}</textarea>
+                      placeholder="Paste one or multiple WhatsApp dealer messages separated by ###, ---, or ---------- ...">{{ old('raw_messages', $rawTextPreview) }}</textarea>
+
+            <div class="row g-2 align-items-center mb-3">
+                <div class="col-md-6">
+                    <label class="small text-secondary mb-1 d-block">Or Upload WhatsApp Export / TXT File (.txt, .md)</label>
+                    <input type="file" name="txt_file" accept=".txt,.md,text/plain" class="form-control form-control-sm sc-input">
+                </div>
+            </div>
 
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div class="d-flex gap-2 flex-wrap">

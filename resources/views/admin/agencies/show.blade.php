@@ -82,7 +82,7 @@
                             @endif
                         </div>
                         <div class="text-secondary small mt-1">
-                            <span><i class="fa-solid fa-globe me-1"></i> <code>{{ $agency->slug }}.propertcruise.test</code></span> •
+                            <span><i class="fa-solid fa-globe me-1"></i> <code>{{ $agency->slug }}.propertycruise.com</code></span> •
                             <span class="ms-2"><i class="fa-solid fa-location-dot me-1"></i> {{ $agency->city ?? 'Lahore' }}</span> •
                             <span class="ms-2"><i class="fa-solid fa-calendar me-1"></i> Registered {{ $agency->created_at?->format('M d, Y') }}</span>
                         </div>

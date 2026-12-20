@@ -42,7 +42,7 @@
     <div class="auth-card">
         <div class="auth-header">
             <a href="/" class="text-white text-decoration-none fs-4 fw-extrabold d-block mb-1">
-                <i class="fa-solid fa-compass text-info me-2"></i>PROPERT <span class="text-info">CRUISE</span>
+                <i class="fa-solid fa-compass text-info me-2"></i>PROPERTY <span class="text-info">CRUISE</span>
             </a>
             <p class="text-white-50 small mb-0">Reset Your Account Password</p>
         </div>

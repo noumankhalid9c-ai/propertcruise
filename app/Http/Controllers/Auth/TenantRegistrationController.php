@@ -37,7 +37,7 @@ class TenantRegistrationController extends Controller
             ],
             'workspace_url' => $result['workspace_url'],
             'token' => $token,
-        ], 'Agency workspace provisioned successfully. Welcome to Propert Cruise!', 201);
+        ], 'Agency workspace provisioned successfully. Welcome to Property Cruise!', 201);
     }
 }
 

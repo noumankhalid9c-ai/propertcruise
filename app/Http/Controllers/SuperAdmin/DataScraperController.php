@@ -61,7 +61,10 @@ class DataScraperController extends Controller
         $duplicateWarnings = $this->detectDuplicatesForRows($savedProperties->getCollection(), $syncState->spreadsheet_id);
 
         $stats = [
+            'total_messages' => ScraperMessage::count(),
+            'total_dealers' => ScraperMessage::whereNotNull('dealer_phone')->distinct('dealer_phone')->count('dealer_phone'),
             'total_saved' => ScraperExtractedProperty::count(),
+            'verified_or_extracted' => ScraperExtractedProperty::whereIn('extraction_status', ['Extracted', 'Verified'])->count(),
             'needs_review' => ScraperExtractedProperty::where('extraction_status', 'Needs Review')->count(),
             'high_confidence' => ScraperExtractedProperty::where('extraction_confidence', 'High')->count(),
             'converted' => ScraperExtractedProperty::where('inventory_conversion_status', 'Converted')->count(),
@@ -108,10 +111,21 @@ class DataScraperController extends Controller
     public function extract(Request $request, PropertyMessageExtractorService $extractor): RedirectResponse
     {
         $validated = $request->validate([
-            'raw_messages' => 'required|string|min:3',
+            'raw_messages' => 'nullable|string',
+            'txt_file' => 'nullable|file|mimes:txt,md,csv|max:5120',
         ]);
 
-        $res = $extractor->processBatch($validated['raw_messages'], Auth::id());
+        $rawInput = trim((string) ($validated['raw_messages'] ?? ''));
+        if ($request->hasFile('txt_file')) {
+            $fileContent = (string) file_get_contents($request->file('txt_file')->getRealPath());
+            $rawInput = $rawInput !== '' ? ($rawInput . "\n###\n" . $fileContent) : $fileContent;
+        }
+
+        if (mb_strlen($rawInput) < 3) {
+            return back()->with('error', 'Please paste WhatsApp messages or upload a TXT file.');
+        }
+
+        $res = $extractor->processBatch($rawInput, Auth::id());
         $totalRows = collect($res['messages'])->sum('extracted_count');
 
         return redirect()

@@ -18,7 +18,7 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-3 sticky-top">
         <div class="container">
             <a class="navbar-brand fw-extrabold fs-4 text-dark" href="/">
-                <i class="fa-solid fa-compass text-primary me-2"></i>PROPERT <span class="text-primary">CRUISE</span>
+                <i class="fa-solid fa-compass text-primary me-2"></i>PROPERTY <span class="text-primary">CRUISE</span>
             </a>
             <div class="d-flex align-items-center gap-3">
                 <a href="/properties" class="btn btn-outline-secondary btn-sm fw-semibold rounded-pill px-3">Browse Properties</a>

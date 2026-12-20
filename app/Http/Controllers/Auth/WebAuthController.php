@@ -183,7 +183,7 @@ class WebAuthController extends Controller
             description: "Public client account {$user->email} registered."
         );
 
-        return redirect('/')->with('success', 'Account created successfully! Welcome to Propert Cruise.');
+        return redirect('/')->with('success', 'Account created successfully! Welcome to Property Cruise.');
     }
 
     /**

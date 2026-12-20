@@ -346,7 +346,7 @@
     <nav class="navbar navbar-expand-lg navbar-light border-bottom py-2.5 sticky-top studio-navbar shadow-sm">
         <div class="container-fluid px-3 px-lg-4" style="max-width: 1380px;">
             <a class="navbar-brand fw-extrabold fs-4 text-dark d-flex align-items-center" href="/">
-                <i class="fa-solid fa-compass text-primary me-2"></i>PROPERT <span class="text-primary ms-1">CRUISE</span>
+                <i class="fa-solid fa-compass text-primary me-2"></i>PROPERTY <span class="text-primary ms-1">CRUISE</span>
             </a>
             <div class="d-flex align-items-center gap-2 flex-wrap">
                 <a href="/properties" class="btn btn-outline-secondary btn-sm fw-semibold rounded-pill px-3">

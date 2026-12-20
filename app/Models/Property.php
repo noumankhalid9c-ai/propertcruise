@@ -301,14 +301,14 @@ class Property extends Model
     public function toSeoMeta(): array
     {
         $primaryImg = $this->media()->where('is_primary', true)->first()?->file_url
-            ?? 'https://propertcruise.com/images/default-property.jpg';
+            ?? 'https://propertycruise.com/images/default-property.jpg';
 
         $locName = $this->location?->full_path ?? 'Lahore, Pakistan';
         $formattedPrice = number_format($this->price) . ' ' . $this->currency;
 
         return [
-            'meta_title' => "{$this->title} - {$formattedPrice} | Propert Cruise",
-            'meta_description' => Str::limit($this->description ?? "Explore this {$this->size} {$this->size_unit?->value} property in {$locName}. Verified on Propert Cruise.", 160),
+            'meta_title' => "{$this->title} - {$formattedPrice} | Property Cruise",
+            'meta_description' => Str::limit($this->description ?? "Explore this {$this->size} {$this->size_unit?->value} property in {$locName}. Verified on Property Cruise.", 160),
             'canonical_url' => url("/properties/{$this->slug}"),
             'og_image' => $primaryImg,
             'og_type' => 'website',

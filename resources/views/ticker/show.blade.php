@@ -273,7 +273,7 @@
         <div class="d-flex align-items-center gap-3 flex-wrap">
             <a href="/" class="text-decoration-none text-white fw-extrabold fs-5 d-flex align-items-center gap-2">
                 <i class="fa-solid fa-compass text-info"></i>
-                <span>PROPERT <span class="text-info">CRUISE</span></span>
+                <span>PROPERTY <span class="text-info">CRUISE</span></span>
             </a>
             <span class="live-badge">
                 <span class="live-dot"></span>

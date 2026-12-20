@@ -23,7 +23,7 @@
         </p>
         <div class="p-3 bg-dark bg-opacity-50 rounded-3 border border-secondary mb-4 text-start small">
             <div class="text-white-50 mb-1"><strong>Reason:</strong> Subscription expired or administrative review.</div>
-            <div class="text-white-50"><strong>Resolution:</strong> Contact support at <a href="mailto:support@propertcruise.pk" class="text-info text-decoration-none">support@propertcruise.pk</a></div>
+            <div class="text-white-50"><strong>Resolution:</strong> Contact support at <a href="mailto:support@propertycruise.com" class="text-info text-decoration-none">support@propertycruise.com</a></div>
         </div>
         <div class="d-flex justify-content-center gap-3">
             <a href="/" class="btn btn-outline-light btn-sm rounded-pill px-4">Marketplace</a>

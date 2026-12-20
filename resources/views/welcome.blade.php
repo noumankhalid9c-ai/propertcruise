@@ -234,7 +234,7 @@
         <div class="container-fluid px-3 px-lg-4" style="max-width: 1400px;">
             <div class="d-flex align-items-center gap-2">
                 <a class="navbar-brand fs-4 mb-0" href="/">
-                    <i class="fa-solid fa-compass text-primary me-2"></i>PROPERT <span class="text-primary ms-1">CRUISE</span>
+                    <i class="fa-solid fa-compass text-primary me-2"></i>PROPERTY <span class="text-primary ms-1">CRUISE</span>
                 </a>
                 <span class="badge bg-primary-subtle text-primary px-2 py-1 rounded-pill small fw-semibold" style="white-space: nowrap;">
                     <i class="fa-solid fa-location-dot me-1"></i> Lahore
@@ -273,9 +273,6 @@
         <div class="container">
             <div class="row align-items-center justify-content-between g-5">
                 <div class="col-lg-6">
-                    <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold mb-3 shadow-sm">
-                        <i class="fa-solid fa-bolt me-1 text-warning"></i> Zameen-Style Marketplace + Zoho-Style Agency CRM
-                    </span>
                     <h1 class="display-4 fw-extrabold text-white lh-sm mb-3">
                         Real Estate Marketplace & Agency Operating System
                     </h1>

@@ -48,7 +48,7 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-3 sticky-top">
         <div class="container">
             <a class="navbar-brand fw-extrabold fs-4 text-dark" href="/">
-                <i class="fa-solid fa-compass text-primary me-2"></i>PROPERT <span class="text-primary">CRUISE</span>
+                <i class="fa-solid fa-compass text-primary me-2"></i>PROPERTY <span class="text-primary">CRUISE</span>
             </a>
             <div class="d-flex align-items-center gap-3">
                 <a href="/properties" class="btn btn-outline-secondary btn-sm fw-semibold rounded-pill px-3">Marketplace</a>
@@ -78,7 +78,7 @@
 
                     <h4>1. Acceptance of Terms</h4>
                     <p class="text-muted">
-                        By accessing or using the Property Cruise platform (including both the consumer marketplace at propertcruise.pk and the B2B Agency CRM Workspace), you agree to be bound by these Terms of Service. If you are registering an agency account, you warrant that you are authorized to bind that entity to these terms.
+                        By accessing or using the Property Cruise platform (including both the consumer marketplace at propertycruise.com and the B2B Agency CRM Workspace), you agree to be bound by these Terms of Service. If you are registering an agency account, you warrant that you are authorized to bind that entity to these terms.
                     </p>
 
                     <h4>2. Multi-Tenancy & Confidential Agency Data</h4>

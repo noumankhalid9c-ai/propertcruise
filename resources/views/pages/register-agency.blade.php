@@ -73,7 +73,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0f172a;">
         <div class="container">
             <a class="navbar-brand fw-extrabold fs-4 text-white" href="/">
-                <i class="fa-solid fa-compass text-info me-2"></i>PROPERT <span class="text-info">CRUISE</span>
+                <i class="fa-solid fa-compass text-info me-2"></i>PROPERTY <span class="text-info">CRUISE</span>
             </a>
             <div class="d-flex align-items-center gap-3">
                 <a href="/packages" class="text-white-50 text-decoration-none small fw-semibold">View Packages</a>

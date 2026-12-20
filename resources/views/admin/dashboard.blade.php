@@ -223,7 +223,7 @@
                                         <a href="/admin/agencies/{{ $comp->id }}" class="fw-bold text-white text-decoration-none">
                                             {{ $comp->name }}
                                         </a>
-                                        <div class="small" style="font-size: 0.75rem; color: #94a3b8;">{{ $comp->slug }}.propertcruise.test</div>
+                                        <div class="small" style="font-size: 0.75rem; color: #94a3b8;">{{ $comp->slug }}.propertycruise.com</div>
                                     </td>
                                     <td>{{ $comp->city ?? 'Lahore' }}</td>
                                     <td>{{ $comp->owner?->name ?? 'Administrator' }}</td>

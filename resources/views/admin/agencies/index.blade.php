@@ -139,7 +139,7 @@
                                         <i class="fa-solid fa-circle-check text-primary ms-1" title="Verified Business"></i>
                                     @endif
                                     <div class="small text-secondary" style="font-size: 0.75rem;">
-                                        <code>{{ $agency->slug }}.propertcruise.test</code>
+                                        <code>{{ $agency->slug }}.propertycruise.com</code>
                                     </div>
                                 </td>
                                 <td>

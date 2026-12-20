@@ -16,7 +16,7 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-3 sticky-top">
         <div class="container">
             <a class="navbar-brand fw-extrabold fs-4 text-dark" href="/">
-                <i class="fa-solid fa-compass text-primary me-2"></i>PROPERT <span class="text-primary">CRUISE</span>
+                <i class="fa-solid fa-compass text-primary me-2"></i>PROPERTY <span class="text-primary">CRUISE</span>
             </a>
             <div class="d-flex align-items-center gap-3">
                 <a href="/workspace" class="btn btn-outline-primary btn-sm rounded-pill px-3">Workspace</a>
@@ -88,7 +88,7 @@
                         </div>
                         <div class="d-flex justify-content-between mb-2 small">
                             <span class="text-muted">Subdomain / Slug:</span>
-                            <code>{{ auth()->user()->company->slug ?? 'central' }}.propertcruise.test</code>
+                            <code>{{ auth()->user()->company->slug ?? 'central' }}.propertycruise.com</code>
                         </div>
                         <div class="d-flex justify-content-between small">
                             <span class="text-muted">Status:</span>

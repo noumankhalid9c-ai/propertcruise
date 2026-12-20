@@ -116,7 +116,7 @@ class InventoryProperty extends Model
 
         $parts = array_filter([
             $this->dealer_name ? "Assalam-o-Alaikum {$this->dealer_name}," : 'Assalam-o-Alaikum,',
-            'I am contacting you regarding property in Propert Cruise Inventory:',
+            'I am contacting you regarding property in Property Cruise Inventory:',
             $this->phase ? "Phase: {$this->phase}" : null,
             $this->block ? "Block: {$this->block}" : null,
             $this->plot_no ? "Plot No: {$this->plot_no}" : null,
