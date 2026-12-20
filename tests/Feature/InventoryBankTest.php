@@ -203,4 +203,44 @@ class InventoryBankTest extends TestCase
         $exportRes->assertStatus(200);
         $this->assertStringContainsString('text/csv', (string) $exportRes->headers->get('Content-Type'));
     }
+
+    public function test_last_date_comes_on_top_by_default_and_sorting_works_across_formats(): void
+    {
+        $admin = $this->makeSuperAdmin();
+        $state = InventorySyncState::current();
+        $service = app(GoogleSheetsInventoryService::class);
+
+        $headers = ['Date', 'Phase', 'Block', 'Plot No.', 'Demand', 'Size', 'Corner/Road', 'Name', 'Number', 'Remarks', 'WHATAPP', 'Status', 'Team Member'];
+        $service->syncFromTable($state, $headers, [
+            ['29/04/2026', '7', 'A', '101-OLDEST', '300', '1 Kanal', '', 'Dealer Old', '03001111111', '', 'Send WhatsApp', 'Available', ''],
+            ['22-Sep-26', '7', 'B', '202-SEP', '400', '1 Kanal', '', 'Dealer Sep', '03002222222', '', 'Send WhatsApp', 'Available', ''],
+            ['6-Oct-26', '8', 'C', '303-OCT', '500', '1 Kanal', '', 'Dealer Oct', '03003333333', '', 'Send WhatsApp', 'Available', ''],
+            ['17/12/2026', '9', 'D', '404-LATEST', '600', '1 Kanal', '', 'Dealer Latest', '03004444444', '', 'Send WhatsApp', 'Available', ''],
+            ['', '', '', '', '', '', '', '', '', '', 'Send WhatsApp', 'Available', ''],
+        ]);
+
+        // Default page load must place 17/12/2026 FIRST, then 6-Oct-26, then 22-Sep-26, then 29/04/2026, with blank dates last
+        $response = $this->actingAs($admin)->get(route('admin.inventory.index'));
+        $response->assertStatus(200);
+        $props = $response->viewData('properties');
+        $plotOrder = $props->getCollection()->pluck('plot_no')->all();
+        $this->assertSame(['404-LATEST', '303-OCT', '202-SEP', '101-OLDEST', null], $plotOrder);
+
+        // Even if someone passes dir=asc on sheet_date, Date order remains fixed to latest date first
+        $ascRes = $this->actingAs($admin)->get(route('admin.inventory.index', ['sort' => 'sheet_date', 'dir' => 'asc']));
+        $ascRes->assertStatus(200);
+        $ascOrder = $ascRes->viewData('properties')->getCollection()->pluck('plot_no')->all();
+        $this->assertSame(['404-LATEST', '303-OCT', '202-SEP', '101-OLDEST', null], $ascOrder);
+
+        // Inline status change via JSON endpoint persists properly
+        $latestItem = InventoryProperty::where('plot_no', '404-LATEST')->firstOrFail();
+        $this->actingAs($admin)
+            ->postJson(route('admin.inventory.bulk_status'), [
+                'ids' => [$latestItem->id],
+                'internal_status' => 'Sold',
+            ])
+            ->assertOk()
+            ->assertJson(['ok' => true, 'new_status' => 'Sold']);
+        $this->assertSame('Sold', $latestItem->fresh()->internal_status);
+    }
 }

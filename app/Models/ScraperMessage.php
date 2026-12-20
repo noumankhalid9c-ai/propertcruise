@@ -10,7 +10,6 @@ class ScraperMessage extends Model
 {
     protected $fillable = [
         'user_id',
-        'batch_id',
         'batch_uuid',
         'message_index',
         'raw_message',
@@ -29,11 +28,6 @@ class ScraperMessage extends Model
     protected $casts = [
         'received_at' => 'datetime',
     ];
-
-    public function batch(): BelongsTo
-    {
-        return $this->belongsTo(ScraperBatch::class, 'batch_id');
-    }
 
     public function user(): BelongsTo
     {

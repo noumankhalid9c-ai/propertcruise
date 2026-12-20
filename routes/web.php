@@ -5,11 +5,11 @@ use App\Http\Controllers\Auth\WebAuthController;
 use App\Http\Controllers\Public\LiveTickerController;
 use App\Http\Controllers\SuperAdmin\AgencyManagementWebController;
 use App\Http\Controllers\SuperAdmin\AuditLogWebController;
-use App\Http\Controllers\SuperAdmin\DataScraperController;
 use App\Http\Controllers\SuperAdmin\GlobalLeadWebController;
 use App\Http\Controllers\SuperAdmin\InventoryBankController;
 use App\Http\Controllers\SuperAdmin\LeadsIntelligenceController;
 use App\Http\Controllers\SuperAdmin\ModerationWebController;
+use App\Http\Controllers\SuperAdmin\ParserController;
 use App\Http\Controllers\SuperAdmin\PlatformSettingsController;
 use App\Http\Controllers\SuperAdmin\TickerAdminController;
 use App\Http\Controllers\SuperAdmin\UserWebController as SuperAdminUserWebController;
@@ -231,20 +231,17 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
         Route::get('/export', [InventoryBankController::class, 'exportCsv'])->name('admin.inventory.export');
     });
 
-    // Super Admin AI Data Scraper (WhatsApp Dealer Message Extractor)
-    Route::prefix('data-scraper')->group(function () {
-        Route::get('/', [DataScraperController::class, 'index'])->name('admin.scraper.index');
-        Route::post('/extract', [DataScraperController::class, 'extract'])->name('admin.scraper.extract');
-        Route::post('/draft', [DataScraperController::class, 'saveDraft'])->name('admin.scraper.save_draft');
-        Route::post('/messages/{id}/re-extract', [DataScraperController::class, 'reExtract'])->name('admin.scraper.re_extract');
-        Route::patch('/rows/{id}', [DataScraperController::class, 'updateRow'])->name('admin.scraper.update_row');
-        Route::post('/rows', [DataScraperController::class, 'addRow'])->name('admin.scraper.add_row');
-        Route::post('/rows/verify', [DataScraperController::class, 'verifyRows'])->name('admin.scraper.verify_rows');
-        Route::post('/rows/delete', [DataScraperController::class, 'deleteRows'])->name('admin.scraper.delete_rows');
-        Route::post('/rows/{id}/convert-inventory', [DataScraperController::class, 'convertSingleToInventory'])->name('admin.scraper.convert_single_inventory');
-        Route::post('/rows/save-inventory', [DataScraperController::class, 'saveToInventory'])->name('admin.scraper.save_to_inventory');
-        Route::post('/rows/convert-leads', [DataScraperController::class, 'convertToLeads'])->name('admin.scraper.convert_to_leads');
-        Route::get('/export', [DataScraperController::class, 'exportCsv'])->name('admin.scraper.export');
+    // Property Cruise DHA WhatsApp Dealer Message Parser
+    Route::prefix('parser')->group(function () {
+        Route::get('/', [ParserController::class, 'index'])->name('admin.parser.index');
+        Route::post('/parse', [ParserController::class, 'parse'])->name('admin.parser.parse');
+        Route::patch('/records/{id}', [ParserController::class, 'updateRecord'])->name('admin.parser.update_record');
+        Route::post('/records/approve-save', [ParserController::class, 'approveAndSave'])->name('admin.parser.approve_save');
+        Route::post('/records/reject', [ParserController::class, 'rejectRecords'])->name('admin.parser.reject');
+        Route::get('/export', [ParserController::class, 'exportCsv'])->name('admin.parser.export');
+        Route::get('/locations', [ParserController::class, 'locations'])->name('admin.parser.locations');
+        Route::post('/locations', [ParserController::class, 'storeLocation'])->name('admin.parser.locations.store');
+        Route::post('/locations/blocks/{id}/toggle', [ParserController::class, 'toggleBlock'])->name('admin.parser.locations.toggle_block');
     });
 
     // Global Property Leads Intelligence System
@@ -274,5 +271,3 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
         Route::get('/export', [AuditLogWebController::class, 'export'])->name('admin.audit_logs.export');
     });
 });
-
-require __DIR__ . "/property_cruise_parser.php";

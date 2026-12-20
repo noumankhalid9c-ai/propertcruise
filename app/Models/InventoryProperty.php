@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Throwable;
 
 class InventoryProperty extends Model
 {
@@ -26,6 +28,7 @@ class InventoryProperty extends Model
         'content_hash',
         'source_data',
         'sheet_date',
+        'sort_date',
         'phase',
         'block',
         'plot_no',
@@ -54,9 +57,47 @@ class InventoryProperty extends Model
         'demand' => 'decimal:2',
         'is_global_lead' => 'boolean',
         'is_deleted_from_sheet' => 'boolean',
+        'sort_date' => 'date',
         'converted_at' => 'datetime',
         'last_synced_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $model): void {
+            if ($model->isDirty('sheet_date') || ($model->sheet_date !== null && $model->sort_date === null)) {
+                $model->sort_date = self::parseSheetDate($model->sheet_date);
+            }
+        });
+    }
+
+    /**
+     * Parse heterogeneous sheet date strings (e.g. "17/12/2026", "4/5/2026", "6-Oct-26", "22-Sep-26") into Y-m-d.
+     */
+    public static function parseSheetDate(?string $raw): ?string
+    {
+        $val = trim((string) $raw);
+        if ($val === '' || $val === '-') {
+            return null;
+        }
+
+        foreach (['d/m/Y', 'j/n/Y', 'd-M-y', 'j-M-y', 'd-M-Y', 'j-M-Y', 'Y-m-d', 'd-m-Y', 'j-n-Y', 'm/d/Y'] as $fmt) {
+            try {
+                $dt = Carbon::createFromFormat('!' . $fmt, $val);
+                if ($dt !== false) {
+                    return $dt->format('Y-m-d');
+                }
+            } catch (Throwable) {
+                // continue
+            }
+        }
+
+        try {
+            return Carbon::parse(str_replace('/', '-', $val))->format('Y-m-d');
+        } catch (Throwable) {
+            return null;
+        }
+    }
 
     public function convertedLead(): BelongsTo
     {

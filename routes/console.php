@@ -9,4 +9,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('ticker:sync')->everyMinute()->withoutOverlapping();
-Schedule::command('inventory:sync')->everyMinute()->withoutOverlapping();
+// Auto-sync paused so Inventory Bank stays empty until manual Sync Inventory or Parser approval:
+// Schedule::command('inventory:sync')->everyMinute()->withoutOverlapping();

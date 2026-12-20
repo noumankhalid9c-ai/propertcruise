@@ -376,6 +376,8 @@
 
     <!-- SEARCH & DYNAMIC FILTERS -->
     <form method="GET" action="{{ route('admin.inventory.index') }}" class="inv-filter-box mb-3" id="inventoryFilterForm">
+        <input type="hidden" name="sort" value="{{ $sort }}">
+        <input type="hidden" name="dir" value="{{ $dir }}">
         <div class="row g-2 align-items-end">
             <div class="col-12 col-lg-4">
                 <label class="form-label small text-secondary fw-semibold mb-1">Global Search</label>
@@ -511,8 +513,9 @@
                         </th>
                         @php
                             $sortUrl = function (string $col) use ($sort, $dir) {
-                                $nextDir = ($sort === $col && $dir === 'asc') ? 'desc' : 'asc';
-                                return route('admin.inventory.index', array_merge(request()->query(), ['sort' => $col, 'dir' => $nextDir]));
+                                $defaultDir = $col === 'sheet_date' ? 'desc' : 'asc';
+                                $nextDir = $sort === $col ? ($dir === 'asc' ? 'desc' : 'asc') : $defaultDir;
+                                return route('admin.inventory.index', array_merge(request()->except('page'), ['sort' => $col, 'dir' => $nextDir]));
                             };
                             $sortIcon = function (string $col) use ($sort, $dir) {
                                 if ($sort !== $col) return '<i class="fa-solid fa-sort opacity-50"></i>';
@@ -520,7 +523,7 @@
                             };
                         @endphp
                         <th><a href="{{ $sortUrl('source_row_number') }}"># {!! $sortIcon('source_row_number') !!}</a></th>
-                        <th><a href="{{ $sortUrl('sheet_date') }}">Date {!! $sortIcon('sheet_date') !!}</a></th>
+                        <th title="Fixed: Latest date first">Date <i class="fa-solid fa-sort-down text-white"></i></th>
                         <th><a href="{{ $sortUrl('phase') }}">Phase {!! $sortIcon('phase') !!}</a></th>
                         <th><a href="{{ $sortUrl('block') }}">Block {!! $sortIcon('block') !!}</a></th>
                         <th><a href="{{ $sortUrl('plot_no') }}">Plot No. {!! $sortIcon('plot_no') !!}</a></th>
@@ -627,10 +630,16 @@
                                 @endif
                             @endforeach
 
-                            <td>
-                                <span class="inv-status-badge {{ $statusClass }}">
-                                    {{ $item->internal_status }}
-                                </span>
+                            <td onclick="event.stopPropagation()">
+                                <select data-bs-theme="dark"
+                                        class="form-select form-select-sm inv-status-select inv-status-badge {{ $statusClass }}"
+                                        style="width:auto; min-width: 132px; cursor:pointer; background-color: #0d1524; font-size:0.74rem; padding:4px 28px 4px 10px;"
+                                        data-row-id="{{ $item->id }}"
+                                        onchange="changeRowStatus({{ $item->id }}, this)">
+                                    @foreach($filterOptions['statuses'] as $stOpt)
+                                        <option value="{{ $stOpt }}" class="bg-dark text-light" @selected($item->internal_status === $stOpt)>{{ $stOpt }}</option>
+                                    @endforeach
+                                </select>
                             </td>
                             <td onclick="event.stopPropagation()">
                                 @if($item->is_global_lead && $item->convertedLead)
@@ -715,8 +724,15 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body" id="detailModalBody"></div>
-            <div class="modal-footer justify-content-between">
-                <div id="detailLeadBadgeArea"></div>
+            <div class="modal-footer justify-content-between flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <div id="detailLeadBadgeArea"></div>
+                    <select id="detailStatusSelect" class="form-select form-select-sm inv-select" style="width:auto; min-width: 145px;" onchange="changeDetailModalStatus(this)">
+                        @foreach($filterOptions['statuses'] as $statusOpt)
+                            <option value="{{ $statusOpt }}">{{ $statusOpt }}</option>
+                        @endforeach
+                    </select>
+                </div>
                 <div class="d-flex gap-2 flex-wrap">
                     <a href="#" id="detailWhatsappAppBtn" class="btn btn-sm fw-semibold" style="display:none; background: #16a34a; color: #fff; border: none;">
                         <i class="fa-brands fa-whatsapp me-1"></i> WhatsApp App
@@ -942,8 +958,11 @@
         updateBulkToolbar();
     }
 
+    let currentDetailItemId = null;
+
     function openPropertyDetailModal(event, item) {
-        if (event.target.closest('input, a, button')) return;
+        if (event.target.closest('input, a, button, select')) return;
+        currentDetailItemId = item.id;
         document.getElementById('detailModalTitle').textContent =
             `Plot ${item.source_data['Plot No.'] || '-'} — Phase ${item.source_data['Phase'] || '-'} ${item.source_data['Block'] || ''}`;
         document.getElementById('detailModalSubtitle').textContent =
@@ -981,11 +1000,17 @@
             waAppBtn.style.display = 'none';
             waWebBtn.style.display = 'none';
         }
+        const statusSelect = document.getElementById('detailStatusSelect');
+        if (statusSelect) {
+            const rowSelect = document.querySelector(`.inv-status-select[data-row-id="${item.id}"]`);
+            statusSelect.value = rowSelect ? rowSelect.value : item.internal_status;
+        }
+
         if (item.is_global_lead && item.lead_code) {
             leadArea.innerHTML = `<a href="${item.lead_url}" class="badge bg-info bg-opacity-25 text-info border border-info px-3 py-2 text-decoration-none">Converted: ${escapeHtml(item.lead_code)}</a>`;
             convertBtn.style.display = 'none';
         } else {
-            leadArea.innerHTML = `<span class="inv-status-badge status-${item.internal_status.replace(/\s+/g, '')}">${escapeHtml(item.internal_status)}</span>`;
+            leadArea.innerHTML = '';
             convertBtn.style.display = 'inline-block';
             convertBtn.onclick = () => {
                 bootstrap.Modal.getInstance(document.getElementById('propertyDetailModal')).hide();
@@ -999,6 +1024,46 @@
         }
 
         new bootstrap.Modal(document.getElementById('propertyDetailModal')).show();
+    }
+
+    async function persistSingleStatus(id, newStatus, selectEl) {
+        if (selectEl) selectEl.disabled = true;
+        try {
+            const res = await fetch("{{ route('admin.inventory.bulk_status') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({ ids: [Number(id)], internal_status: newStatus })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                alert(data.message || 'Could not update status.');
+                return false;
+            }
+            const rowSelect = document.querySelector(`.inv-status-select[data-row-id="${id}"]`);
+            if (rowSelect) {
+                rowSelect.value = newStatus;
+                rowSelect.className = 'form-select form-select-sm inv-status-select inv-status-badge status-' + newStatus.replace(/\s+/g, '');
+            }
+            return true;
+        } catch (e) {
+            alert('Status update failed.');
+            return false;
+        } finally {
+            if (selectEl) selectEl.disabled = false;
+        }
+    }
+
+    function changeRowStatus(id, selectEl) {
+        persistSingleStatus(id, selectEl.value, selectEl);
+    }
+
+    function changeDetailModalStatus(selectEl) {
+        if (!currentDetailItemId) return;
+        persistSingleStatus(currentDetailItemId, selectEl.value, selectEl);
     }
 
     function openBulkStatusModal() {
@@ -1124,10 +1189,10 @@
         }
     }
 
-    // Background polling every 45 seconds for automatic live synchronization status
+    // Poll synchronization status without auto-importing Google Sheet rows
     setInterval(async () => {
         try {
-            const res = await fetch("{{ route('admin.inventory.sync_status') }}?auto=1", {
+            const res = await fetch("{{ route('admin.inventory.sync_status') }}", {
                 headers: { 'Accept': 'application/json' }
             });
             if (!res.ok) return;

@@ -474,8 +474,11 @@ class GoogleSheetsInventoryService
             }
         }
 
+        $sheetDate = mb_substr((string) $find(['date', 'listeddate', 'sheetdate']), 0, 60) ?: null;
+
         return [
-            'sheet_date' => mb_substr((string) $find(['date', 'listeddate', 'sheetdate']), 0, 60) ?: null,
+            'sheet_date' => $sheetDate,
+            'sort_date' => InventoryProperty::parseSheetDate($sheetDate),
             'phase' => mb_substr((string) $find(['phase', 'sector']), 0, 60) ?: null,
             'block' => mb_substr((string) $find(['block', 'street']), 0, 60) ?: null,
             'plot_no' => mb_substr((string) $find(['plotno', 'plot', 'plotnumber', 'propertyno']), 0, 100) ?: null,

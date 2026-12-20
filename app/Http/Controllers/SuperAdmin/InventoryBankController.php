@@ -50,18 +50,38 @@ class InventoryBankController extends Controller
         ];
         $sort = in_array($request->input('sort'), $allowedSorts, true)
             ? $request->input('sort')
-            : 'source_row_number';
-        $dir = strtolower((string) $request->input('dir')) === 'desc' ? 'desc' : 'asc';
+            : 'sheet_date';
+
+        $dirParam = strtolower((string) $request->input('dir', ''));
+        if (in_array($dirParam, ['asc', 'desc'], true)) {
+            $dir = $dirParam;
+        } else {
+            $dir = $sort === 'sheet_date' ? 'desc' : 'asc';
+        }
 
         $perPage = (int) $request->input('per_page', 50);
         if (! in_array($perPage, [25, 50, 100, 200], true)) {
             $perPage = 50;
         }
 
+        $query->with(['convertedLead:id,lead_code,status,assignment_status,company_id']);
+
+        if ($sort === 'sheet_date') {
+            $dir = 'desc';
+            $query
+                ->orderByRaw('CASE WHEN sort_date IS NULL THEN 1 ELSE 0 END ASC')
+                ->orderBy('sort_date', 'desc')
+                ->orderBy('source_row_number', 'desc')
+                ->orderBy('id', 'desc');
+        } else {
+            $query
+                ->orderBy($sort, $dir)
+                ->orderByRaw('CASE WHEN sort_date IS NULL THEN 1 ELSE 0 END ASC')
+                ->orderBy('sort_date', 'desc')
+                ->orderBy('id', 'desc');
+        }
+
         $properties = $query
-            ->with(['convertedLead:id,lead_code,status,assignment_status,company_id'])
-            ->orderBy($sort, $dir)
-            ->orderBy('id', 'asc')
             ->paginate($perPage)
             ->withQueryString();
 
@@ -492,7 +512,10 @@ class InventoryBankController extends Controller
             fputcsv($handle, array_merge(['#'], $headers, ['Internal Status', 'Global Lead', 'Lead Code', 'Last Synced']));
 
             $query->with('convertedLead:id,lead_code')
-                ->orderBy('source_row_number')
+                ->orderByRaw('CASE WHEN sort_date IS NULL THEN 1 ELSE 0 END ASC')
+                ->orderBy('sort_date', 'desc')
+                ->orderBy('source_row_number', 'desc')
+                ->orderBy('id', 'desc')
                 ->chunk(500, function ($rows) use ($handle, $headers) {
                     foreach ($rows as $row) {
                         $line = [$row->id];
