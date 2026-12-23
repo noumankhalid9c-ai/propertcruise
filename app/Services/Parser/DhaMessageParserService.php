@@ -59,8 +59,9 @@ class DhaMessageParserService
         ]);
 
         $totalRecords = 0;
+        $createdRecordIds = [];
 
-        DB::transaction(function () use ($chunks, $batch, $userId, &$totalRecords) {
+        DB::transaction(function () use ($chunks, $batch, $userId, &$totalRecords, &$createdRecordIds) {
             foreach ($chunks as $idx => $rawMessage) {
                 $normText = $this->normalizeText($rawMessage);
                 $dealer = $this->dealerExtractor->extract($normText);
@@ -80,16 +81,22 @@ class DhaMessageParserService
 
                 $records = $this->extractMessageRecords($normText, $dealer);
                 foreach ($records as $rec) {
-                    ParserRecord::create(array_merge($rec, [
+                    $created = ParserRecord::create(array_merge($rec, [
                         'batch_id' => $batch->id,
                         'parser_message_id' => $msg->id,
                     ]));
+                    $createdRecordIds[] = $created->id;
                     $totalRecords++;
                 }
             }
 
             $batch->update(['total_records' => $totalRecords]);
         });
+
+        if (! empty($createdRecordIds)) {
+            $this->commitApprovedToInventory($createdRecordIds, $userId);
+            $batch->update(['status' => 'approved']);
+        }
 
         return $batch->fresh(['messages', 'records']);
     }

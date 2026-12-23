@@ -522,7 +522,6 @@
                                 return $dir === 'asc' ? '<i class="fa-solid fa-sort-up text-white"></i>' : '<i class="fa-solid fa-sort-down text-white"></i>';
                             };
                         @endphp
-                        <th><a href="{{ $sortUrl('source_row_number') }}"># {!! $sortIcon('source_row_number') !!}</a></th>
                         <th title="Fixed: Latest date first">Date <i class="fa-solid fa-sort-down text-white"></i></th>
                         <th><a href="{{ $sortUrl('phase') }}">Phase {!! $sortIcon('phase') !!}</a></th>
                         <th><a href="{{ $sortUrl('block') }}">Block {!! $sortIcon('block') !!}</a></th>
@@ -532,17 +531,12 @@
                         <th><a href="{{ $sortUrl('corner_road') }}">Corner / Road {!! $sortIcon('corner_road') !!}</a></th>
                         <th><a href="{{ $sortUrl('dealer_name') }}">Dealer Name {!! $sortIcon('dealer_name') !!}</a></th>
                         <th><a href="{{ $sortUrl('estate') }}">Estate {!! $sortIcon('estate') !!}</a></th>
-                        @foreach($headers as $extraHeader)
-                            @php
-                                $normExtra = preg_replace('/[^a-z0-9]/', '', strtolower($extraHeader));
-                                $alreadyShown = in_array($normExtra, ['date', 'phase', 'block', 'plotno', 'demand', 'size', 'cornerroad', 'name', 'dealername', 'estate'], true);
-                            @endphp
-                            @if(!$alreadyShown)
-                                <th>{{ $extraHeader }}</th>
-                            @endif
-                        @endforeach
-                        <th><a href="{{ $sortUrl('internal_status') }}">Internal Status {!! $sortIcon('internal_status') !!}</a></th>
+                        <th>Number</th>
+                        <th>Team Member</th>
+                        <th><a href="{{ $sortUrl('property_type') }}">Property Type {!! $sortIcon('property_type') !!}</a></th>
+                        <th>Requirement</th>
                         <th><a href="{{ $sortUrl('is_global_lead') }}">Global Lead {!! $sortIcon('is_global_lead') !!}</a></th>
+                        <th>Edit</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -552,6 +546,19 @@
                                 'id' => $item->id,
                                 'row_number' => $item->source_row_number ?? $item->id,
                                 'source_origin' => $item->source_origin,
+                                'sheet_date' => $item->sheet_date,
+                                'phase' => $item->phase,
+                                'block' => $item->block,
+                                'plot_no' => $item->plot_no,
+                                'demand' => $item->demand !== null ? (float) $item->demand : null,
+                                'size' => $item->size,
+                                'property_type' => $item->property_type,
+                                'corner_road' => $item->corner_road,
+                                'dealer_name' => $item->dealer_name,
+                                'estate' => $item->estate,
+                                'phone_number' => $item->phone_number,
+                                'team_member' => $item->team_member,
+                                'remarks' => $item->remarks,
                                 'internal_status' => $item->internal_status,
                                 'is_global_lead' => $item->is_global_lead,
                                 'lead_code' => $item->convertedLead?->lead_code,
@@ -563,7 +570,9 @@
                                 'source_data' => $item->source_data,
                             ];
                             $waAppUrl = $item->whatsappUrl(true);
-                            $statusClass = 'status-' . str_replace(' ', '', $item->internal_status);
+                            $phoneDisplay = trim((string) ($item->phone_number ?? $item->source_data['Number'] ?? $item->source_data['Contact Number'] ?? ''));
+                            $teamDisplay = trim((string) ($item->team_member ?? $item->source_data['Team Member'] ?? ''));
+                            $reqDisplay = trim((string) ($item->remarks ?? $item->source_data['Requirement'] ?? $item->source_data['Remarks'] ?? ''));
                         @endphp
                         <tr data-id="{{ $item->id }}"
                             data-plot="{{ $item->plot_no ?: '-' }}"
@@ -574,10 +583,16 @@
                             data-dealer="{{ $item->dealer_name ?: '-' }}"
                             data-converted="{{ $item->is_global_lead ? '1' : '0' }}"
                             onclick='openPropertyDetailModal(event, @json($rowPayload))'>
-                            <td class="text-center" onclick="event.stopPropagation()">
+                            <td class="text-center text-nowrap" onclick="event.stopPropagation()">
                                 <input type="checkbox" class="inv-checkbox row-checkbox" value="{{ $item->id }}">
+                                <button type="button"
+                                        class="btn btn-sm p-0 ms-1 border-0 bg-transparent inv-star-btn"
+                                        data-star-id="{{ $item->id }}"
+                                        title="{{ $item->is_starred ? 'Remove Star' : 'Star & Remember Entry' }}"
+                                        onclick="toggleStarEntry({{ $item->id }}, this)">
+                                    <i class="{{ $item->is_starred ? 'fa-solid fa-star text-warning' : 'fa-regular fa-star text-secondary' }}"></i>
+                                </button>
                             </td>
-                            <td class="text-secondary fw-semibold">{{ $item->source_row_number ?? $item->id }}</td>
                             <td>{{ $item->sheet_date ?: '-' }}</td>
                             <td>
                                 @if($item->phase)
@@ -595,61 +610,43 @@
                             <td>{{ $item->corner_road ?: '-' }}</td>
                             <td class="fw-semibold">{{ $item->dealer_name ?: '-' }}</td>
                             <td>{{ $item->estate ?: '-' }}</td>
-
-                            @foreach($headers as $extraHeader)
-                                @php
-                                    $normExtra = preg_replace('/[^a-z0-9]/', '', strtolower($extraHeader));
-                                    $alreadyShown = in_array($normExtra, ['date', 'phase', 'block', 'plotno', 'demand', 'size', 'cornerroad', 'name', 'dealername', 'estate'], true);
-                                    $val = trim((string) ($item->source_data[$extraHeader] ?? ''));
-                                @endphp
-                                @if(!$alreadyShown)
-                                    @if(in_array($normExtra, ['whatapp', 'whatsapp'], true) && $waAppUrl)
-                                        <td onclick="event.stopPropagation()">
-                                            <a href="{{ $waAppUrl }}"
-                                               class="btn btn-sm d-inline-flex align-items-center gap-1 px-2 py-1 fw-semibold text-decoration-none"
-                                               style="background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 999px; font-size: 0.74rem;"
-                                               title="Open WhatsApp App to contact {{ $item->dealer_name ?: $item->whatsappPhone() }}">
-                                                <i class="fa-brands fa-whatsapp"></i>
-                                                <span>{{ $val !== '' ? $val : 'Send WhatsApp' }}</span>
-                                            </a>
-                                        </td>
-                                    @elseif(in_array($normExtra, ['number', 'phone', 'mobile', 'contact'], true) && $waAppUrl)
-                                        <td onclick="event.stopPropagation()">
-                                            <a href="{{ $waAppUrl }}"
-                                               class="text-warning fw-semibold text-decoration-none d-inline-flex align-items-center gap-1"
-                                               title="Click to message +{{ $item->whatsappPhone() }} in WhatsApp App">
-                                                <i class="fa-brands fa-whatsapp text-success"></i>
-                                                <span>{{ $val }}</span>
-                                            </a>
-                                        </td>
-                                    @else
-                                        <td class="{{ $normExtra === 'remarks' ? 'inv-cell-remarks' : '' }}" title="{{ $val }}">
-                                            {{ $val !== '' ? $val : '-' }}
-                                        </td>
-                                    @endif
+                            <td onclick="event.stopPropagation()">
+                                @if($waAppUrl && $phoneDisplay !== '')
+                                    <a href="{{ $waAppUrl }}"
+                                       class="text-warning fw-semibold text-decoration-none d-inline-flex align-items-center gap-1"
+                                       title="Click to message +{{ $item->whatsappPhone() }} in WhatsApp App">
+                                        <i class="fa-brands fa-whatsapp text-success"></i>
+                                        <span>{{ $phoneDisplay }}</span>
+                                    </a>
+                                @else
+                                    {{ $phoneDisplay !== '' ? $phoneDisplay : '-' }}
                                 @endif
-                            @endforeach
-
-                            <td onclick="event.stopPropagation()">
-                                <select data-bs-theme="dark"
-                                        class="form-select form-select-sm inv-status-select inv-status-badge {{ $statusClass }}"
-                                        style="width:auto; min-width: 132px; cursor:pointer; background-color: #0d1524; font-size:0.74rem; padding:4px 28px 4px 10px;"
-                                        data-row-id="{{ $item->id }}"
-                                        onchange="changeRowStatus({{ $item->id }}, this)">
-                                    @foreach($filterOptions['statuses'] as $stOpt)
-                                        <option value="{{ $stOpt }}" class="bg-dark text-light" @selected($item->internal_status === $stOpt)>{{ $stOpt }}</option>
-                                    @endforeach
-                                </select>
                             </td>
-                            <td onclick="event.stopPropagation()">
+                            <td>{{ $teamDisplay !== '' ? $teamDisplay : '-' }}</td>
+                            <td>{{ $item->property_type ?: '-' }}</td>
+                            <td class="inv-cell-remarks" title="{{ $reqDisplay }}">{{ $reqDisplay !== '' ? $reqDisplay : '-' }}</td>
+                            <td onclick="event.stopPropagation()" data-lead-cell="{{ $item->id }}">
                                 @if($item->is_global_lead && $item->convertedLead)
                                     <a href="{{ route('admin.leads.show', $item->convertedLead->id) }}"
                                        class="badge bg-info bg-opacity-25 text-info border border-info text-decoration-none">
                                         <i class="fa-solid fa-check-circle me-1"></i>{{ $item->convertedLead->lead_code }}
                                     </a>
                                 @else
-                                    <span class="text-secondary small">-</span>
+                                    <button type="button"
+                                            class="btn btn-sm fw-semibold text-nowrap"
+                                            style="background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 8px; font-size: 0.74rem; padding: 3px 10px;"
+                                            onclick="convertSingleRowToLead({{ $item->id }}, this)">
+                                        <i class="fa-solid fa-paper-plane me-1"></i>Global Lead
+                                    </button>
                                 @endif
+                            </td>
+                            <td onclick="event.stopPropagation()">
+                                <button type="button"
+                                        class="btn btn-sm btn-dark-outline py-1 px-2"
+                                        style="font-size:0.74rem;"
+                                        onclick='openPropertyDetailModal(event, @json($rowPayload), true)'>
+                                    <i class="fa-solid fa-pen-to-square text-warning"></i> Edit
+                                </button>
                             </td>
                         </tr>
                     @empty
@@ -674,6 +671,87 @@
             <div>
                 {{ $properties->links('pagination::bootstrap-5') }}
             </div>
+        </div>
+    </div>
+
+    <!-- STARRED / REMEMBERED ENTRIES -->
+    <div class="inv-filter-box mt-4" id="starredEntriesSection">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h6 class="mb-0 fw-bold text-warning">
+                <i class="fa-solid fa-star me-2 text-warning"></i>Starred / Remembered Entries
+                <span class="badge bg-warning text-dark ms-2 rounded-pill" id="starredCountBadge">{{ $starredProperties->count() }}</span>
+            </h6>
+            <span class="small text-secondary">Click the star icon on any entry above to collect and remember it here.</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover table-sm align-middle mb-0" style="font-size: 0.8rem;">
+                <thead>
+                    <tr class="text-warning">
+                        <th>Date</th>
+                        <th>Phase</th>
+                        <th>Block</th>
+                        <th>Plot No.</th>
+                        <th>Demand (Lacs)</th>
+                        <th>Size</th>
+                        <th>Corner / Road</th>
+                        <th>Dealer Name</th>
+                        <th>Estate</th>
+                        <th>Number</th>
+                        <th>Team Member</th>
+                        <th>Property Type</th>
+                        <th>Requirement</th>
+                        <th>Global Lead</th>
+                        <th>Unstar</th>
+                    </tr>
+                </thead>
+                <tbody id="starredEntriesTbody">
+                    @forelse($starredProperties as $sItem)
+                        @php
+                            $sWaUrl = $sItem->whatsappUrl(true);
+                            $sPhone = trim((string) ($sItem->phone_number ?? $sItem->source_data['Number'] ?? $sItem->source_data['Contact Number'] ?? ''));
+                            $sTeam = trim((string) ($sItem->team_member ?? $sItem->source_data['Team Member'] ?? ''));
+                            $sReq = trim((string) ($sItem->remarks ?? $sItem->source_data['Requirement'] ?? $sItem->source_data['Remarks'] ?? ''));
+                        @endphp
+                        <tr data-starred-row="{{ $sItem->id }}">
+                            <td>{{ $sItem->sheet_date ?: '-' }}</td>
+                            <td>{{ $sItem->phase ? 'Ph ' . $sItem->phase : '-' }}</td>
+                            <td class="fw-semibold">{{ $sItem->block ?: '-' }}</td>
+                            <td class="fw-bold text-white">{{ $sItem->plot_no ?: '-' }}</td>
+                            <td class="fw-bold text-warning">{{ $sItem->demand !== null ? number_format((float)$sItem->demand, 0) : '-' }}</td>
+                            <td>{{ $sItem->size ?: '-' }}</td>
+                            <td>{{ $sItem->corner_road ?: '-' }}</td>
+                            <td>{{ $sItem->dealer_name ?: '-' }}</td>
+                            <td>{{ $sItem->estate ?: '-' }}</td>
+                            <td>
+                                @if($sWaUrl && $sPhone !== '')
+                                    <a href="{{ $sWaUrl }}" class="text-warning text-decoration-none"><i class="fa-brands fa-whatsapp text-success me-1"></i>{{ $sPhone }}</a>
+                                @else
+                                    {{ $sPhone !== '' ? $sPhone : '-' }}
+                                @endif
+                            </td>
+                            <td>{{ $sTeam !== '' ? $sTeam : '-' }}</td>
+                            <td>{{ $sItem->property_type ?: '-' }}</td>
+                            <td class="inv-cell-remarks" title="{{ $sReq }}">{{ $sReq !== '' ? $sReq : '-' }}</td>
+                            <td>
+                                @if($sItem->is_global_lead && $sItem->convertedLead)
+                                    <a href="{{ route('admin.leads.show', $sItem->convertedLead->id) }}" class="badge bg-info bg-opacity-25 text-info border border-info text-decoration-none">{{ $sItem->convertedLead->lead_code }}</a>
+                                @else
+                                    <span class="text-secondary">-</span>
+                                @endif
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" onclick="toggleStarEntry({{ $sItem->id }}, this)" title="Remove Star">
+                                    <i class="fa-solid fa-star"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr id="starredEmptyRow">
+                            <td colspan="15" class="text-center text-secondary py-3">No starred entries yet. Click the star icon on any property above to remember it here.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
 
@@ -740,6 +818,9 @@
                     <a href="#" id="detailWhatsappWebBtn" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-sm" style="display:none;">
                         <i class="fa-solid fa-up-right-from-square me-1 text-success"></i> WhatsApp Web
                     </a>
+                    <button type="button" class="btn btn-gold btn-sm" id="detailSaveBtn" onclick="savePropertyEdits()">
+                        <i class="fa-solid fa-floppy-disk me-1"></i> Save Changes
+                    </button>
                     <button type="button" class="btn btn-dark-outline btn-sm" id="detailConvertBtn">
                         <i class="fa-solid fa-paper-plane me-1 text-warning"></i> Convert to Global Lead
                     </button>
@@ -960,27 +1041,36 @@
 
     let currentDetailItemId = null;
 
-    function openPropertyDetailModal(event, item) {
-        if (event.target.closest('input, a, button, select')) return;
+    function openPropertyDetailModal(event, item, forceOpen = false) {
+        if (!forceOpen && event.target.closest('input, a, button, select')) return;
         currentDetailItemId = item.id;
         document.getElementById('detailModalTitle').textContent =
-            `Plot ${item.source_data['Plot No.'] || '-'} — Phase ${item.source_data['Phase'] || '-'} ${item.source_data['Block'] || ''}`;
+            `Edit / View Plot ${item.plot_no || '-'} — Phase ${item.phase || '-'} ${item.block || ''}`;
         document.getElementById('detailModalSubtitle').textContent =
             `Row #${item.row_number} • Origin: ${item.source_origin} • Last synced: ${item.last_synced_at || 'N/A'}`;
 
+        const editFields = [
+            ['sheet_date', 'Date', item.sheet_date ?? (item.source_data?.Date ?? '')],
+            ['phase', 'Phase', item.phase ?? ''],
+            ['block', 'Block', item.block ?? ''],
+            ['plot_no', 'Plot No.', item.plot_no ?? ''],
+            ['demand', 'Demand (Lacs)', item.demand ?? ''],
+            ['size', 'Size', item.size ?? ''],
+            ['property_type', 'Property Type', item.property_type ?? 'Plot'],
+            ['corner_road', 'Corner / Road', item.corner_road ?? ''],
+            ['dealer_name', 'Dealer Name', item.dealer_name ?? ''],
+            ['estate', 'Estate', item.estate ?? ''],
+            ['phone_number', 'Number', item.phone_number ?? ''],
+            ['team_member', 'Team Member', item.team_member ?? ''],
+            ['remarks', 'Requirement', item.remarks ?? ''],
+        ];
+
         let html = '<div class="row g-2">';
-        for (const [key, val] of Object.entries(item.source_data || {})) {
-            const displayVal = (val && String(val).trim() !== '') ? String(val) : '-';
-            let formatted = escapeHtml(displayVal);
-            if (/phone|number|whatsapp|whatapp/i.test(key) && displayVal !== '-' && /\d{7,}/.test(displayVal)) {
-                formatted = `<a href="tel:${escapeHtml(displayVal)}" class="text-warning text-decoration-none">${escapeHtml(displayVal)}</a>`;
-            }
+        for (const [key, label, val] of editFields) {
             html += `
-                <div class="col-md-6">
-                    <div class="p-2 rounded-3" style="background:#080c14; border:1px solid #1e293b;">
-                        <div class="text-secondary" style="font-size:0.7rem; text-transform:uppercase;">${escapeHtml(key)}</div>
-                        <div class="fw-semibold text-white mt-1">${formatted}</div>
-                    </div>
+                <div class="${key === 'remarks' ? 'col-12' : 'col-md-6'}">
+                    <label class="form-label text-secondary mb-1" style="font-size:0.72rem; text-transform:uppercase;">${escapeHtml(label)}</label>
+                    <input type="${key === 'demand' ? 'number' : 'text'}" step="any" class="form-control form-control-sm inv-input detail-edit-input" data-key="${key}" value="${escapeHtml(val ?? '')}">
                 </div>`;
         }
         html += '</div>';
@@ -1024,6 +1114,152 @@
         }
 
         new bootstrap.Modal(document.getElementById('propertyDetailModal')).show();
+    }
+
+    async function savePropertyEdits() {
+        if (!currentDetailItemId) return;
+        const btn = document.getElementById('detailSaveBtn');
+        btn.disabled = true;
+        const payload = {
+            internal_status: document.getElementById('detailStatusSelect')?.value || 'Available'
+        };
+        document.querySelectorAll('.detail-edit-input').forEach(inp => {
+            payload[inp.dataset.key] = inp.value !== '' ? inp.value : null;
+        });
+
+        try {
+            const res = await fetch(`{{ url('/admin/inventory') }}/${currentDetailItemId}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                alert(data.message || 'Failed to save changes.');
+                btn.disabled = false;
+                return;
+            }
+            window.location.reload();
+        } catch (e) {
+            alert('Failed to save changes.');
+            btn.disabled = false;
+        }
+    }
+
+    async function toggleStarEntry(id, btnEl) {
+        if (btnEl) btnEl.disabled = true;
+        try {
+            const res = await fetch(`{{ url('/admin/inventory') }}/${id}/star`, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                }
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                alert('Could not update star.');
+                return;
+            }
+
+            // Update star icon in main table
+            const mainBtn = document.querySelector(`.inv-star-btn[data-star-id="${id}"]`);
+            if (mainBtn) {
+                mainBtn.title = data.is_starred ? 'Remove Star' : 'Star & Remember Entry';
+                mainBtn.innerHTML = data.is_starred
+                    ? '<i class="fa-solid fa-star text-warning"></i>'
+                    : '<i class="fa-regular fa-star text-secondary"></i>';
+            }
+
+            const tbody = document.getElementById('starredEntriesTbody');
+            const existingRow = tbody.querySelector(`tr[data-starred-row="${id}"]`);
+            const emptyRow = document.getElementById('starredEmptyRow');
+
+            if (data.is_starred && data.item) {
+                if (emptyRow) emptyRow.remove();
+                if (!existingRow) {
+                    const it = data.item;
+                    const phoneHtml = it.whatsapp_app_url && it.phone_number !== '-'
+                        ? `<a href="${escapeHtml(it.whatsapp_app_url)}" class="text-warning text-decoration-none"><i class="fa-brands fa-whatsapp text-success me-1"></i>${escapeHtml(it.phone_number)}</a>`
+                        : escapeHtml(it.phone_number);
+                    const leadHtml = it.is_global_lead && it.lead_code
+                        ? `<a href="${escapeHtml(it.lead_url || '#')}" class="badge bg-info bg-opacity-25 text-info border border-info text-decoration-none">${escapeHtml(it.lead_code)}</a>`
+                        : '<span class="text-secondary">-</span>';
+                    const tr = document.createElement('tr');
+                    tr.dataset.starredRow = id;
+                    tr.innerHTML = `
+                        <td>${escapeHtml(it.sheet_date)}</td>
+                        <td>${it.phase !== '-' ? 'Ph ' + escapeHtml(it.phase) : '-'}</td>
+                        <td class="fw-semibold">${escapeHtml(it.block)}</td>
+                        <td class="fw-bold text-white">${escapeHtml(it.plot_no)}</td>
+                        <td class="fw-bold text-warning">${escapeHtml(it.demand)}</td>
+                        <td>${escapeHtml(it.size)}</td>
+                        <td>${escapeHtml(it.corner_road)}</td>
+                        <td>${escapeHtml(it.dealer_name)}</td>
+                        <td>${escapeHtml(it.estate)}</td>
+                        <td>${phoneHtml}</td>
+                        <td>${escapeHtml(it.team_member)}</td>
+                        <td>${escapeHtml(it.property_type)}</td>
+                        <td class="inv-cell-remarks" title="${escapeHtml(it.requirement)}">${escapeHtml(it.requirement)}</td>
+                        <td>${leadHtml}</td>
+                        <td><button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" onclick="toggleStarEntry(${id}, this)" title="Remove Star"><i class="fa-solid fa-star"></i></button></td>
+                    `;
+                    tbody.prepend(tr);
+                }
+            } else if (!data.is_starred && existingRow) {
+                existingRow.remove();
+                if (!tbody.querySelector('tr[data-starred-row]')) {
+                    tbody.innerHTML = '<tr id="starredEmptyRow"><td colspan="15" class="text-center text-secondary py-3">No starred entries yet. Click the star icon on any property above to remember it here.</td></tr>';
+                }
+            }
+
+            const count = tbody.querySelectorAll('tr[data-starred-row]').length;
+            const badge = document.getElementById('starredCountBadge');
+            if (badge) badge.textContent = count;
+        } catch (e) {
+            alert('Could not update star.');
+        } finally {
+            if (btnEl) btnEl.disabled = false;
+        }
+    }
+
+    async function convertSingleRowToLead(id, btn) {
+        btn.disabled = true;
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Sending...';
+        try {
+            const res = await fetch("{{ route('admin.inventory.convert_leads') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({ ids: [Number(id)], priority: 'medium' })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                alert(data.message || 'Conversion failed.');
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+                return;
+            }
+            const code = (data.created_lead_codes && data.created_lead_codes[0]) ? data.created_lead_codes[0] : 'Converted';
+            const cell = document.querySelector(`td[data-lead-cell="${id}"]`);
+            if (cell) {
+                cell.innerHTML = `<span class="badge bg-info bg-opacity-25 text-info border border-info"><i class="fa-solid fa-check-circle me-1"></i>${escapeHtml(code)}</span>`;
+            }
+            const tr = document.querySelector(`tr[data-id="${id}"]`);
+            if (tr) tr.dataset.converted = '1';
+        } catch (e) {
+            alert('Conversion failed.');
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+        }
     }
 
     async function persistSingleStatus(id, newStatus, selectEl) {
@@ -1189,10 +1425,10 @@
         }
     }
 
-    // Poll synchronization status without auto-importing Google Sheet rows
+    // Background polling every 45 seconds for automatic live synchronization (catches new Google Sheet rows)
     setInterval(async () => {
         try {
-            const res = await fetch("{{ route('admin.inventory.sync_status') }}", {
+            const res = await fetch("{{ route('admin.inventory.sync_status') }}?auto=1", {
                 headers: { 'Accept': 'application/json' }
             });
             if (!res.ok) return;

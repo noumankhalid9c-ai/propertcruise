@@ -82,9 +82,9 @@ TEXT;
 
         $this->actingAs($admin)->post(route('admin.parser.parse'), ['raw_messages' => $raw])->assertRedirect();
 
-        // Strictly staged for review — NEVER auto-inserted into Inventory Bank
+        // Extracted records automatically go to Inventory Bank
         $this->assertDatabaseCount('parser_messages', 2);
-        $this->assertDatabaseCount('inventory_properties', 0);
+        $this->assertDatabaseCount('inventory_properties', ParserRecord::count());
 
         $xx = ParserRecord::where('plot_number', '286/3')->firstOrFail();
         $this->assertSame('XX', $xx->block_code);
@@ -127,13 +127,14 @@ TEXT;
         $this->assertStringContainsString('Offer Required', (string) $ph10->remarks);
         $this->assertSame('File / Affidavit / Allocation', $ph10->property_type);
 
-        // Approve and save selected records to Inventory Bank
+        // Re-running approve_save safely skips already-committed records without duplicating
+        $beforeCount = \App\Models\InventoryProperty::count();
         $this->actingAs($admin)
             ->postJson(route('admin.parser.approve_save'), ['ids' => [$xx->id, $hh->id]])
             ->assertOk()
-            ->assertJson(['ok' => true, 'saved' => 2]);
+            ->assertJson(['ok' => true, 'saved' => 0, 'skipped' => 2]);
 
-        $this->assertDatabaseCount('inventory_properties', 2);
+        $this->assertDatabaseCount('inventory_properties', $beforeCount);
     }
 
     public function test_twenty_message_batch_txt_upload_export_and_location_registry(): void

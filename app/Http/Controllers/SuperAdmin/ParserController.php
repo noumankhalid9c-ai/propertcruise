@@ -112,7 +112,7 @@ class ParserController extends Controller
 
         return redirect()
             ->route('admin.parser.index', ['batch_id' => $batch->id])
-            ->with('success', "Batch {$batch->batch_code}: segmented {$batch->total_messages} message(s) and extracted {$batch->total_records} record(s) for review.");
+            ->with('success', "Batch {$batch->batch_code}: segmented {$batch->total_messages} message(s), extracted {$batch->total_records} record(s), and sent them to Inventory Bank.");
     }
 
     public function updateRecord(UpdateParserRecordRequest $request, int $id): JsonResponse

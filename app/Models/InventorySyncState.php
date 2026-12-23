@@ -18,6 +18,7 @@ class InventorySyncState extends Model
         'last_synced_at',
         'last_sync_error',
         'total_synced_count',
+        'baseline_row_number',
         'last_added_count',
         'last_updated_count',
         'last_deleted_count',
@@ -26,6 +27,7 @@ class InventorySyncState extends Model
     protected $casts = [
         'detected_tabs' => 'array',
         'detected_headers' => 'array',
+        'baseline_row_number' => 'integer',
         'last_synced_at' => 'datetime',
     ];
 

@@ -242,5 +242,67 @@ class InventoryBankTest extends TestCase
             ->assertOk()
             ->assertJson(['ok' => true, 'new_status' => 'Sold']);
         $this->assertSame('Sold', $latestItem->fresh()->internal_status);
+
+        // Edit row directly in Inventory Bank (PATCH /admin/inventory/{id})
+        $this->actingAs($admin)
+            ->patchJson(route('admin.inventory.update', $latestItem->id), [
+                'plot_no' => '404-EDITED',
+                'demand' => 650,
+                'remarks' => 'Edited locally',
+                'internal_status' => 'Reserved',
+            ])
+            ->assertOk()
+            ->assertJson(['ok' => true]);
+
+        $latestItem->refresh();
+        $this->assertSame('404-EDITED', $latestItem->plot_no);
+        $this->assertSame(650.0, (float) $latestItem->demand);
+        $this->assertTrue((bool) $latestItem->is_locally_edited);
+
+        // Baseline new-rows-only sync: skip old rows <= baseline (row 5), catch ONLY new row 6, keep edited & parser rows
+        $state->update(['baseline_row_number' => 5]);
+        $service->syncFromTable($state, $headers, [
+            ['29/04/2026', '7', 'A', '101-OLDEST', '300', '1 Kanal', '', 'Dealer Old', '03001111111', '', 'Send WhatsApp', 'Available', ''],
+            ['22-Sep-26', '7', 'B', '202-SEP', '400', '1 Kanal', '', 'Dealer Sep', '03002222222', '', 'Send WhatsApp', 'Available', ''],
+            ['6-Oct-26', '8', 'C', '303-OCT', '500', '1 Kanal', '', 'Dealer Oct', '03003333333', '', 'Send WhatsApp', 'Available', ''],
+            ['17/12/2026', '9', 'D', '404-LATEST', '999', '1 Kanal', '', 'Dealer Latest', '03004444444', '', 'Send WhatsApp', 'Available', ''],
+            ['', '', '', '', '', '', '', '', '', '', 'Send WhatsApp', 'Available', ''],
+            ['23/12/2026', '9 Prism', 'R', '505-NEW-FROM-SHEET', '775', '1 Kanal', 'Corner', 'New Dealer', '03005555555', 'Brand New', 'Send WhatsApp', 'Available', ''],
+        ]);
+
+        // Locally edited row was NOT overwritten by sheet sync, and new row 505-NEW-FROM-SHEET WAS caught
+        $this->assertSame('404-EDITED', $latestItem->fresh()->plot_no);
+        $this->assertDatabaseHas('inventory_properties', ['plot_no' => '505-NEW-FROM-SHEET']);
+
+        // Per-row Global Lead button is rendered on unconverted rows & converting keeps row in Inventory Bank
+        $indexRes = $this->actingAs($admin)->get(route('admin.inventory.index'));
+        $indexRes->assertStatus(200)->assertSee('Global Lead');
+
+        $newItem = InventoryProperty::where('plot_no', '505-NEW-FROM-SHEET')->firstOrFail();
+        $this->actingAs($admin)
+            ->postJson(route('admin.inventory.convert_leads'), ['ids' => [$newItem->id]])
+            ->assertOk()
+            ->assertJson(['ok' => true, 'converted_count' => 1]);
+
+        $this->assertTrue((bool) $newItem->fresh()->is_global_lead);
+        $this->assertDatabaseHas('inventory_properties', ['id' => $newItem->id]);
+
+        // Star toggle & remembered entries section on the same page
+        $this->actingAs($admin)
+            ->postJson(route('admin.inventory.toggle_star', $newItem->id))
+            ->assertOk()
+            ->assertJson(['ok' => true, 'is_starred' => true]);
+        $this->assertTrue((bool) $newItem->fresh()->is_starred);
+
+        $starredPage = $this->actingAs($admin)->get(route('admin.inventory.index'));
+        $starredPage->assertStatus(200)->assertSee('Starred / Remembered Entries');
+        $this->assertSame([$newItem->id], $starredPage->viewData('starredProperties')->pluck('id')->all());
+
+        // Unstar removes from remembered entries
+        $this->actingAs($admin)
+            ->postJson(route('admin.inventory.toggle_star', $newItem->id))
+            ->assertOk()
+            ->assertJson(['ok' => true, 'is_starred' => false]);
+        $this->assertFalse((bool) $newItem->fresh()->is_starred);
     }
 }

@@ -113,8 +113,14 @@ class GoogleSheetsInventoryService
         $parsedRows = [];
         $seenRowIds = [];
 
+        $baselineRow = (int) ($state->baseline_row_number ?? 0);
+
         foreach ($rows as $index => $rowValues) {
             $rowNumber = $index + 2; // 1-indexed + header row
+            if ($baselineRow > 0 && $rowNumber <= $baselineRow) {
+                continue;
+            }
+
             $assoc = $this->mapRowToHeaders($cleanHeaders, $rowValues);
 
             if (! $this->isMeaningfulRow($assoc)) {
@@ -139,11 +145,11 @@ class GoogleSheetsInventoryService
         $updated = 0;
         $deleted = 0;
 
-        DB::transaction(function () use ($state, $worksheetName, $parsedRows, $force, $now, &$added, &$updated, &$deleted) {
+        DB::transaction(function () use ($state, $worksheetName, $parsedRows, $force, $now, $baselineRow, &$added, &$updated, &$deleted) {
             $existing = InventoryProperty::query()
                 ->where('source_sheet_id', $state->spreadsheet_id)
                 ->where('source_origin', 'google_sheet')
-                ->get(['id', 'source_row_id', 'content_hash', 'is_global_lead', 'is_deleted_from_sheet'])
+                ->get(['id', 'source_row_id', 'content_hash', 'is_global_lead', 'is_deleted_from_sheet', 'is_locally_edited'])
                 ->keyBy('source_row_id');
 
             $toInsert = [];
@@ -173,7 +179,7 @@ class GoogleSheetsInventoryService
                     continue;
                 }
 
-                if ($force || $record->content_hash !== $item['hash'] || $record->is_deleted_from_sheet) {
+                if (! $record->is_locally_edited && ($force || $record->content_hash !== $item['hash'] || $record->is_deleted_from_sheet)) {
                     InventoryProperty::where('id', $record->id)->update(array_merge($attrs, [
                         'source_worksheet' => $worksheetName,
                         'source_row_number' => $item['row_number'],
@@ -190,31 +196,33 @@ class GoogleSheetsInventoryService
                 InventoryProperty::insert($chunk);
             }
 
-            // Handle rows deleted from Google Sheet safely
-            $missingIdsToDelete = [];
-            $missingIdsToSoftMark = [];
-            foreach ($existing as $sourceRowId => $record) {
-                if (! isset($parsedRows[$sourceRowId]) && ! $record->is_deleted_from_sheet) {
-                    if ($record->is_global_lead) {
-                        $missingIdsToSoftMark[] = $record->id;
-                    } else {
-                        $missingIdsToDelete[] = $record->id;
+            // Only mirror deletions when not in new-rows-only baseline mode (otherwise keep existing system data intact)
+            if ($baselineRow === 0) {
+                $missingIdsToDelete = [];
+                $missingIdsToSoftMark = [];
+                foreach ($existing as $sourceRowId => $record) {
+                    if (! isset($parsedRows[$sourceRowId]) && ! $record->is_deleted_from_sheet) {
+                        if ($record->is_global_lead) {
+                            $missingIdsToSoftMark[] = $record->id;
+                        } else {
+                            $missingIdsToDelete[] = $record->id;
+                        }
+                        $deleted++;
                     }
-                    $deleted++;
                 }
-            }
 
-            if (! empty($missingIdsToDelete)) {
-                foreach (array_chunk($missingIdsToDelete, 250) as $chunk) {
-                    InventoryProperty::whereIn('id', $chunk)->delete();
+                if (! empty($missingIdsToDelete)) {
+                    foreach (array_chunk($missingIdsToDelete, 250) as $chunk) {
+                        InventoryProperty::whereIn('id', $chunk)->delete();
+                    }
                 }
-            }
 
-            if (! empty($missingIdsToSoftMark)) {
-                InventoryProperty::whereIn('id', $missingIdsToSoftMark)->update([
-                    'is_deleted_from_sheet' => true,
-                    'last_synced_at' => $now,
-                ]);
+                if (! empty($missingIdsToSoftMark)) {
+                    InventoryProperty::whereIn('id', $missingIdsToSoftMark)->update([
+                        'is_deleted_from_sheet' => true,
+                        'last_synced_at' => $now,
+                    ]);
+                }
             }
         });
 
@@ -450,7 +458,7 @@ class GoogleSheetsInventoryService
         }
 
         $size = $find(['size', 'area', 'plotsize', 'marla', 'kanal']);
-        $remarks = $find(['remarks', 'remark', 'notes', 'description', 'details']);
+        $remarks = $find(['remarks', 'remark', 'requirement', 'requirements', 'notes', 'description', 'details']);
         $propertyType = $find(['propertytype', 'type', 'category']);
 
         if ($propertyType === null) {

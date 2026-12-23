@@ -226,6 +226,8 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
         Route::post('/sync', [InventoryBankController::class, 'syncNow'])->name('admin.inventory.sync');
         Route::get('/sync-status', [InventoryBankController::class, 'syncStatus'])->name('admin.inventory.sync_status');
         Route::post('/bulk-status', [InventoryBankController::class, 'bulkStatus'])->name('admin.inventory.bulk_status');
+        Route::patch('/{id}', [InventoryBankController::class, 'update'])->whereNumber('id')->name('admin.inventory.update');
+        Route::post('/{id}/star', [InventoryBankController::class, 'toggleStar'])->whereNumber('id')->name('admin.inventory.toggle_star');
         Route::post('/convert-leads', [InventoryBankController::class, 'convertToLeads'])->name('admin.inventory.convert_leads');
         Route::post('/manual', [InventoryBankController::class, 'storeManual'])->name('admin.inventory.store_manual');
         Route::get('/export', [InventoryBankController::class, 'exportCsv'])->name('admin.inventory.export');

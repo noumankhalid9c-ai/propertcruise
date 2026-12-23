@@ -49,6 +49,8 @@ class InventoryProperty extends Model
         'converted_at',
         'converted_by_user_id',
         'is_deleted_from_sheet',
+        'is_locally_edited',
+        'is_starred',
         'last_synced_at',
     ];
 
@@ -57,6 +59,8 @@ class InventoryProperty extends Model
         'demand' => 'decimal:2',
         'is_global_lead' => 'boolean',
         'is_deleted_from_sheet' => 'boolean',
+        'is_locally_edited' => 'boolean',
+        'is_starred' => 'boolean',
         'sort_date' => 'date',
         'converted_at' => 'datetime',
         'last_synced_at' => 'datetime',

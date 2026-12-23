@@ -116,9 +116,19 @@ class InventoryBankController extends Controller
         $companies = Company::where('is_active', true)->orderBy('name')->get(['id', 'name']);
         $recentLogs = InventoryActivityLog::with('user:id,name')->latest()->limit(12)->get();
 
+        $starredProperties = (clone $baseScope)
+            ->with(['convertedLead:id,lead_code,status,assignment_status,company_id'])
+            ->where('is_starred', true)
+            ->orderByRaw('CASE WHEN sort_date IS NULL THEN 1 ELSE 0 END ASC')
+            ->orderBy('sort_date', 'desc')
+            ->orderBy('source_row_number', 'desc')
+            ->orderBy('id', 'desc')
+            ->get();
+
         return view('admin.inventory.index', compact(
             'syncState',
             'properties',
+            'starredProperties',
             'filterOptions',
             'stats',
             'headers',
@@ -229,6 +239,126 @@ class InventoryBankController extends Controller
         }
 
         return back()->with('success', $message);
+    }
+
+    public function update(Request $request, int $id): JsonResponse|RedirectResponse
+    {
+        $property = InventoryProperty::findOrFail($id);
+
+        $validated = $request->validate([
+            'sheet_date' => 'nullable|string|max:60',
+            'phase' => 'nullable|string|max:60',
+            'block' => 'nullable|string|max:60',
+            'plot_no' => 'nullable|string|max:100',
+            'demand' => 'nullable|numeric|min:0',
+            'size' => 'nullable|string|max:80',
+            'property_type' => 'nullable|string|max:80',
+            'corner_road' => 'nullable|string|max:120',
+            'dealer_name' => 'nullable|string|max:160',
+            'estate' => 'nullable|string|max:160',
+            'phone_number' => 'nullable|string|max:80',
+            'team_member' => 'nullable|string|max:120',
+            'remarks' => 'nullable|string|max:2000',
+            'internal_status' => 'nullable|string|in:' . implode(',', InventoryProperty::STATUSES),
+        ]);
+
+        $sourceData = is_array($property->source_data) ? $property->source_data : [];
+        $keyMap = [
+            'Date' => $validated['sheet_date'] ?? $property->sheet_date,
+            'Phase' => $validated['phase'] ?? $property->phase,
+            'Block' => $validated['block'] ?? $property->block,
+            'Plot No.' => $validated['plot_no'] ?? $property->plot_no,
+            'Demand' => array_key_exists('demand', $validated) && $validated['demand'] !== null ? (string) (float) $validated['demand'] : '',
+            'Size' => $validated['size'] ?? $property->size,
+            'Corner/Road' => $validated['corner_road'] ?? $property->corner_road,
+            'Name' => $validated['dealer_name'] ?? $property->dealer_name,
+            'Estate' => $validated['estate'] ?? $property->estate,
+            'Number' => $validated['phone_number'] ?? $property->phone_number,
+            'Team Member' => $validated['team_member'] ?? $property->team_member,
+            'Property Type' => $validated['property_type'] ?? $property->property_type,
+            'Requirement' => $validated['remarks'] ?? $property->remarks,
+            'Remarks' => $validated['remarks'] ?? $property->remarks,
+        ];
+        foreach ($keyMap as $k => $v) {
+            $sourceData[$k] = (string) ($v ?? '');
+        }
+        if (array_key_exists('Estate Name', $sourceData)) {
+            $sourceData['Estate Name'] = (string) ($validated['estate'] ?? $property->estate ?? '');
+        }
+        if (array_key_exists('Contact Number', $sourceData)) {
+            $sourceData['Contact Number'] = (string) ($validated['phone_number'] ?? $property->phone_number ?? '');
+        }
+
+        $property->update([
+            'sheet_date' => $validated['sheet_date'] ?? $property->sheet_date,
+            'phase' => $validated['phase'] ?? $property->phase,
+            'block' => $validated['block'] ?? $property->block,
+            'plot_no' => $validated['plot_no'] ?? $property->plot_no,
+            'demand' => array_key_exists('demand', $validated) ? $validated['demand'] : $property->demand,
+            'size' => $validated['size'] ?? $property->size,
+            'property_type' => $validated['property_type'] ?? $property->property_type,
+            'corner_road' => $validated['corner_road'] ?? $property->corner_road,
+            'dealer_name' => $validated['dealer_name'] ?? $property->dealer_name,
+            'estate' => $validated['estate'] ?? $property->estate,
+            'phone_number' => $validated['phone_number'] ?? $property->phone_number,
+            'team_member' => $validated['team_member'] ?? $property->team_member,
+            'remarks' => $validated['remarks'] ?? $property->remarks,
+            'internal_status' => $validated['internal_status'] ?? $property->internal_status,
+            'source_data' => $sourceData,
+            'content_hash' => hash('sha256', json_encode($sourceData, JSON_UNESCAPED_UNICODE)),
+            'search_text' => mb_strtolower(implode(' | ', array_filter($sourceData))),
+            'is_locally_edited' => true,
+        ]);
+
+        InventoryActivityLog::create([
+            'inventory_property_id' => $property->id,
+            'user_id' => Auth::id(),
+            'action' => 'edited',
+            'new_value' => $property->plot_no ?: ('#' . $property->id),
+            'description' => "Edited inventory #{$property->id} (Phase {$property->phase} {$property->block} {$property->plot_no}).",
+        ]);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => 'Property updated in Inventory Bank.',
+                'property' => $property->fresh(),
+            ]);
+        }
+
+        return back()->with('success', 'Property updated in Inventory Bank.');
+    }
+
+    public function toggleStar(int $id): JsonResponse
+    {
+        $property = InventoryProperty::with('convertedLead:id,lead_code')->findOrFail($id);
+        $property->update(['is_starred' => ! $property->is_starred]);
+
+        return response()->json([
+            'ok' => true,
+            'id' => $property->id,
+            'is_starred' => (bool) $property->is_starred,
+            'item' => [
+                'id' => $property->id,
+                'sheet_date' => $property->sheet_date ?: '-',
+                'phase' => $property->phase ?: '-',
+                'block' => $property->block ?: '-',
+                'plot_no' => $property->plot_no ?: '-',
+                'demand' => $property->demand !== null ? number_format((float) $property->demand, 0) : '-',
+                'size' => $property->size ?: '-',
+                'corner_road' => $property->corner_road ?: '-',
+                'dealer_name' => $property->dealer_name ?: '-',
+                'estate' => $property->estate ?: '-',
+                'phone_number' => trim((string) ($property->phone_number ?? $property->source_data['Number'] ?? $property->source_data['Contact Number'] ?? '')) ?: '-',
+                'whatsapp_app_url' => $property->whatsappUrl(true),
+                'team_member' => trim((string) ($property->team_member ?? $property->source_data['Team Member'] ?? '')) ?: '-',
+                'property_type' => $property->property_type ?: '-',
+                'requirement' => trim((string) ($property->remarks ?? $property->source_data['Requirement'] ?? $property->source_data['Remarks'] ?? '')) ?: '-',
+                'is_global_lead' => (bool) $property->is_global_lead,
+                'lead_code' => $property->convertedLead?->lead_code,
+                'lead_url' => $property->converted_lead_id ? route('admin.leads.show', $property->converted_lead_id) : null,
+            ],
+        ]);
     }
 
     public function convertToLeads(Request $request, GlobalLeadManagementService $leadService): JsonResponse|RedirectResponse
