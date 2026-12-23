@@ -169,9 +169,11 @@
         overflow: hidden;
     }
     .inv-table-scroll {
-        max-height: 640px;
+        max-height: 58vh;
+        min-height: 260px;
         overflow-x: auto;
         overflow-y: auto;
+        position: relative;
     }
     .inv-table-scroll::-webkit-scrollbar { height: 9px; width: 9px; }
     .inv-table-scroll::-webkit-scrollbar-track { background: #090d14; }
@@ -188,22 +190,25 @@
     .inv-table thead th {
         position: sticky;
         top: 0;
-        z-index: 10;
-        background: #0b101b;
+        z-index: 20;
+        background: #0b101b !important;
         color: #fbbf24;
         font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         padding: 13px 12px;
-        border-bottom: 1px solid #293548;
+        border-bottom: 2px solid #293548;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
         white-space: nowrap;
+        text-align: center;
     }
     .inv-table thead th a {
         color: inherit;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 5px;
     }
     .inv-table thead th a:hover { color: #ffffff; }
@@ -227,6 +232,12 @@
         border-bottom: 1px solid #1b2436;
         color: #e2e8f0;
         white-space: nowrap;
+        vertical-align: middle;
+        text-align: center;
+    }
+    #starredEntriesSection th,
+    #starredEntriesSection td {
+        text-align: center;
         vertical-align: middle;
     }
     .inv-cell-remarks {
@@ -396,7 +407,7 @@
                 <select name="phase" class="form-select inv-select" onchange="this.form.submit()">
                     <option value="">All Phases</option>
                     @foreach($filterOptions['phases'] as $opt)
-                        <option value="{{ $opt }}" {{ request('phase') === (string)$opt ? 'selected' : '' }}>Phase {{ $opt }}</option>
+                        <option value="{{ $opt }}" {{ request('phase') === (string)$opt ? 'selected' : '' }}>{{ preg_match('/^\d/', trim((string)$opt)) ? 'Phase ' . $opt : $opt }}</option>
                     @endforeach
                 </select>
             </div>
@@ -596,7 +607,7 @@
                             <td>{{ $item->sheet_date ?: '-' }}</td>
                             <td>
                                 @if($item->phase)
-                                    <span class="badge bg-dark border border-secondary text-warning">Ph {{ $item->phase }}</span>
+                                    <span class="badge bg-dark border border-secondary text-warning">{{ preg_match('/^\d/', trim((string)$item->phase)) ? 'Ph ' . $item->phase : $item->phase }}</span>
                                 @else
                                     -
                                 @endif
@@ -714,7 +725,7 @@
                         @endphp
                         <tr data-starred-row="{{ $sItem->id }}">
                             <td>{{ $sItem->sheet_date ?: '-' }}</td>
-                            <td>{{ $sItem->phase ? 'Ph ' . $sItem->phase : '-' }}</td>
+                            <td>{{ $sItem->phase ? (preg_match('/^\d/', trim((string)$sItem->phase)) ? 'Ph ' . $sItem->phase : $sItem->phase) : '-' }}</td>
                             <td class="fw-semibold">{{ $sItem->block ?: '-' }}</td>
                             <td class="fw-bold text-white">{{ $sItem->plot_no ?: '-' }}</td>
                             <td class="fw-bold text-warning">{{ $sItem->demand !== null ? number_format((float)$sItem->demand, 0) : '-' }}</td>
