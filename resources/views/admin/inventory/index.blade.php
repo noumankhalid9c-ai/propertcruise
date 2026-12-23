@@ -766,39 +766,6 @@
         </div>
     </div>
 
-    <!-- RECENT ACTIVITY LOG -->
-    <div class="inv-filter-box mt-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h6 class="mb-0 fw-bold text-warning">
-                <i class="fa-solid fa-clock-rotate-left me-2"></i>Inventory Activity &amp; Sync Log
-            </h6>
-            <span class="small text-secondary">Auto-sync interval: every {{ $syncState->sync_interval_seconds }}s</span>
-        </div>
-        <div class="table-responsive">
-            <table class="table table-dark table-sm align-middle mb-0" style="font-size: 0.8rem;">
-                <thead>
-                    <tr>
-                        <th>Time</th>
-                        <th>Action</th>
-                        <th>User</th>
-                        <th>Details</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($recentLogs as $log)
-                        <tr>
-                            <td class="text-secondary text-nowrap">{{ $log->created_at->format('d M, h:i A') }}</td>
-                            <td><span class="badge bg-secondary bg-opacity-25 text-warning border border-secondary">{{ $log->action }}</span></td>
-                            <td>{{ $log->user?->name ?? 'System Scheduler' }}</td>
-                            <td>{{ $log->description }}</td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="4" class="text-center text-secondary py-2">No activity logged yet.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </div>
 </div>
 
 <!-- PROPERTY DETAIL MODAL -->
