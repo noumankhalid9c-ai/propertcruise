@@ -248,11 +248,16 @@ class InventoryBankTest extends TestCase
             ->patchJson(route('admin.inventory.update', $latestItem->id), [
                 'plot_no' => '404-EDITED',
                 'demand' => 650,
+                'requirements' => 'Client needs corner',
                 'remarks' => 'Edited locally',
                 'internal_status' => 'Reserved',
             ])
             ->assertOk()
             ->assertJson(['ok' => true]);
+
+        $latestItem->refresh();
+        $this->assertSame('Client needs corner', $latestItem->requirements);
+        $this->assertSame('Edited locally', $latestItem->remarks);
 
         $latestItem->refresh();
         $this->assertSame('404-EDITED', $latestItem->plot_no);

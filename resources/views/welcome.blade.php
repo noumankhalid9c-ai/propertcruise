@@ -440,8 +440,8 @@
                 <div class="modal-body p-4">
                     <div class="p-3 rounded-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);">
                         <div>
-                            <div class="small text-uppercase fw-bold text-secondary">Demand / Value</div>
-                            <div id="htModalMetric" class="fs-4 fw-extrabold text-success">—</div>
+                            <div class="small text-uppercase fw-bold text-secondary">Listing Status</div>
+                            <div id="htModalMetric" class="fs-5 fw-extrabold text-success">—</div>
                         </div>
                         <div id="htModalActions" class="d-flex gap-2 flex-wrap"></div>
                     </div>
@@ -484,9 +484,6 @@
                                 </span>
                             </div>
                             <div class="p-4 d-flex flex-column flex-grow-1">
-                                <div class="fs-4 fw-extrabold text-primary mb-1">
-                                    PKR {{ number_format($prop->price) }}
-                                </div>
                                 <h5 class="fw-bold text-dark line-clamp-2 mb-2">
                                     <a href="/properties/{{ $prop->slug }}" class="text-dark text-decoration-none">
                                         {{ $prop->title }}
@@ -545,12 +542,7 @@
                                 </span>
                             @endif
                             <h4 class="fw-bold mb-1">{{ $pkg->name }}</h4>
-                            <p class="text-muted small mb-3">{{ $pkg->description }}</p>
-                            
-                            <div class="mb-4">
-                                <span class="fs-2 fw-extrabold text-dark">PKR {{ number_format($pkg->monthly_price) }}</span>
-                                <span class="text-muted small">/month</span>
-                            </div>
+                            <p class="text-muted small mb-4">{{ $pkg->description }}</p>
 
                             <ul class="list-unstyled small mb-4 flex-grow-1">
                                 <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Up to <strong>{{ $pkg->staff_limit }} Staff Accounts</strong></li>
@@ -679,7 +671,6 @@
                             </div>
                             <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
                                 <h6 class="fw-bold text-white mb-0 text-truncate">${esc(s.title)}</h6>
-                                ${s.primary_metric ? `<span class="fw-extrabold text-success text-nowrap" style="font-size: 0.95rem;">${esc(s.primary_metric)}</span>` : ''}
                             </div>
                             ${s.subtitle ? `<div class="small text-secondary mb-2 text-truncate" style="font-size: 0.76rem;">${esc(s.subtitle)}</div>` : ''}
                             <div class="row g-1 mt-1">
@@ -793,10 +784,13 @@
                 if (!s) return;
                 document.getElementById('htModalTitle').textContent = s.title || 'Listing Details';
                 document.getElementById('htModalBadge').textContent = s.badge_text || `Row #${s.row_number}`;
-                document.getElementById('htModalMetric').textContent = s.primary_metric || 'Active';
+                document.getElementById('htModalMetric').textContent = s.badge_text || 'Active';
 
                 const raw = s.raw_data || {};
-                const entries = Object.entries(raw).filter(([, v]) => String(v ?? '').trim() !== '');
+                const entries = Object.entries(raw).filter(([k, v]) => {
+                    const keyLower = String(k).toLowerCase();
+                    return String(v ?? '').trim() !== '' && !keyLower.includes('demand') && !keyLower.includes('price') && !keyLower.includes('budget');
+                });
                 document.getElementById('htModalGrid').innerHTML = entries.map(([k, v]) => {
                     const str = String(v).trim();
                     let rendered = esc(str);

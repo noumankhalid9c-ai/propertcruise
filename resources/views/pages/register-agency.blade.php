@@ -211,7 +211,7 @@
                                         <select name="package_id" class="form-select" required>
                                             @foreach($packages as $pkg)
                                                 <option value="{{ $pkg->id }}" {{ (request('package_id') == $pkg->id || $pkg->tier->value === 'premium') ? 'selected' : '' }}>
-                                                    {{ $pkg->name }} (PKR {{ number_format($pkg->monthly_price) }}/mo)
+                                                    {{ $pkg->name }}
                                                 </option>
                                             @endforeach
                                         </select>

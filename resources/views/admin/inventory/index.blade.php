@@ -533,6 +533,7 @@
                                 return $dir === 'asc' ? '<i class="fa-solid fa-sort-up text-white"></i>' : '<i class="fa-solid fa-sort-down text-white"></i>';
                             };
                         @endphp
+                        <th>Sr. No.</th>
                         <th title="Fixed: Latest date first">Date <i class="fa-solid fa-sort-down text-white"></i></th>
                         <th><a href="{{ $sortUrl('phase') }}">Phase {!! $sortIcon('phase') !!}</a></th>
                         <th><a href="{{ $sortUrl('block') }}">Block {!! $sortIcon('block') !!}</a></th>
@@ -545,7 +546,8 @@
                         <th>Number</th>
                         <th>Team Member</th>
                         <th><a href="{{ $sortUrl('property_type') }}">Property Type {!! $sortIcon('property_type') !!}</a></th>
-                        <th>Requirement</th>
+                        <th>Requirements</th>
+                        <th>Remarks</th>
                         <th><a href="{{ $sortUrl('is_global_lead') }}">Global Lead {!! $sortIcon('is_global_lead') !!}</a></th>
                         <th>Edit</th>
                     </tr>
@@ -569,6 +571,7 @@
                                 'estate' => $item->estate,
                                 'phone_number' => $item->phone_number,
                                 'team_member' => $item->team_member,
+                                'requirements' => $item->requirements,
                                 'remarks' => $item->remarks,
                                 'internal_status' => $item->internal_status,
                                 'is_global_lead' => $item->is_global_lead,
@@ -583,7 +586,8 @@
                             $waAppUrl = $item->whatsappUrl(true);
                             $phoneDisplay = trim((string) ($item->phone_number ?? $item->source_data['Number'] ?? $item->source_data['Contact Number'] ?? ''));
                             $teamDisplay = trim((string) ($item->team_member ?? $item->source_data['Team Member'] ?? ''));
-                            $reqDisplay = trim((string) ($item->remarks ?? $item->source_data['Requirement'] ?? $item->source_data['Remarks'] ?? ''));
+                            $reqDisplay = trim((string) ($item->requirements ?? ''));
+                            $remDisplay = trim((string) ($item->remarks ?? $item->source_data['Remarks'] ?? ''));
                         @endphp
                         <tr data-id="{{ $item->id }}"
                             data-plot="{{ $item->plot_no ?: '-' }}"
@@ -604,6 +608,7 @@
                                     <i class="{{ $item->is_starred ? 'fa-solid fa-star text-warning' : 'fa-regular fa-star text-secondary' }}"></i>
                                 </button>
                             </td>
+                            <td class="text-secondary fw-semibold">{{ ($properties->firstItem() ?? 1) + $loop->index }}</td>
                             <td>{{ $item->sheet_date ?: '-' }}</td>
                             <td>
                                 @if($item->phase)
@@ -635,7 +640,17 @@
                             </td>
                             <td>{{ $teamDisplay !== '' ? $teamDisplay : '-' }}</td>
                             <td>{{ $item->property_type ?: '-' }}</td>
-                            <td class="inv-cell-remarks" title="{{ $reqDisplay }}">{{ $reqDisplay !== '' ? $reqDisplay : '-' }}</td>
+                            <td onclick="event.stopPropagation()">
+                                <input type="text"
+                                       class="form-control form-control-sm inv-input inv-req-input"
+                                       style="min-width: 175px; font-size: 0.78rem; padding: 4px 8px;"
+                                       data-req-id="{{ $item->id }}"
+                                       value="{{ $reqDisplay }}"
+                                       placeholder="Write requirements..."
+                                       onchange="saveRequirementInline({{ $item->id }}, this)"
+                                       onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">
+                            </td>
+                            <td class="inv-cell-remarks" title="{{ $remDisplay }}">{{ $remDisplay !== '' ? $remDisplay : '-' }}</td>
                             <td onclick="event.stopPropagation()" data-lead-cell="{{ $item->id }}">
                                 @if($item->is_global_lead && $item->convertedLead)
                                     <a href="{{ route('admin.leads.show', $item->convertedLead->id) }}"
@@ -698,6 +713,7 @@
             <table class="table table-dark table-hover table-sm align-middle mb-0" style="font-size: 0.8rem;">
                 <thead>
                     <tr class="text-warning">
+                        <th>Sr. No.</th>
                         <th>Date</th>
                         <th>Phase</th>
                         <th>Block</th>
@@ -710,7 +726,8 @@
                         <th>Number</th>
                         <th>Team Member</th>
                         <th>Property Type</th>
-                        <th>Requirement</th>
+                        <th>Requirements</th>
+                        <th>Remarks</th>
                         <th>Global Lead</th>
                         <th>Unstar</th>
                     </tr>
@@ -721,9 +738,11 @@
                             $sWaUrl = $sItem->whatsappUrl(true);
                             $sPhone = trim((string) ($sItem->phone_number ?? $sItem->source_data['Number'] ?? $sItem->source_data['Contact Number'] ?? ''));
                             $sTeam = trim((string) ($sItem->team_member ?? $sItem->source_data['Team Member'] ?? ''));
-                            $sReq = trim((string) ($sItem->remarks ?? $sItem->source_data['Requirement'] ?? $sItem->source_data['Remarks'] ?? ''));
+                            $sReq = trim((string) ($sItem->requirements ?? ''));
+                            $sRem = trim((string) ($sItem->remarks ?? $sItem->source_data['Remarks'] ?? ''));
                         @endphp
                         <tr data-starred-row="{{ $sItem->id }}">
+                            <td class="text-secondary fw-semibold starred-sr">{{ $loop->iteration }}</td>
                             <td>{{ $sItem->sheet_date ?: '-' }}</td>
                             <td>{{ $sItem->phase ? (preg_match('/^\d/', trim((string)$sItem->phase)) ? 'Ph ' . $sItem->phase : $sItem->phase) : '-' }}</td>
                             <td class="fw-semibold">{{ $sItem->block ?: '-' }}</td>
@@ -742,7 +761,8 @@
                             </td>
                             <td>{{ $sTeam !== '' ? $sTeam : '-' }}</td>
                             <td>{{ $sItem->property_type ?: '-' }}</td>
-                            <td class="inv-cell-remarks" title="{{ $sReq }}">{{ $sReq !== '' ? $sReq : '-' }}</td>
+                            <td class="inv-cell-requirements" title="{{ $sReq }}">{{ $sReq !== '' ? $sReq : '-' }}</td>
+                            <td class="inv-cell-remarks" title="{{ $sRem }}">{{ $sRem !== '' ? $sRem : '-' }}</td>
                             <td>
                                 @if($sItem->is_global_lead && $sItem->convertedLead)
                                     <a href="{{ route('admin.leads.show', $sItem->convertedLead->id) }}" class="badge bg-info bg-opacity-25 text-info border border-info text-decoration-none">{{ $sItem->convertedLead->lead_code }}</a>
@@ -758,7 +778,7 @@
                         </tr>
                     @empty
                         <tr id="starredEmptyRow">
-                            <td colspan="15" class="text-center text-secondary py-3">No starred entries yet. Click the star icon on any property above to remember it here.</td>
+                            <td colspan="17" class="text-center text-secondary py-3">No starred entries yet. Click the star icon on any property above to remember it here.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -1040,13 +1060,14 @@
             ['estate', 'Estate', item.estate ?? ''],
             ['phone_number', 'Number', item.phone_number ?? ''],
             ['team_member', 'Team Member', item.team_member ?? ''],
-            ['remarks', 'Requirement', item.remarks ?? ''],
+            ['requirements', 'Requirements', item.requirements ?? ''],
+            ['remarks', 'Remarks', item.remarks ?? ''],
         ];
 
         let html = '<div class="row g-2">';
         for (const [key, label, val] of editFields) {
             html += `
-                <div class="${key === 'remarks' ? 'col-12' : 'col-md-6'}">
+                <div class="${(key === 'remarks' || key === 'requirements') ? 'col-12' : 'col-md-6'}">
                     <label class="form-label text-secondary mb-1" style="font-size:0.72rem; text-transform:uppercase;">${escapeHtml(label)}</label>
                     <input type="${key === 'demand' ? 'number' : 'text'}" step="any" class="form-control form-control-sm inv-input detail-edit-input" data-key="${key}" value="${escapeHtml(val ?? '')}">
                 </div>`;
@@ -1092,6 +1113,39 @@
         }
 
         new bootstrap.Modal(document.getElementById('propertyDetailModal')).show();
+    }
+
+    async function saveRequirementInline(id, inputEl) {
+        const val = inputEl.value.trim();
+        inputEl.style.borderColor = '#f59e0b';
+        try {
+            const res = await fetch(`{{ url('/admin/inventory') }}/${id}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({ requirements: val !== '' ? val : null })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                inputEl.style.borderColor = '#ef4444';
+                alert(data.message || 'Could not save requirements.');
+                return;
+            }
+            inputEl.style.borderColor = '#22c55e';
+            setTimeout(() => { inputEl.style.borderColor = ''; }, 1400);
+
+            const starredRow = document.querySelector(`tr[data-starred-row="${id}"] .inv-cell-requirements`);
+            if (starredRow) {
+                starredRow.textContent = val !== '' ? val : '-';
+                starredRow.title = val;
+            }
+        } catch (e) {
+            inputEl.style.borderColor = '#ef4444';
+            alert('Could not save requirement.');
+        }
     }
 
     async function savePropertyEdits() {
@@ -1170,6 +1224,7 @@
                     const tr = document.createElement('tr');
                     tr.dataset.starredRow = id;
                     tr.innerHTML = `
+                        <td class="text-secondary fw-semibold starred-sr">1</td>
                         <td>${escapeHtml(it.sheet_date)}</td>
                         <td>${it.phase !== '-' ? 'Ph ' + escapeHtml(it.phase) : '-'}</td>
                         <td class="fw-semibold">${escapeHtml(it.block)}</td>
@@ -1182,7 +1237,8 @@
                         <td>${phoneHtml}</td>
                         <td>${escapeHtml(it.team_member)}</td>
                         <td>${escapeHtml(it.property_type)}</td>
-                        <td class="inv-cell-remarks" title="${escapeHtml(it.requirement)}">${escapeHtml(it.requirement)}</td>
+                        <td class="inv-cell-requirements" title="${escapeHtml(it.requirements)}">${escapeHtml(it.requirements)}</td>
+                        <td class="inv-cell-remarks" title="${escapeHtml(it.remarks)}">${escapeHtml(it.remarks)}</td>
                         <td>${leadHtml}</td>
                         <td><button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" onclick="toggleStarEntry(${id}, this)" title="Remove Star"><i class="fa-solid fa-star"></i></button></td>
                     `;
@@ -1191,13 +1247,17 @@
             } else if (!data.is_starred && existingRow) {
                 existingRow.remove();
                 if (!tbody.querySelector('tr[data-starred-row]')) {
-                    tbody.innerHTML = '<tr id="starredEmptyRow"><td colspan="15" class="text-center text-secondary py-3">No starred entries yet. Click the star icon on any property above to remember it here.</td></tr>';
+                    tbody.innerHTML = '<tr id="starredEmptyRow"><td colspan="17" class="text-center text-secondary py-3">No starred entries yet. Click the star icon on any property above to remember it here.</td></tr>';
                 }
             }
 
-            const count = tbody.querySelectorAll('tr[data-starred-row]').length;
+            const starredRows = tbody.querySelectorAll('tr[data-starred-row]');
+            starredRows.forEach((row, idx) => {
+                const srCell = row.querySelector('.starred-sr');
+                if (srCell) srCell.textContent = idx + 1;
+            });
             const badge = document.getElementById('starredCountBadge');
-            if (badge) badge.textContent = count;
+            if (badge) badge.textContent = starredRows.length;
         } catch (e) {
             alert('Could not update star.');
         } finally {

@@ -43,12 +43,7 @@
                             </span>
                         @endif
                         <h4 class="fw-bold mb-1">{{ $pkg->name }}</h4>
-                        <p class="text-muted small mb-3">{{ $pkg->description }}</p>
-                        
-                        <div class="mb-4">
-                            <span class="fs-2 fw-extrabold text-dark">PKR {{ number_format($pkg->monthly_price) }}</span>
-                            <span class="text-muted small">/month</span>
-                        </div>
+                        <p class="text-muted small mb-4">{{ $pkg->description }}</p>
 
                         <ul class="list-unstyled small mb-4 flex-grow-1">
                             <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Up to <strong>{{ $pkg->staff_limit }} Staff Accounts</strong></li>

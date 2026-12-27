@@ -4,6 +4,27 @@
 @section('page_title', 'Super Admin Platform Command Center')
 @section('page_subtitle', 'Comprehensive multi-tenant supervision, agency workspace cloning & global lead distribution')
 
+@push('styles')
+<style>
+    .stat-card-link {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        height: 100%;
+    }
+    .stat-card-link .stat-card {
+        height: 100%;
+        transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        cursor: pointer;
+    }
+    .stat-card-link:hover .stat-card {
+        transform: translateY(-2px);
+        border-color: rgba(59, 130, 246, 0.55);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+</style>
+@endpush
+
 @section('content')
     <!-- TOP QUICK ACTIONS & LIVE CLOCK ROW -->
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
@@ -77,110 +98,134 @@
         <div class="row g-3">
             <!-- 1. Total Agencies -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Total Agencies</div>
-                    <div class="fs-3 fw-bold text-white mt-1">{{ number_format($stats['total_agencies']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-building text-primary me-1"></i> All Registered</div>
-                </div>
+                <a href="{{ route('admin.agencies.index') }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Agencies</div>
+                        <div class="fs-3 fw-bold text-white mt-1">{{ number_format($stats['total_agencies']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-building text-primary me-1"></i> All Registered</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 2. Active Agencies -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Active Agencies</div>
-                    <div class="fs-3 fw-bold text-success mt-1">{{ number_format($stats['active_agencies']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-circle-check text-success me-1"></i> Operational</div>
-                </div>
+                <a href="{{ route('admin.agencies.index', ['status' => 'active']) }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Active Agencies</div>
+                        <div class="fs-3 fw-bold text-success mt-1">{{ number_format($stats['active_agencies']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-circle-check text-success me-1"></i> Operational</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 3. Suspended Agencies -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Suspended Agencies</div>
-                    <div class="fs-3 fw-bold text-danger mt-1">{{ number_format($stats['suspended_agencies']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-ban text-danger me-1"></i> Access Restricted</div>
-                </div>
+                <a href="{{ route('admin.agencies.index', ['status' => 'suspended']) }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Suspended Agencies</div>
+                        <div class="fs-3 fw-bold text-danger mt-1">{{ number_format($stats['suspended_agencies']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-ban text-danger me-1"></i> Access Restricted</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 4. Total Agency Users -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Total Agency Users</div>
-                    <div class="fs-3 fw-bold text-info mt-1">{{ number_format($stats['total_agency_users']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-users text-info me-1"></i> Staff Members</div>
-                </div>
+                <a href="{{ route('admin.users.index') }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Agency Users</div>
+                        <div class="fs-3 fw-bold text-info mt-1">{{ number_format($stats['total_agency_users']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-users text-info me-1"></i> Staff Members</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 5. Total Leads -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Total Leads</div>
-                    <div class="fs-3 fw-bold text-warning mt-1">{{ number_format($stats['total_leads']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-filter-circle-dollar text-warning me-1"></i> Platform-Wide</div>
-                </div>
+                <a href="{{ route('admin.leads.index') }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Leads</div>
+                        <div class="fs-3 fw-bold text-warning mt-1">{{ number_format($stats['total_leads']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-filter-circle-dollar text-warning me-1"></i> Platform-Wide</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 6. Unassigned Leads -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Unassigned Leads</div>
-                    <div class="fs-3 fw-bold text-light mt-1">{{ number_format($stats['unassigned_leads']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-inbox text-secondary me-1"></i> Global Pool</div>
-                </div>
+                <a href="{{ route('admin.leads.index', ['company_id' => 'unassigned']) }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Unassigned Leads</div>
+                        <div class="fs-3 fw-bold text-light mt-1">{{ number_format($stats['unassigned_leads']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-inbox text-secondary me-1"></i> Global Pool</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 7. Leads Assigned to Agencies -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Assigned to Agencies</div>
-                    <div class="fs-3 fw-bold text-primary mt-1">{{ number_format($stats['assigned_leads']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-share-nodes text-primary me-1"></i> Distributed</div>
-                </div>
+                <a href="{{ route('admin.leads.index', ['assignment_status' => 'assigned']) }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Assigned to Agencies</div>
+                        <div class="fs-3 fw-bold text-primary mt-1">{{ number_format($stats['assigned_leads']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-share-nodes text-primary me-1"></i> Distributed</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 8. Leads in Progress -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Leads in Progress</div>
-                    <div class="fs-3 fw-bold text-info mt-1">{{ number_format($stats['in_progress_leads']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-spinner text-info me-1"></i> Active Pipeline</div>
-                </div>
+                <a href="{{ route('admin.leads.index', ['status' => 'in_progress']) }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Leads in Progress</div>
+                        <div class="fs-3 fw-bold text-info mt-1">{{ number_format($stats['in_progress_leads']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-spinner text-info me-1"></i> Active Pipeline</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 9. Converted Leads -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Converted Leads</div>
-                    <div class="fs-3 fw-bold text-success mt-1">{{ number_format($stats['converted_leads']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-trophy text-success me-1"></i> Deals Closed</div>
-                </div>
+                <a href="{{ route('admin.leads.index', ['status' => 'converted']) }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Converted Leads</div>
+                        <div class="fs-3 fw-bold text-success mt-1">{{ number_format($stats['converted_leads']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-trophy text-success me-1"></i> Deals Closed</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 10. Lost Leads -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Lost Leads</div>
-                    <div class="fs-3 fw-bold text-danger mt-1">{{ number_format($stats['lost_leads']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-xmark text-danger me-1"></i> Unqualified/Lost</div>
-                </div>
+                <a href="{{ route('admin.leads.index', ['status' => 'lost']) }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Lost Leads</div>
+                        <div class="fs-3 fw-bold text-danger mt-1">{{ number_format($stats['lost_leads']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-xmark text-danger me-1"></i> Unqualified/Lost</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 11. Total Properties -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Total Properties</div>
-                    <div class="fs-3 fw-bold text-white mt-1">{{ number_format($stats['total_properties']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-hotel text-white me-1"></i> Listings Total</div>
-                </div>
+                <a href="{{ route('admin.moderation.index') }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Properties</div>
+                        <div class="fs-3 fw-bold text-white mt-1">{{ number_format($stats['total_properties']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-hotel text-white me-1"></i> Listings Total</div>
+                    </div>
+                </a>
             </div>
 
             <!-- 12. Total Transactions -->
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="stat-card">
-                    <div class="stat-label">Total Transactions</div>
-                    <div class="fs-3 fw-bold text-warning mt-1">{{ number_format($stats['total_transactions']) }}</div>
-                    <div class="stat-sub"><i class="fa-solid fa-file-invoice-dollar text-warning me-1"></i> Deals Won</div>
-                </div>
+                <a href="{{ route('admin.reports.index') }}" class="stat-card-link">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Transactions</div>
+                        <div class="fs-3 fw-bold text-warning mt-1">{{ number_format($stats['total_transactions']) }}</div>
+                        <div class="stat-sub"><i class="fa-solid fa-file-invoice-dollar text-warning me-1"></i> Deals Won</div>
+                    </div>
+                </a>
             </div>
         </div>
     </div>

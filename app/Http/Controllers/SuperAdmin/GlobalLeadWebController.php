@@ -60,6 +60,10 @@ class GlobalLeadWebController extends Controller
             $query->where('source', $source);
         }
 
+        if ($status = $request->input('status')) {
+            $query->where('status', $status);
+        }
+
         $leads = $query->paginate(20)->withQueryString();
         $metrics = $leadService->getDistributionMetrics();
         $companies = Company::where('is_active', true)->orderBy('name')->get();

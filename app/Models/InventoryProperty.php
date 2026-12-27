@@ -19,6 +19,13 @@ class InventoryProperty extends Model
         'Inactive',
     ];
 
+    public const REQUIREMENT_STATUSES = [
+        'Open',
+        'In Progress',
+        'Matched',
+        'Closed',
+    ];
+
     protected $fillable = [
         'source_sheet_id',
         'source_worksheet',
@@ -40,6 +47,10 @@ class InventoryProperty extends Model
         'estate',
         'phone_number',
         'remarks',
+        'requirements',
+        'requirement_status',
+        'requirement_updated_at',
+        'requirement_updated_by',
         'sheet_status',
         'team_member',
         'search_text',
@@ -63,6 +74,7 @@ class InventoryProperty extends Model
         'is_starred' => 'boolean',
         'sort_date' => 'date',
         'converted_at' => 'datetime',
+        'requirement_updated_at' => 'datetime',
         'last_synced_at' => 'datetime',
     ];
 
@@ -175,5 +187,15 @@ class InventoryProperty extends Model
         return $nativeApp
             ? "whatsapp://send?phone={$phone}&text={$text}"
             : "https://wa.me/{$phone}?text={$text}";
+    }
+
+    public function requirementComments(): HasMany
+    {
+        return $this->hasMany(InventoryRequirementComment::class)->latest();
+    }
+
+    public function requirementUpdatedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'requirement_updated_by');
     }
 }

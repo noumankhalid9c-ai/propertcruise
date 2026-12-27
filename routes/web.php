@@ -11,6 +11,7 @@ use App\Http\Controllers\SuperAdmin\LeadsIntelligenceController;
 use App\Http\Controllers\SuperAdmin\ModerationWebController;
 use App\Http\Controllers\SuperAdmin\ParserController;
 use App\Http\Controllers\SuperAdmin\PlatformSettingsController;
+use App\Http\Controllers\SuperAdmin\RequirementsController;
 use App\Http\Controllers\SuperAdmin\TickerAdminController;
 use App\Http\Controllers\SuperAdmin\UserWebController as SuperAdminUserWebController;
 use App\Http\Controllers\Tenant\RoleWebController as TenantRoleWebController;
@@ -231,6 +232,13 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
         Route::post('/convert-leads', [InventoryBankController::class, 'convertToLeads'])->name('admin.inventory.convert_leads');
         Route::post('/manual', [InventoryBankController::class, 'storeManual'])->name('admin.inventory.store_manual');
         Route::get('/export', [InventoryBankController::class, 'exportCsv'])->name('admin.inventory.export');
+    });
+
+    // Requirements (Auto-shifted from Inventory Bank Requirements Box)
+    Route::prefix('requirements')->group(function () {
+        Route::get('/', [RequirementsController::class, 'index'])->name('admin.requirements.index');
+        Route::get('/{id}/history', [RequirementsController::class, 'showHistory'])->whereNumber('id')->name('admin.requirements.history');
+        Route::post('/{id}/comments', [RequirementsController::class, 'storeComment'])->whereNumber('id')->name('admin.requirements.comments.store');
     });
 
     // Property Cruise DHA WhatsApp Dealer Message Parser

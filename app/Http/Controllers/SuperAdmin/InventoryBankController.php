@@ -8,6 +8,7 @@ use App\Jobs\SyncInventoryBankJob;
 use App\Models\Company;
 use App\Models\InventoryActivityLog;
 use App\Models\InventoryProperty;
+use App\Models\InventoryRequirementComment;
 use App\Models\InventorySyncState;
 use App\Models\Lead;
 use App\Models\User;
@@ -259,6 +260,7 @@ class InventoryBankController extends Controller
             'phone_number' => 'nullable|string|max:80',
             'team_member' => 'nullable|string|max:120',
             'remarks' => 'nullable|string|max:2000',
+            'requirements' => 'nullable|string|max:2000',
             'internal_status' => 'nullable|string|in:' . implode(',', InventoryProperty::STATUSES),
         ]);
 
@@ -276,8 +278,8 @@ class InventoryBankController extends Controller
             'Number' => $validated['phone_number'] ?? $property->phone_number,
             'Team Member' => $validated['team_member'] ?? $property->team_member,
             'Property Type' => $validated['property_type'] ?? $property->property_type,
-            'Requirement' => $validated['remarks'] ?? $property->remarks,
-            'Remarks' => $validated['remarks'] ?? $property->remarks,
+            'Requirements' => array_key_exists('requirements', $validated) ? $validated['requirements'] : $property->requirements,
+            'Remarks' => array_key_exists('remarks', $validated) ? $validated['remarks'] : $property->remarks,
         ];
         foreach ($keyMap as $k => $v) {
             $sourceData[$k] = (string) ($v ?? '');
@@ -289,7 +291,13 @@ class InventoryBankController extends Controller
             $sourceData['Contact Number'] = (string) ($validated['phone_number'] ?? $property->phone_number ?? '');
         }
 
-        $property->update([
+        $oldRequirements = trim((string) ($property->requirements ?? ''));
+        $newRequirements = array_key_exists('requirements', $validated)
+            ? trim((string) ($validated['requirements'] ?? ''))
+            : $oldRequirements;
+        $requirementsChanged = array_key_exists('requirements', $validated) && $newRequirements !== $oldRequirements;
+
+        $updatePayload = [
             'sheet_date' => $validated['sheet_date'] ?? $property->sheet_date,
             'phase' => $validated['phase'] ?? $property->phase,
             'block' => $validated['block'] ?? $property->block,
@@ -302,13 +310,41 @@ class InventoryBankController extends Controller
             'estate' => $validated['estate'] ?? $property->estate,
             'phone_number' => $validated['phone_number'] ?? $property->phone_number,
             'team_member' => $validated['team_member'] ?? $property->team_member,
-            'remarks' => $validated['remarks'] ?? $property->remarks,
+            'remarks' => array_key_exists('remarks', $validated) ? $validated['remarks'] : $property->remarks,
+            'requirements' => array_key_exists('requirements', $validated) ? $validated['requirements'] : $property->requirements,
             'internal_status' => $validated['internal_status'] ?? $property->internal_status,
             'source_data' => $sourceData,
             'content_hash' => hash('sha256', json_encode($sourceData, JSON_UNESCAPED_UNICODE)),
             'search_text' => mb_strtolower(implode(' | ', array_filter($sourceData))),
             'is_locally_edited' => true,
-        ]);
+        ];
+
+        if ($requirementsChanged) {
+            $updatePayload['requirement_updated_at'] = now();
+            $updatePayload['requirement_updated_by'] = Auth::id();
+            if ($oldRequirements === '' && $newRequirements !== '' && ! $property->requirement_status) {
+                $updatePayload['requirement_status'] = 'Open';
+            }
+        }
+
+        $property->update($updatePayload);
+
+        if ($requirementsChanged) {
+            $action = $oldRequirements === ''
+                ? 'requirement_added'
+                : ($newRequirements === '' ? 'requirement_cleared' : 'requirement_updated');
+
+            InventoryRequirementComment::create([
+                'inventory_property_id' => $property->id,
+                'user_id' => Auth::id(),
+                'action' => $action,
+                'old_value' => $oldRequirements !== '' ? $oldRequirements : null,
+                'new_value' => $newRequirements !== '' ? $newRequirements : null,
+                'comment' => $newRequirements !== ''
+                    ? ($oldRequirements === '' ? "Added requirement from Inventory Bank: {$newRequirements}" : "Updated requirement: {$newRequirements}")
+                    : 'Cleared requirement.',
+            ]);
+        }
 
         InventoryActivityLog::create([
             'inventory_property_id' => $property->id,
@@ -353,7 +389,8 @@ class InventoryBankController extends Controller
                 'whatsapp_app_url' => $property->whatsappUrl(true),
                 'team_member' => trim((string) ($property->team_member ?? $property->source_data['Team Member'] ?? '')) ?: '-',
                 'property_type' => $property->property_type ?: '-',
-                'requirement' => trim((string) ($property->remarks ?? $property->source_data['Requirement'] ?? $property->source_data['Remarks'] ?? '')) ?: '-',
+                'requirements' => trim((string) ($property->requirements ?? '')) ?: '-',
+                'remarks' => trim((string) ($property->remarks ?? $property->source_data['Remarks'] ?? '')) ?: '-',
                 'is_global_lead' => (bool) $property->is_global_lead,
                 'lead_code' => $property->convertedLead?->lead_code,
                 'lead_url' => $property->converted_lead_id ? route('admin.leads.show', $property->converted_lead_id) : null,

@@ -324,6 +324,9 @@
                     <a class="nav-link {{ request()->is('admin/inventory*') ? 'active' : '' }}" href="/admin/inventory">
                         <i class="fa-solid fa-boxes-stacked"></i> Inventory Bank
                     </a>
+                    <a class="nav-link {{ request()->is('admin/requirements*') ? 'active' : '' }}" href="/admin/requirements">
+                        <i class="fa-solid fa-clipboard-list"></i> Requirements
+                    </a>
                     <a class="nav-link {{ request()->is('admin/parser') ? 'active' : '' }}" href="/admin/parser">
                         <i class="fa-solid fa-microchip"></i> Parser
                     </a>

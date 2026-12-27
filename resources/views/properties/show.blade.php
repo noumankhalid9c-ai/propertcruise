@@ -76,9 +76,6 @@
                 </p>
             </div>
             <div class="text-md-end">
-                <div class="fs-2 fw-extrabold text-primary">
-                    PKR {{ number_format($property->price) }}
-                </div>
                 <span class="badge bg-primary text-uppercase">{{ $property->purpose->value }}</span>
             </div>
         </div>

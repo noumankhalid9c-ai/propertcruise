@@ -83,10 +83,6 @@
                                 <option value="40" {{ request('size_marla') == '40' ? 'selected' : '' }}>2 Kanal (40 Marla)</option>
                             </select>
                         </div>
-                        <div class="mb-4">
-                            <label class="form-label small fw-bold text-muted">Max Price (PKR)</label>
-                            <input type="number" name="max_price" class="form-control form-control-sm" placeholder="e.g. 100000000" value="{{ request('max_price') }}">
-                        </div>
                         <button type="submit" class="btn btn-primary btn-sm w-100 fw-bold py-2 rounded-3">
                             Apply Filters
                         </button>
@@ -115,9 +111,6 @@
                                     </span>
                                 </div>
                                 <div class="p-4 d-flex flex-column flex-grow-1">
-                                    <div class="fs-4 fw-extrabold text-primary mb-1">
-                                        PKR {{ number_format($prop->price) }}
-                                    </div>
                                     <h5 class="fw-bold text-dark mb-2">
                                         <a href="/properties/{{ $prop->slug }}" class="text-dark text-decoration-none">
                                             {{ $prop->title }}
