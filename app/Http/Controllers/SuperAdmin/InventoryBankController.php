@@ -706,7 +706,6 @@ class InventoryBankController extends Controller
     protected function buildFilteredQuery(Request $request, string $spreadsheetId): Builder
     {
         $query = InventoryProperty::query()
-            ->where('source_sheet_id', $spreadsheetId)
             ->where('is_deleted_from_sheet', false);
 
         if ($search = trim((string) $request->input('q', ''))) {

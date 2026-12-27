@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('ticker:sync')->everyMinute()->withoutOverlapping();
 Schedule::command('inventory:sync')->everyMinute()->withoutOverlapping();
+Schedule::command('attendance:process-daily')->everyFifteenMinutes()->withoutOverlapping();

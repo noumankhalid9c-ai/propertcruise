@@ -95,3 +95,16 @@ All business logic, database migrations, controllers, services, blade views, and
 2. **WhatsApp API:** Meta Business Manager WABA Token (`WHATSAPP_TOKEN`).
 3. **Payment Gateways:** JazzCash Merchant & EasyPaisa keys for card/wallet processing (`JAZZCASH_MERCHANT_ID`, `EASYPAISA_STORE_ID`).
 4. **Social Media:** Meta Developer App Token (`META_FACEBOOK_ACCESS_TOKEN`).
+
+
+---
+
+## Employee Management, Attendance & Daily Work Tracking Module (Dec 2026)
+
+- **Status:** Implemented & Verified
+- **Key Features:**
+  - Multi-tenant Employee Management (`/workspace/users`) with auto-generated `employee_id`, roles (`Company Owner`, `Company Admin`, `General Manager`, `HR Manager`, `Sales Manager`, `Team Leader`, `Sales Agent`, `Accountant`, `Marketing Manager`, custom roles), employment types, salary protection, and secure invitation links (`/workspace/invitation/{token}`).
+  - Mandatory Daily Attendance Check-In (`/workspace/attendance/check-in`) enforced by `EnsureDailyAttendance` (`attendance.required`) middleware, including 24-hour check-in rule, overnight shift support, and duplicate prevention.
+  - Check-out, Break Management (`lunch`, `tea`, `personal`, `other`), and transparent Live Working Status (`working`, `idle`, `on_break`, `checked_out`, `on_leave`, `absent`, `incomplete`) via `/workspace/heartbeat`.
+  - Agency Owner Today's Attendance & Work Status (`/workspace/attendance/today`), Employee Daily Work Reports (`/workspace/attendance/employees/{userId}/daily-report`), and Daily/Weekly/Monthly Reports with CSV export (`/workspace/attendance/reports`).
+  - Leave Management (`/workspace/attendance/leaves`), Attendance Corrections with audit trail (`/workspace/attendance/corrections`), Shift & Holiday Calendar (`/workspace/attendance/shifts`), and Super Admin Global Attendance Oversight (`/admin/attendance`).

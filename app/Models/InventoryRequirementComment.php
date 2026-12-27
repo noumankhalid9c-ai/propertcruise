@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class InventoryRequirementComment extends Model
 {
     protected $fillable = [
+        'company_id',
         'inventory_property_id',
         'user_id',
         'action',

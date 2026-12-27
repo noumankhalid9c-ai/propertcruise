@@ -19,6 +19,7 @@ class LeaveRequest extends Model
         'end_date',
         'total_days',
         'reason',
+        'attachment_path',
         'status',
         'rejection_reason',
         'actioned_at',

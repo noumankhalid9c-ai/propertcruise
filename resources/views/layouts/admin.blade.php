@@ -28,6 +28,19 @@
             margin: 0;
             overflow-x: hidden;
         }
+        .text-muted { color: #94a3b8 !important; }
+        .text-secondary { color: #cbd5e1 !important; }
+        .admin-main .text-dark:not(.badge):not(.btn) { color: #f1f5f9 !important; }
+        .admin-main .bg-light:not(.badge) {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+            border-color: var(--pc-border) !important;
+        }
+        .admin-main .form-control::placeholder,
+        .admin-main textarea::placeholder {
+            color: #94a3b8 !important;
+            opacity: 1;
+        }
 
         /* Layout Shell */
         .admin-shell {
@@ -326,6 +339,9 @@
                     </a>
                     <a class="nav-link {{ request()->is('admin/requirements*') ? 'active' : '' }}" href="/admin/requirements">
                         <i class="fa-solid fa-clipboard-list"></i> Requirements
+                    </a>
+                    <a class="nav-link {{ request()->is('admin/attendance*') ? 'active' : '' }}" href="/admin/attendance">
+                        <i class="fa-solid fa-user-clock"></i> Global Attendance
                     </a>
                     <a class="nav-link {{ request()->is('admin/parser') ? 'active' : '' }}" href="/admin/parser">
                         <i class="fa-solid fa-microchip"></i> Parser

@@ -373,3 +373,15 @@ php artisan properties:check-expiry
 - Automatically transitions them to `expired`.
 - Dispatches owner notification idempotently using `expiry_notified_at`.
 - Removes expired properties from public marketplace discovery without manual staff intervention.
+
+
+---
+
+## Employee Attendance & Daily Work Tracking Architecture
+
+- **Tenant Isolation:** Every attendance, break, correction, leave, shift, holiday, activity log, daily report, and notification model uses `BelongsToTenant` (`TenantScope`), and controllers scope queries explicitly to `$tenant->id`.
+- **Middleware:** `EnsureDailyAttendance` (`attendance.required`) intercepts `TENANT_STAFF` requests on `/workspace*` and redirects to `/workspace/attendance/check-in` when `AttendanceService::requiresCheckIn()` is true, while exempting `/workspace/attendance*`, `/workspace/heartbeat`, `/profile*`, `/settings*`, and `/logout`.
+- **Services:**
+  - `App\Services\Attendance\AttendanceService`: Shift resolution, overnight workday date calculation, 24-hour check-in enforcement, break tracking, net working time calculation, heartbeat & transparent idle detection.
+  - `App\Services\Attendance\EmployeeWorkReportService`: Aggregates real CRM records (`Lead`, `LeadActivity`, `Property`, `Deal`, `AgencyTask`, `EmployeeActivityLog`) into daily, weekly, and monthly reports.
+- **Scheduler:** `attendance:process-daily` runs every 15 minutes (`routes/console.php`) idempotently to flag missing checkouts, mark absences on unexcused non-leave workdays, and snapshot `EmployeeDailyReport` records.

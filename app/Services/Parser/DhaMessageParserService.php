@@ -44,10 +44,11 @@ class DhaMessageParserService
     /**
      * Stage 1–12: Parse raw input, store Batch + Messages + Pending Review Records (never auto-inserts to inventory).
      */
-    public function parseAndStore(string $rawInput, string $sourceType = 'paste', bool $legacyMode = false, ?int $userId = null): ParserBatch
+    public function parseAndStore(string $rawInput, string $sourceType = 'paste', bool $legacyMode = false, ?int $userId = null, ?int $companyId = null): ParserBatch
     {
         $chunks = $this->splitMessages($rawInput, $legacyMode);
         $batch = ParserBatch::create([
+            'company_id' => $companyId,
             'user_id' => $userId,
             'batch_code' => 'PRS-' . now()->format('Ymd') . '-' . strtoupper(Str::random(5)),
             'source_type' => $sourceType,
@@ -61,12 +62,13 @@ class DhaMessageParserService
         $totalRecords = 0;
         $createdRecordIds = [];
 
-        DB::transaction(function () use ($chunks, $batch, $userId, &$totalRecords, &$createdRecordIds) {
+        DB::transaction(function () use ($chunks, $batch, $userId, $companyId, &$totalRecords, &$createdRecordIds) {
             foreach ($chunks as $idx => $rawMessage) {
                 $normText = $this->normalizeText($rawMessage);
                 $dealer = $this->dealerExtractor->extract($normText);
 
                 $msg = ParserMessage::create([
+                    'company_id' => $companyId,
                     'batch_id' => $batch->id,
                     'user_id' => $userId,
                     'message_index' => $idx + 1,
@@ -82,6 +84,7 @@ class DhaMessageParserService
                 $records = $this->extractMessageRecords($normText, $dealer);
                 foreach ($records as $rec) {
                     $created = ParserRecord::create(array_merge($rec, [
+                        'company_id' => $companyId,
                         'batch_id' => $batch->id,
                         'parser_message_id' => $msg->id,
                     ]));
@@ -94,7 +97,7 @@ class DhaMessageParserService
         });
 
         if (! empty($createdRecordIds)) {
-            $this->commitApprovedToInventory($createdRecordIds, $userId);
+            $this->commitApprovedToInventory($createdRecordIds, $userId, $companyId);
             $batch->update(['status' => 'approved']);
         }
 
@@ -107,13 +110,13 @@ class DhaMessageParserService
      * @param  array<int, int>  $recordIds
      * @return array{saved: int, skipped_already: int}
      */
-    public function commitApprovedToInventory(array $recordIds, ?int $userId = null): array
+    public function commitApprovedToInventory(array $recordIds, ?int $userId = null, ?int $companyId = null): array
     {
         $syncState = InventorySyncState::current();
         $saved = 0;
         $skipped = 0;
 
-        DB::transaction(function () use ($recordIds, $syncState, $userId, &$saved, &$skipped) {
+        DB::transaction(function () use ($recordIds, $syncState, $userId, $companyId, &$saved, &$skipped) {
             $records = ParserRecord::whereIn('id', $recordIds)->lockForUpdate()->get();
 
             foreach ($records as $rec) {
@@ -121,6 +124,9 @@ class DhaMessageParserService
                     $skipped++;
                     continue;
                 }
+
+                $targetCompanyId = $rec->company_id ?? $companyId;
+                $sheetId = $targetCompanyId ? ('agency_' . $targetCompanyId) : $syncState->spreadsheet_id;
 
                 $sourceRowId = 'parser:' . $rec->id;
                 $sourceData = [
@@ -140,10 +146,11 @@ class DhaMessageParserService
                 ];
 
                 $inventory = InventoryProperty::create([
-                    'source_sheet_id' => $syncState->spreadsheet_id,
+                    'company_id' => $targetCompanyId,
+                    'source_sheet_id' => $sheetId,
                     'source_worksheet' => 'DHA Parser',
                     'source_row_id' => $sourceRowId,
-                    'source_row_number' => ((int) InventoryProperty::where('source_sheet_id', $syncState->spreadsheet_id)->max('source_row_number')) + 1,
+                    'source_row_number' => ((int) InventoryProperty::where('source_sheet_id', $sheetId)->max('source_row_number')) + 1,
                     'source_origin' => 'dha_parser',
                     'content_hash' => hash('sha256', json_encode($sourceData, JSON_UNESCAPED_UNICODE)),
                     'source_data' => $sourceData,

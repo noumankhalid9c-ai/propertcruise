@@ -9,6 +9,7 @@ use App\Http\Middleware\RequireSuperAdmin;
 use App\Http\Middleware\RequireTenantRole;
 use App\Http\Middleware\CheckPermission;
 use App\Http\Middleware\CheckAccountStatus;
+use App\Http\Middleware\EnsureDailyAttendance;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -25,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role.tenant' => RequireTenantRole::class,
             'permission' => CheckPermission::class,
             'account.active' => CheckAccountStatus::class,
+            'attendance.required' => EnsureDailyAttendance::class,
         ]);
 
         $middleware->api(prepend: [

@@ -428,3 +428,20 @@ Permanent immutable history of lead distributions, transfers between agencies, a
 | `notes` | `TEXT` | Yes | `NULL` | Operational reason for assignment or transfer |
 | `created_at` | `TIMESTAMP` | Yes | `NULL` | Timestamp of action |
 
+
+
+---
+
+## Employee Management, Attendance & Daily Work Tracking Tables (`2026_12_27_000001`)
+
+- `employee_shifts`: `company_id`, `name`, `start_time`, `end_time`, `grace_period_minutes`, `half_day_threshold_minutes`, `max_break_minutes`, `idle_threshold_minutes`, `is_overnight`, `is_default`, `allow_wfh`, `timezone`, `working_days` (JSON), `department`, `branch`, `is_active`.
+- `agency_holidays`: `company_id`, `title`, `holiday_date`, `is_recurring`, `notes` (unique `['company_id', 'holiday_date']`).
+- `users` (extended): `team`, `employment_type`, `base_salary`, `shift_id`, `invitation_token`, `invited_at`, `password_set_at`, `last_activity_at`.
+- `attendances` (extended): `shift_id`, `check_in_at`, `check_out_at`, `check_in_method`, `total_break_minutes`, `net_working_minutes`, `late_minutes`, `early_checkout_minutes`, `overtime_minutes`, `is_incomplete`, `is_work_from_home`, `live_status`, `last_heartbeat_at`, `corrected_by_user_id`, `corrected_at`.
+- `attendance_breaks`: `company_id`, `attendance_id`, `user_id`, `break_type`, `started_at`, `ended_at`, `duration_minutes`, `is_excessive`, `notes`.
+- `attendance_corrections`: `company_id`, `attendance_id`, `user_id`, `date`, `original_check_in_at`, `requested_check_in_at`, `original_check_out_at`, `requested_check_out_at`, `reason`, `evidence_path`, `status`, `reviewed_by_user_id`, `reviewed_at`, `review_notes`.
+- `leave_requests` (extended): `attachment_path`.
+- `leave_balances`: `company_id`, `user_id`, `year`, `leave_type`, `allocated_days`, `used_days`.
+- `employee_activity_logs`: `company_id`, `user_id`, `activity_type`, `related_type`, `related_id`, `description`, `source`, `occurred_at`.
+- `employee_daily_reports`: `company_id`, `user_id`, `report_date`, `attendance_id`, `summary` (JSON), `generated_at` (unique `['company_id', 'user_id', 'report_date']`).
+- `attendance_notifications`: `company_id`, `user_id`, `recipient_user_id`, `type`, `title`, `message`, `for_date`, `read_at`, `sent_email_at` (deduplicated unique key).

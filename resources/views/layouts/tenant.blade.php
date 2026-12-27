@@ -57,7 +57,7 @@
                 </a>
 
                 <div class="bg-white bg-opacity-10 p-3 rounded-3 mb-4">
-                    <h6 class="fw-bold text-white mb-0">{{ auth()->user()->company->name ?? 'Apex Properties DHA' }}</h6>
+                    <h6 class="fw-bold text-white mb-0">{{ $tenant->name ?? auth()->user()->company->name ?? 'Agency Workspace' }}</h6>
                     <span class="badge bg-primary text-uppercase" style="font-size: 0.65rem;">Agency Workspace</span>
                     <div class="text-white-50 mt-1" style="font-size: 0.75rem;"><i class="fa-solid fa-location-dot me-1"></i> Lahore, Pakistan</div>
                 </div>
@@ -65,7 +65,69 @@
                 <ul class="nav flex-column mb-auto">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('workspace') ? 'active' : '' }}" href="/workspace">
-                            <i class="fa-solid fa-gauge-high me-2"></i> Workspace
+                            <i class="fa-solid fa-gauge-high me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/leads') ? 'active' : '' }}" href="/workspace/leads">
+                            <i class="fa-solid fa-filter-circle-dollar me-2"></i> Global Leads
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/leads/distribution*') ? 'active' : '' }}" href="/workspace/leads/distribution">
+                            <i class="fa-solid fa-diagram-project me-2"></i> Distribution
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/leads/history*') ? 'active' : '' }}" href="/workspace/leads/history">
+                            <i class="fa-solid fa-timeline me-2"></i> Lead History
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/inventory*') ? 'active' : '' }}" href="/workspace/inventory">
+                            <i class="fa-solid fa-boxes-stacked me-2"></i> Inventory Bank
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/requirements*') ? 'active' : '' }}" href="/workspace/requirements">
+                            <i class="fa-solid fa-clipboard-list me-2"></i> Requirements
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/parser*') ? 'active' : '' }}" href="/workspace/parser">
+                            <i class="fa-solid fa-microchip me-2"></i> Parser
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/attendance/my*') || request()->is('workspace/attendance/check-in*') ? 'active' : '' }}" href="/workspace/attendance/my">
+                            <i class="fa-solid fa-fingerprint me-2"></i> My Attendance
+                        </a>
+                    </li>
+                    @if(auth()->user()->isCompanyAdmin() || auth()->user()->isSuperAdmin() || auth()->user()->hasPermission('employees.attendance.view') || auth()->user()->hasPermission('employees.attendance.manage'))
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/attendance/today*') ? 'active' : '' }}" href="/workspace/attendance/today">
+                            <i class="fa-solid fa-tower-broadcast me-2"></i> Today's Attendance
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/attendance/reports*') ? 'active' : '' }}" href="/workspace/attendance/reports">
+                            <i class="fa-solid fa-chart-line me-2"></i> Employee Reports
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/attendance/shifts*') ? 'active' : '' }}" href="/workspace/attendance/shifts">
+                            <i class="fa-solid fa-calendar-days me-2"></i> Shifts &amp; Calendar
+                        </a>
+                    </li>
+                    @endif
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/attendance/leaves*') ? 'active' : '' }}" href="/workspace/attendance/leaves">
+                            <i class="fa-solid fa-plane-departure me-2"></i> Leaves
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('workspace/attendance/corrections*') ? 'active' : '' }}" href="/workspace/attendance/corrections">
+                            <i class="fa-solid fa-clock-rotate-left me-2"></i> Corrections
                         </a>
                     </li>
                     <li class="nav-item">
@@ -124,6 +186,25 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            let lastPing = Date.now();
+            let interacted = false;
+            ['click', 'keydown', 'scroll'].forEach(evt => {
+                window.addEventListener(evt, () => { interacted = true; }, { passive: true });
+            });
+            setInterval(() => {
+                if (interacted && Date.now() - lastPing >= 60000) {
+                    interacted = false;
+                    lastPing = Date.now();
+                    fetch('/workspace/heartbeat', {
+                        method: 'POST',
+                        headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' }
+                    }).catch(() => {});
+                }
+            }, 15000);
+        })();
+    </script>
     @stack('scripts')
 </body>
 </html>

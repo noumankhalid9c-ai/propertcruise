@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class ParserMessage extends Model
 {
     protected $fillable = [
-        'batch_id', 'user_id', 'message_index', 'raw_message',
+        'company_id', 'batch_id', 'user_id', 'message_index', 'raw_message',
         'dealer_name', 'estate_name', 'contact_number', 'additional_contacts',
         'status', 'received_at',
     ];

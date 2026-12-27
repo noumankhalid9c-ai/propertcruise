@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\WebAuthController;
 use App\Http\Controllers\Public\LiveTickerController;
 use App\Http\Controllers\SuperAdmin\AgencyManagementWebController;
 use App\Http\Controllers\SuperAdmin\AuditLogWebController;
+use App\Http\Controllers\SuperAdmin\GlobalAttendanceController;
 use App\Http\Controllers\SuperAdmin\GlobalLeadWebController;
 use App\Http\Controllers\SuperAdmin\InventoryBankController;
 use App\Http\Controllers\SuperAdmin\LeadsIntelligenceController;
@@ -14,8 +15,13 @@ use App\Http\Controllers\SuperAdmin\PlatformSettingsController;
 use App\Http\Controllers\SuperAdmin\RequirementsController;
 use App\Http\Controllers\SuperAdmin\TickerAdminController;
 use App\Http\Controllers\SuperAdmin\UserWebController as SuperAdminUserWebController;
+use App\Http\Controllers\Tenant\LeaveAndShiftController;
 use App\Http\Controllers\Tenant\RoleWebController as TenantRoleWebController;
 use App\Http\Controllers\Tenant\UserWebController as TenantUserWebController;
+use App\Http\Controllers\Tenant\WorkspaceAttendanceController;
+use App\Http\Controllers\Tenant\WorkspaceInventoryController;
+use App\Http\Controllers\Tenant\WorkspaceLeadController;
+use App\Http\Controllers\Tenant\WorkspaceParserController;
 use App\Http\Controllers\Web\PortalViewController;
 use App\Models\Location;
 use App\Models\Package;
@@ -95,9 +101,15 @@ Route::get('/suspended', function () {
     return view('errors.suspended');
 })->name('suspended');
 
+// Employee Invitation Password Setup
+Route::get('/workspace/invitation/{token}', [TenantUserWebController::class, 'acceptInvitationForm'])->name('workspace.invitation.form');
+Route::post('/workspace/invitation/{token}', [TenantUserWebController::class, 'acceptInvitation'])->name('workspace.invitation.accept');
+
 // 8. B2B Agency CRM Workspace & Super Admin Control Center
-Route::get('/workspace', [PortalViewController::class, 'workspace'])->name('workspace');
-Route::get('/workspace/dashboard', [PortalViewController::class, 'workspace'])->name('workspace.dashboard');
+Route::middleware(['auth', 'account.active', 'attendance.required'])->group(function () {
+    Route::get('/workspace', [PortalViewController::class, 'workspace'])->name('workspace');
+    Route::get('/workspace/dashboard', [PortalViewController::class, 'workspace'])->name('workspace.dashboard');
+});
 Route::get('/admin', [PortalViewController::class, 'admin'])->name('admin.dashboard');
 
 // 9. Authenticated User Profile, Settings & Login History
@@ -109,8 +121,67 @@ Route::middleware(['auth', 'account.active'])->group(function () {
     Route::get('/login-history', [WebAuthController::class, 'loginHistory'])->name('login.history');
 });
 
-// 10. B2B Agency User & Role Management
-Route::middleware(['auth', 'account.active'])->prefix('workspace')->group(function () {
+// 10. B2B Agency User, Attendance, Leave, Shift & Role Management
+Route::middleware(['auth', 'account.active', 'attendance.required'])->prefix('workspace')->group(function () {
+    Route::post('/heartbeat', [WorkspaceAttendanceController::class, 'heartbeat'])->name('workspace.heartbeat');
+
+    // Agency Leads, Distribution & History (Tenant-Isolated)
+    Route::prefix('leads')->group(function () {
+        Route::get('/', [WorkspaceLeadController::class, 'index'])->name('workspace.leads.index');
+        Route::post('/', [WorkspaceLeadController::class, 'store'])->name('workspace.leads.store');
+        Route::get('/distribution', [WorkspaceLeadController::class, 'distribution'])->name('workspace.leads.distribution');
+        Route::post('/{id}/assign', [WorkspaceLeadController::class, 'assign'])->whereNumber('id')->name('workspace.leads.assign');
+        Route::get('/history', [WorkspaceLeadController::class, 'history'])->name('workspace.leads.history');
+    });
+
+    // Agency Inventory Bank (Tenant-Isolated)
+    Route::prefix('inventory')->group(function () {
+        Route::get('/', [WorkspaceInventoryController::class, 'index'])->name('workspace.inventory.index');
+        Route::post('/manual', [WorkspaceInventoryController::class, 'storeManual'])->name('workspace.inventory.store_manual');
+        Route::patch('/{id}', [WorkspaceInventoryController::class, 'update'])->whereNumber('id')->name('workspace.inventory.update');
+        Route::post('/{id}/star', [WorkspaceInventoryController::class, 'toggleStar'])->whereNumber('id')->name('workspace.inventory.toggle_star');
+        Route::post('/{id}/convert-lead', [WorkspaceInventoryController::class, 'convertToLead'])->whereNumber('id')->name('workspace.inventory.convert_lead');
+        Route::get('/export', [WorkspaceInventoryController::class, 'exportCsv'])->name('workspace.inventory.export');
+    });
+
+    // Agency Requirements (Tenant-Isolated)
+    Route::prefix('requirements')->group(function () {
+        Route::get('/', [WorkspaceInventoryController::class, 'requirementsIndex'])->name('workspace.requirements.index');
+        Route::get('/{id}/history', [WorkspaceInventoryController::class, 'requirementHistory'])->whereNumber('id')->name('workspace.requirements.history');
+        Route::post('/{id}/comments', [WorkspaceInventoryController::class, 'storeRequirementComment'])->whereNumber('id')->name('workspace.requirements.comments.store');
+    });
+
+    // Agency Parser (Tenant-Isolated)
+    Route::prefix('parser')->group(function () {
+        Route::get('/', [WorkspaceParserController::class, 'index'])->name('workspace.parser.index');
+        Route::post('/parse', [WorkspaceParserController::class, 'parse'])->name('workspace.parser.parse');
+    });
+
+    // Attendance, Breaks, Live Dashboard & Reports
+    Route::prefix('attendance')->group(function () {
+        Route::get('/check-in', [WorkspaceAttendanceController::class, 'checkInScreen'])->name('workspace.attendance.checkin_screen');
+        Route::post('/check-in', [WorkspaceAttendanceController::class, 'storeCheckIn'])->middleware('throttle:20,1')->name('workspace.attendance.checkin');
+        Route::post('/check-out', [WorkspaceAttendanceController::class, 'storeCheckOut'])->middleware('throttle:20,1')->name('workspace.attendance.checkout');
+        Route::post('/breaks/start', [WorkspaceAttendanceController::class, 'startBreak'])->name('workspace.attendance.breaks.start');
+        Route::post('/breaks/end', [WorkspaceAttendanceController::class, 'endBreak'])->name('workspace.attendance.breaks.end');
+        Route::get('/my', [WorkspaceAttendanceController::class, 'myDashboard'])->name('workspace.attendance.my');
+        Route::get('/today', [WorkspaceAttendanceController::class, 'todayDashboard'])->name('workspace.attendance.today');
+        Route::get('/employees/{userId}/daily-report', [WorkspaceAttendanceController::class, 'employeeDailyReport'])->whereNumber('userId')->name('workspace.attendance.daily_report');
+        Route::get('/reports', [WorkspaceAttendanceController::class, 'reports'])->name('workspace.attendance.reports');
+
+        // Leaves, Corrections & Shifts
+        Route::get('/leaves', [LeaveAndShiftController::class, 'leavesIndex'])->name('workspace.attendance.leaves');
+        Route::post('/leaves', [LeaveAndShiftController::class, 'storeLeave'])->name('workspace.attendance.leaves.store');
+        Route::post('/leaves/{id}/action', [LeaveAndShiftController::class, 'actionLeave'])->whereNumber('id')->name('workspace.attendance.leaves.action');
+
+        Route::get('/corrections', [LeaveAndShiftController::class, 'correctionsIndex'])->name('workspace.attendance.corrections');
+        Route::post('/corrections', [LeaveAndShiftController::class, 'storeCorrection'])->name('workspace.attendance.corrections.store');
+        Route::post('/corrections/{id}/action', [LeaveAndShiftController::class, 'actionCorrection'])->whereNumber('id')->name('workspace.attendance.corrections.action');
+
+        Route::get('/shifts', [LeaveAndShiftController::class, 'shiftsIndex'])->name('workspace.attendance.shifts');
+        Route::post('/shifts', [LeaveAndShiftController::class, 'storeShift'])->name('workspace.attendance.shifts.store');
+        Route::post('/holidays', [LeaveAndShiftController::class, 'storeHoliday'])->name('workspace.attendance.holidays.store');
+    });
     // Company User Management
     Route::prefix('users')->group(function () {
         Route::get('/', [TenantUserWebController::class, 'index'])->name('workspace.users.index');
@@ -152,6 +223,7 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
     });
 
     Route::get('/login-history', [SuperAdminUserWebController::class, 'loginHistory'])->name('admin.login_history');
+    Route::get('/attendance', [GlobalAttendanceController::class, 'index'])->name('admin.attendance.index');
 
     // Agency Management & Cloning
     Route::prefix('agencies')->group(function () {

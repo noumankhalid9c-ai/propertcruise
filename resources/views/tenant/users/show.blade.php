@@ -29,7 +29,7 @@
                 <h5 class="fw-bold text-dark mb-1">{{ $user->name }}</h5>
                 <p class="text-muted small mb-2">{{ $user->designation ?? 'Real Estate Consultant' }}</p>
 
-                <div class="d-flex justify-content-center gap-2 mb-3">
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
                     @foreach($user->roles as $role)
                         <span class="badge bg-primary rounded-pill px-3 py-1">{{ $role->name }}</span>
                     @endforeach

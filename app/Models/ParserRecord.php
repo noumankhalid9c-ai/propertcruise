@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ParserRecord extends Model
 {
     protected $fillable = [
-        'batch_id', 'parser_message_id', 'dha_phase_id', 'dha_subproject_id', 'dha_block_id',
+        'company_id', 'batch_id', 'parser_message_id', 'dha_phase_id', 'dha_subproject_id', 'dha_block_id',
         'listing_date', 'phase_label', 'subproject_label', 'block_code', 'plot_number',
         'original_plot_ref', 'combination_type', 'property_type', 'demand_lac', 'demand_raw',
         'size', 'corner_road', 'is_corner', 'road_width', 'remarks',

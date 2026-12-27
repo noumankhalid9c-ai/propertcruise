@@ -17,6 +17,7 @@ use App\Models\Property;
 use App\Models\PropertyMedia;
 use App\Models\User;
 use App\Scopes\TenantScope;
+use App\Services\Attendance\EmployeeWorkReportService;
 use App\Services\Marketplace\PropertySearchService;
 use App\Services\Marketplace\PropertySubmissionService;
 use App\Services\Tenancy\TenantProvisioningService;
@@ -274,7 +275,7 @@ class PortalViewController extends Controller
     /**
      * B2B Agency CRM Workspace (Demo or Specific Tenant).
      */
-    public function workspace(Request $request)
+    public function workspace(Request $request, EmployeeWorkReportService $reportService)
     {
         $user = Auth::user();
         $isSuperAdmin = $user && ($user->isSuperAdmin() || $user->isPlatformManager() || $user->roles()->where('slug', 'super_admin')->exists());
@@ -329,6 +330,11 @@ class PortalViewController extends Controller
         $totalIncome = FinancialTransaction::where('company_id', $company->id)->where('type', 'income')->sum('amount');
         $totalExpense = FinancialTransaction::where('company_id', $company->id)->where('type', 'expense')->sum('amount');
 
+        $startDate = $request->input('start_date', now()->subDays(13)->toDateString());
+        $endDate = $request->input('end_date', now()->toDateString());
+        $selectedEmployeeId = $request->input('employee_id') ? (int) $request->input('employee_id') : null;
+        $analytics = $reportService->agencyAnalytics($company, $startDate, $endDate, $selectedEmployeeId);
+
         return view('workspace.dashboard', compact(
             'company',
             'stages',
@@ -338,7 +344,10 @@ class PortalViewController extends Controller
             'totalIncome',
             'totalExpense',
             'isSuperAdmin',
-            'allAgencies'
+            'allAgencies',
+            'startDate',
+            'endDate',
+            'analytics'
         ));
     }
 

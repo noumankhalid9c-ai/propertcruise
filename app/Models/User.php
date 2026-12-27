@@ -33,15 +33,23 @@ class User extends Authenticatable
         'designation',
         'department',
         'branch',
+        'team',
         'manager_id',
         'joining_date',
+        'employment_type',
+        'base_salary',
+        'shift_id',
         'is_active',
         'status',
         'avatar_url',
         'bio',
         'two_factor_enabled',
         'two_factor_secret',
+        'invitation_token',
+        'invited_at',
+        'password_set_at',
         'last_login_at',
+        'last_activity_at',
     ];
 
     protected $hidden = [
@@ -55,7 +63,11 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'phone_verified_at' => 'datetime',
         'last_login_at' => 'datetime',
+        'last_activity_at' => 'datetime',
+        'invited_at' => 'datetime',
+        'password_set_at' => 'datetime',
         'joining_date' => 'date',
+        'base_salary' => 'decimal:2',
         'is_active' => 'boolean',
         'two_factor_enabled' => 'boolean',
         'password' => 'hashed',
@@ -89,6 +101,26 @@ class User extends Authenticatable
     public function directReports(): HasMany
     {
         return $this->hasMany(User::class, 'manager_id');
+    }
+
+    public function shift(): BelongsTo
+    {
+        return $this->belongsTo(EmployeeShift::class, 'shift_id');
+    }
+
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    public function leaveRequests(): HasMany
+    {
+        return $this->hasMany(LeaveRequest::class);
+    }
+
+    public function activityLogs(): HasMany
+    {
+        return $this->hasMany(EmployeeActivityLog::class);
     }
 
     public function roles(): BelongsToMany

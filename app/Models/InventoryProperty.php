@@ -27,6 +27,7 @@ class InventoryProperty extends Model
     ];
 
     protected $fillable = [
+        'company_id',
         'source_sheet_id',
         'source_worksheet',
         'source_row_id',
@@ -187,6 +188,11 @@ class InventoryProperty extends Model
         return $nativeApp
             ? "whatsapp://send?phone={$phone}&text={$text}"
             : "https://wa.me/{$phone}?text={$text}";
+    }
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
     }
 
     public function requirementComments(): HasMany

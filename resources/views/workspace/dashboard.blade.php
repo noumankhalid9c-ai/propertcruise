@@ -69,12 +69,28 @@
                 </div>
 
                 <ul class="nav flex-column mb-auto">
-                    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab-kanban"><i class="fa-solid fa-table-columns me-2"></i> Sales Pipeline</a></li>
-                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-properties"><i class="fa-solid fa-house me-2"></i> Inventory</a></li>
-                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-deals"><i class="fa-solid fa-handshake me-2"></i> Transactions</a></li>
-                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-staff"><i class="fa-solid fa-users me-2"></i> Staff & Team</a></li>
-                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-finance"><i class="fa-solid fa-chart-line me-2"></i> Accounting & P&L</a></li>
-                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-ai"><i class="fa-solid fa-wand-magic-sparkles me-2 text-warning"></i> AI Copywriter</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/workspace"><i class="fa-solid fa-gauge-high me-2"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/leads"><i class="fa-solid fa-filter-circle-dollar me-2"></i> Global Leads</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/leads/distribution"><i class="fa-solid fa-diagram-project me-2"></i> Distribution</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/leads/history"><i class="fa-solid fa-timeline me-2"></i> Lead History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/inventory"><i class="fa-solid fa-boxes-stacked me-2"></i> Inventory Bank</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/requirements"><i class="fa-solid fa-clipboard-list me-2"></i> Requirements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/parser"><i class="fa-solid fa-microchip me-2"></i> Parser</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/attendance/my"><i class="fa-solid fa-fingerprint me-2"></i> My Attendance</a></li>
+                    @if(auth()->user()->isCompanyAdmin() || auth()->user()->isSuperAdmin() || auth()->user()->hasPermission('employees.attendance.view') || auth()->user()->hasPermission('employees.attendance.manage'))
+                        <li class="nav-item"><a class="nav-link" href="/workspace/attendance/today"><i class="fa-solid fa-tower-broadcast me-2"></i> Today's Attendance</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/workspace/attendance/reports"><i class="fa-solid fa-chart-line me-2"></i> Employee Reports</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/workspace/attendance/shifts"><i class="fa-solid fa-calendar-days me-2"></i> Shifts &amp; Calendar</a></li>
+                    @endif
+                    <li class="nav-item"><a class="nav-link" href="/workspace/attendance/leaves"><i class="fa-solid fa-plane-departure me-2"></i> Leaves</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/attendance/corrections"><i class="fa-solid fa-clock-rotate-left me-2"></i> Corrections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/users"><i class="fa-solid fa-users me-2"></i> Employees</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/roles"><i class="fa-solid fa-shield-halved me-2"></i> Roles &amp; Permissions</a></li>
+                    <li class="nav-item mt-2 pt-2 border-top border-secondary"><a class="nav-link small" data-bs-toggle="tab" href="#tab-kanban"><i class="fa-solid fa-table-columns me-2"></i> Sales Pipeline</a></li>
+                    <li class="nav-item"><a class="nav-link small" data-bs-toggle="tab" href="#tab-properties"><i class="fa-solid fa-house me-2"></i> Properties</a></li>
+                    <li class="nav-item"><a class="nav-link small" data-bs-toggle="tab" href="#tab-deals"><i class="fa-solid fa-handshake me-2"></i> Transactions</a></li>
+                    <li class="nav-item"><a class="nav-link small" data-bs-toggle="tab" href="#tab-finance"><i class="fa-solid fa-chart-line me-2"></i> Accounting &amp; P&amp;L</a></li>
+                    <li class="nav-item"><a class="nav-link small" data-bs-toggle="tab" href="#tab-ai"><i class="fa-solid fa-wand-magic-sparkles me-2 text-warning"></i> AI Copywriter</a></li>
                 </ul>
 
                 <hr class="text-white-50">
@@ -137,6 +153,109 @@
                             <div class="d-flex justify-content-between align-items-end mt-2">
                                 <div class="fs-3 fw-bold text-success">PKR {{ number_format($deals->sum('deal_value')) }}</div>
                                 <span class="badge bg-success-subtle text-success">{{ $deals->count() }} Closed Won</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AGENCY WORK ANALYTICS & GRAPHS (DATE-WISE) -->
+                <div class="kpi-card shadow-sm mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-chart-line text-primary me-2"></i>Agency Daily Activity, Leads &amp; Requirements Report</h5>
+                            <div class="small text-muted">Filter date-wise to see attendance, who is working on which leads, and who filled requirements</div>
+                        </div>
+                        <form method="GET" action="/workspace" class="d-flex flex-wrap gap-2 align-items-center">
+                            <input type="date" name="start_date" value="{{ $startDate }}" class="form-control form-control-sm" style="width:auto;">
+                            <input type="date" name="end_date" value="{{ $endDate }}" class="form-control form-control-sm" style="width:auto;">
+                            <select name="employee_id" class="form-select form-select-sm" style="width:auto;">
+                                <option value="">All Employees</option>
+                                @foreach($staff as $emp)
+                                    <option value="{{ $emp->id }}" {{ (string) request('employee_id') === (string) $emp->id ? 'selected' : '' }}>{{ $emp->name }}</option>
+                                @endforeach
+                            </select>
+                            <button class="btn btn-primary btn-sm fw-bold px-3">Filter</button>
+                            <a href="/workspace/attendance/reports" class="btn btn-outline-secondary btn-sm">Full Reports</a>
+                        </form>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-lg-7">
+                            <div class="border rounded-3 p-3 bg-light h-100">
+                                <div class="small fw-bold text-dark mb-2">Date-Wise Daily Activity ({{ $startDate }} to {{ $endDate }})</div>
+                                <canvas id="wsDailyChart" height="125"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="border rounded-3 p-3 bg-light h-100">
+                                <div class="small fw-bold text-dark mb-2">Employee Workload Breakdown</div>
+                                <canvas id="wsEmployeeChart" height="170"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-4">
+                            <div class="border rounded-3 p-3 h-100">
+                                <div class="small fw-bold text-dark mb-2"><i class="fa-solid fa-calendar-day text-primary me-1"></i> Date-Wise Results</div>
+                                <div class="table-responsive" style="max-height:220px;">
+                                    <table class="table table-sm mb-0 text-center small">
+                                        <thead class="table-light"><tr><th>Date</th><th>Staff</th><th>Leads</th><th>Reqs</th><th>Tasks</th></tr></thead>
+                                        <tbody>
+                                            @foreach(array_reverse($analytics['daily_series']) as $d)
+                                                <tr>
+                                                    <td class="text-nowrap">{{ $d['label'] }}</td>
+                                                    <td class="text-success fw-bold">{{ $d['present_count'] }}</td>
+                                                    <td class="text-primary fw-bold">{{ $d['leads_worked'] }}</td>
+                                                    <td class="text-warning fw-bold">{{ $d['requirements_filled'] }}</td>
+                                                    <td>{{ $d['tasks_completed'] }}</td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="border rounded-3 p-3 h-100">
+                                <div class="small fw-bold text-dark mb-2"><i class="fa-solid fa-filter-circle-dollar text-warning me-1"></i> Working On Which Leads</div>
+                                <div class="table-responsive" style="max-height:220px;">
+                                    <table class="table table-sm mb-0 small">
+                                        <thead class="table-light"><tr><th>Lead</th><th>Working User</th><th>Date</th></tr></thead>
+                                        <tbody>
+                                            @forelse($analytics['lead_assignments'] as $l)
+                                                <tr>
+                                                    <td><strong>{{ $l->lead_code }}</strong><div class="text-muted">{{ $l->customer_name }}</div></td>
+                                                    <td class="fw-semibold">{{ $l->assignedAgent?->name ?? 'Unassigned' }}</td>
+                                                    <td class="text-muted text-nowrap">{{ $l->created_at?->format('d M') }}</td>
+                                                </tr>
+                                            @empty
+                                                <tr><td colspan="3" class="text-center text-muted py-3">No leads in range.</td></tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="border rounded-3 p-3 h-100">
+                                <div class="small fw-bold text-dark mb-2"><i class="fa-solid fa-clipboard-list text-info me-1"></i> Who Filled Requirements</div>
+                                <div class="table-responsive" style="max-height:220px;">
+                                    <table class="table table-sm mb-0 small">
+                                        <thead class="table-light"><tr><th>Property</th><th>Requirement</th><th>By</th></tr></thead>
+                                        <tbody>
+                                            @forelse($analytics['requirement_work'] as $rq)
+                                                <tr>
+                                                    <td class="fw-semibold">{{ $rq->phase ?: '-' }} {{ $rq->plot_no ?: '' }}</td>
+                                                    <td>{{ \Illuminate\Support\Str::limit($rq->requirements, 36) }}</td>
+                                                    <td class="text-primary fw-semibold">{{ $rq->requirementUpdatedBy?->name ?? 'Team' }}</td>
+                                                </tr>
+                                            @empty
+                                                <tr><td colspan="3" class="text-center text-muted py-3">No requirements in range.</td></tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -409,6 +528,47 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script>
+        (function () {
+            const dailySeries = @json($analytics['daily_series'] ?? []);
+            const empSeries = @json($analytics['employee_series'] ?? []);
+
+            const dailyEl = document.getElementById('wsDailyChart');
+            if (dailyEl) {
+                new Chart(dailyEl, {
+                    type: 'line',
+                    data: {
+                        labels: dailySeries.map(d => d.label),
+                        datasets: [
+                            { label: 'Present Staff', data: dailySeries.map(d => d.present_count), borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', tension: 0.3, fill: true },
+                            { label: 'Leads Worked', data: dailySeries.map(d => d.leads_worked), borderColor: '#0284c7', backgroundColor: 'rgba(2,132,199,0.12)', tension: 0.3, fill: true },
+                            { label: 'Requirements Filled', data: dailySeries.map(d => d.requirements_filled), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.12)', tension: 0.3, fill: true },
+                            { label: 'Tasks Done', data: dailySeries.map(d => d.tasks_completed), borderColor: '#8b5cf6', tension: 0.3 }
+                        ]
+                    },
+                    options: { responsive: true, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+                });
+            }
+
+            const empEl = document.getElementById('wsEmployeeChart');
+            if (empEl) {
+                new Chart(empEl, {
+                    type: 'bar',
+                    data: {
+                        labels: empSeries.map(e => e.name),
+                        datasets: [
+                            { label: 'Leads', data: empSeries.map(e => e.leads_handled), backgroundColor: '#0284c7' },
+                            { label: 'Requirements', data: empSeries.map(e => e.requirements_filled), backgroundColor: '#f59e0b' },
+                            { label: 'Comments', data: empSeries.map(e => e.requirement_comments), backgroundColor: '#06b6d4' },
+                            { label: 'Tasks', data: empSeries.map(e => e.tasks_completed), backgroundColor: '#10b981' }
+                        ]
+                    },
+                    options: { responsive: true, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
 
