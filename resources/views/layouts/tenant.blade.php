@@ -3,24 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Agency Workspace') — Property Cruise</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --pc-navy: #0f172a;
+            --pc-navy: #0b1120;
+            --pc-navy-dark: #070b14;
+            --pc-surface: #131d31;
+            --pc-card: #182235;
+            --pc-border: #25334d;
             --pc-royal-blue: #0284c7;
-            --pc-light-grey: #f8fafc;
+            --pc-gold: #f59e0b;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f1f5f9;
-            color: #1e293b;
+            background-color: var(--pc-navy);
+            color: #f8fafc;
             min-height: 100vh;
         }
         .tenant-sidebar {
-            background: #0f172a;
+            background: linear-gradient(180deg, #070b14 0%, #0b1222 100%);
+            border-right: 1px solid var(--pc-border);
             min-height: 100vh;
             color: #94a3b8;
             padding: 24px 16px;
@@ -28,22 +34,62 @@
         .tenant-sidebar .nav-link {
             color: #94a3b8;
             font-weight: 600;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 4px;
-            padding: 10px 16px;
+            padding: 10px 14px;
             transition: all 0.2s;
         }
-        .tenant-sidebar .nav-link:hover, .tenant-sidebar .nav-link.active {
-            background: rgba(255, 255, 255, 0.1);
+        .tenant-sidebar .nav-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #f8fafc;
+        }
+        .tenant-sidebar .nav-link.active {
+            background: linear-gradient(90deg, rgba(2, 132, 199, 0.22), rgba(2, 132, 199, 0.06));
             color: #ffffff;
+            border-left: 3px solid #38bdf8;
         }
         .card-box {
-            background: #ffffff;
+            background: var(--pc-card);
             border-radius: 16px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--pc-border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
             padding: 24px;
+            color: #f8fafc;
         }
+        .text-muted { color: #94a3b8 !important; }
+        .text-secondary { color: #cbd5e1 !important; }
+        .text-dark:not(.badge):not(.btn) { color: #f8fafc !important; }
+        .bg-light:not(.badge) {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+            border-color: var(--pc-border) !important;
+        }
+        .table {
+            --bs-table-color: #e2e8f0;
+            --bs-table-bg: transparent;
+            --bs-table-border-color: var(--pc-border);
+            --bs-table-hover-bg: rgba(245, 158, 11, 0.06);
+            --bs-table-hover-color: #ffffff;
+            color: #e2e8f0;
+        }
+        .table-light, .table thead.table-light th {
+            background-color: #0f172a !important;
+            color: #fbbf24 !important;
+            border-color: var(--pc-border) !important;
+        }
+        .form-control, .form-select {
+            background-color: #070b14 !important;
+            border-color: var(--pc-border) !important;
+            color: #f8fafc !important;
+        }
+        .form-control::placeholder { color: #94a3b8 !important; opacity: 1; }
+        .modal-content {
+            background-color: var(--pc-card) !important;
+            color: #f8fafc !important;
+            border: 1px solid var(--pc-border) !important;
+        }
+        .modal-header, .modal-footer { border-color: var(--pc-border) !important; }
+        .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
     </style>
     @stack('styles')
 </head>
@@ -95,7 +141,7 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('workspace/parser*') ? 'active' : '' }}" href="/workspace/parser">
-                            <i class="fa-solid fa-microchip me-2"></i> Parser
+                            <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Magic Tool
                         </a>
                     </li>
                     <li class="nav-item">

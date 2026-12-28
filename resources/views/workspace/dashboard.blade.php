@@ -8,14 +8,32 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f5f9; color: #1e293b; }
-        .sidebar { background: #0f172a; min-height: 100vh; color: #94a3b8; }
-        .sidebar .nav-link { color: #94a3b8; font-weight: 500; border-radius: 8px; margin-bottom: 4px; padding: 10px 16px; }
-        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(255,255,255,0.1); color: #fff; }
-        .kanban-col { background: #e2e8f0; border-radius: 12px; min-width: 280px; max-width: 280px; padding: 16px; display: flex; flex-direction: column; }
-        .kanban-card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 12px; cursor: grab; transition: all 0.2s; border-left: 4px solid #0284c7; }
-        .kanban-card:hover { transform: translateY(-2px); box-shadow: 0 8px 15px -3px rgba(0,0,0,0.1); }
-        .kpi-card { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 20px; }
+        :root {
+            --pc-navy: #0b1120;
+            --pc-navy-dark: #070b14;
+            --pc-surface: #131d31;
+            --pc-card: #182235;
+            --pc-border: #25334d;
+            --pc-gold: #f59e0b;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--pc-navy); color: #f8fafc; }
+        .sidebar { background: linear-gradient(180deg, #070b14 0%, #0b1222 100%); border-right: 1px solid var(--pc-border); min-height: 100vh; color: #94a3b8; }
+        .sidebar .nav-link { color: #94a3b8; font-weight: 600; border-radius: 10px; margin-bottom: 4px; padding: 10px 14px; }
+        .sidebar .nav-link:hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .sidebar .nav-link.active { background: linear-gradient(90deg, rgba(2,132,199,0.22), rgba(2,132,199,0.06)); color: #fff; border-left: 3px solid #38bdf8; }
+        .kanban-col { background: #0f172a; border: 1px solid var(--pc-border); border-radius: 12px; min-width: 280px; max-width: 280px; padding: 16px; display: flex; flex-direction: column; }
+        .kanban-card { background: var(--pc-card); color: #f8fafc; border-radius: 10px; padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); margin-bottom: 12px; cursor: grab; transition: all 0.2s; border-left: 4px solid #f59e0b; }
+        .kanban-card:hover { transform: translateY(-2px); box-shadow: 0 8px 15px -3px rgba(0,0,0,0.35); }
+        .kpi-card { background: var(--pc-card); color: #f8fafc; border-radius: 16px; border: 1px solid var(--pc-border); padding: 20px; }
+        .text-muted { color: #94a3b8 !important; }
+        .text-secondary { color: #cbd5e1 !important; }
+        .text-dark:not(.badge):not(.btn) { color: #f8fafc !important; }
+        .bg-light:not(.badge) { background-color: #0f172a !important; color: #e2e8f0 !important; border-color: var(--pc-border) !important; }
+        .bg-white:not(.badge) { background-color: var(--pc-card) !important; color: #f8fafc !important; }
+        .border { border-color: var(--pc-border) !important; }
+        .table { --bs-table-color: #e2e8f0; --bs-table-bg: transparent; --bs-table-border-color: var(--pc-border); color: #e2e8f0; }
+        .table-light, .table thead.table-light th { background-color: #0f172a !important; color: #fbbf24 !important; border-color: var(--pc-border) !important; }
+        .form-control, .form-select { background-color: #070b14 !important; border-color: var(--pc-border) !important; color: #f8fafc !important; }
     </style>
 </head>
 <body>
@@ -75,7 +93,7 @@
                     <li class="nav-item"><a class="nav-link" href="/workspace/leads/history"><i class="fa-solid fa-timeline me-2"></i> Lead History</a></li>
                     <li class="nav-item"><a class="nav-link" href="/workspace/inventory"><i class="fa-solid fa-boxes-stacked me-2"></i> Inventory Bank</a></li>
                     <li class="nav-item"><a class="nav-link" href="/workspace/requirements"><i class="fa-solid fa-clipboard-list me-2"></i> Requirements</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/workspace/parser"><i class="fa-solid fa-microchip me-2"></i> Parser</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/workspace/parser"><i class="fa-solid fa-wand-magic-sparkles me-2"></i> Magic Tool</a></li>
                     <li class="nav-item"><a class="nav-link" href="/workspace/attendance/my"><i class="fa-solid fa-fingerprint me-2"></i> My Attendance</a></li>
                     @if(auth()->user()->isCompanyAdmin() || auth()->user()->isSuperAdmin() || auth()->user()->hasPermission('employees.attendance.view') || auth()->user()->hasPermission('employees.attendance.manage'))
                         <li class="nav-item"><a class="nav-link" href="/workspace/attendance/today"><i class="fa-solid fa-tower-broadcast me-2"></i> Today's Attendance</a></li>
@@ -531,6 +549,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <script>
         (function () {
+            Chart.defaults.color = '#cbd5e1';
+            Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
             const dailySeries = @json($analytics['daily_series'] ?? []);
             const empSeries = @json($analytics['employee_series'] ?? []);
 

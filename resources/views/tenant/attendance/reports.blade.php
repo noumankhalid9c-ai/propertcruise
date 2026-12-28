@@ -218,6 +218,8 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script>
+    Chart.defaults.color = '#cbd5e1';
+    Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
     const dailySeries = @json($analytics['daily_series']);
     const empSeries = @json($analytics['employee_series']);
 
