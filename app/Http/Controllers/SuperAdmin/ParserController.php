@@ -118,7 +118,7 @@ class ParserController extends Controller
     public function updateRecord(UpdateParserRecordRequest $request, int $id): JsonResponse
     {
         $rec = ParserRecord::findOrFail($id);
-        $before = $rec->only(['phase_label', 'block_code', 'plot_number', 'demand_lac', 'size', 'corner_road', 'remarks', 'dealer_name', 'estate_name', 'contact_number']);
+        $before = $rec->only(['phase_label', 'block_code', 'plot_number', 'demand_lac', 'size', 'property_type', 'corner_road', 'remarks', 'dealer_name', 'estate_name', 'contact_number']);
         $validated = $request->validated();
 
         $corrections = $rec->user_corrections ?? [];

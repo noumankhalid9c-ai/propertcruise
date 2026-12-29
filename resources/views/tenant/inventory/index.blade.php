@@ -58,6 +58,7 @@
                     <th>Plot No.</th>
                     <th>Demand (Lacs)</th>
                     <th>Size</th>
+                    <th>Property Type</th>
                     <th>Corner / Road</th>
                     <th>Dealer / Number</th>
                     <th>Requirements</th>
@@ -80,6 +81,21 @@
                         <td class="fw-bold text-primary">{{ $item->plot_no ?: '-' }}</td>
                         <td>{{ $item->demand !== null ? number_format((float)$item->demand, 0) : '-' }}</td>
                         <td>{{ $item->size ?: '-' }}</td>
+                        <td>
+                            @php
+                                $agPtOptions = ['Residential Plot', 'Commercial Plot', 'House', 'Apartment', 'Shop', 'Plaza', 'Office', 'File / Affidavit', 'Plot', 'Other'];
+                                $agCurPt = trim((string) ($item->property_type ?? ''));
+                            @endphp
+                            <select class="form-select form-select-sm" style="min-width:135px;" onchange="saveAgencyPropertyType({{ $item->id }}, this.value)">
+                                <option value="">- Select -</option>
+                                @if($agCurPt !== '' && !in_array($agCurPt, $agPtOptions, true))
+                                    <option value="{{ $agCurPt }}" selected>{{ $agCurPt }}</option>
+                                @endif
+                                @foreach($agPtOptions as $pt)
+                                    <option value="{{ $pt }}" {{ $agCurPt === $pt ? 'selected' : '' }}>{{ $pt }}</option>
+                                @endforeach
+                            </select>
+                        </td>
                         <td>{{ $item->corner_road ?: '-' }}</td>
                         <td class="small">
                             <div class="fw-semibold">{{ $item->dealer_name ?: '-' }}</div>
@@ -103,7 +119,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="13" class="text-center text-muted py-4">No inventory records yet in {{ $tenant->name }}. Add one or use the Magic Tool!</td></tr>
+                    <tr><td colspan="14" class="text-center text-muted py-4">No inventory records yet in {{ $tenant->name }}. Add one or use the Magic Tool!</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -142,6 +158,13 @@
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
             body: JSON.stringify({ requirements: val })
+        });
+    }
+    function saveAgencyPropertyType(id, val) {
+        fetch(`/workspace/inventory/${id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+            body: JSON.stringify({ property_type: val || null })
         });
     }
     function toggleAgencyStar(id, btn) {

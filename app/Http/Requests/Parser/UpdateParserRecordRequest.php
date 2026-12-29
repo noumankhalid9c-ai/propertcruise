@@ -19,6 +19,7 @@ class UpdateParserRecordRequest extends FormRequest
             'plot_number' => 'nullable|string|max:120',
             'demand_lac' => 'nullable|numeric|min:0',
             'size' => 'nullable|string|max:80',
+            'property_type' => 'nullable|string|max:80',
             'corner_road' => 'nullable|string|max:160',
             'remarks' => 'nullable|string|max:1000',
             'dealer_name' => 'nullable|string|max:160',

@@ -639,7 +639,23 @@
                                 @endif
                             </td>
                             <td>{{ $teamDisplay !== '' ? $teamDisplay : '-' }}</td>
-                            <td>{{ $item->property_type ?: '-' }}</td>
+                            <td onclick="event.stopPropagation()">
+                                @php
+                                    $ptOptions = ['Residential Plot', 'Commercial Plot', 'House', 'Apartment', 'Shop', 'Plaza', 'Office', 'File / Affidavit', 'Plot', 'Other'];
+                                    $curPt = trim((string) ($item->property_type ?? ''));
+                                @endphp
+                                <select class="form-select form-select-sm inv-select"
+                                        style="min-width: 140px; font-size: 0.78rem; padding: 4px 8px;"
+                                        onchange="savePropertyTypeInline({{ $item->id }}, this)">
+                                    <option value="">- Select Type -</option>
+                                    @if($curPt !== '' && !in_array($curPt, $ptOptions, true))
+                                        <option value="{{ $curPt }}" selected>{{ $curPt }}</option>
+                                    @endif
+                                    @foreach($ptOptions as $pt)
+                                        <option value="{{ $pt }}" {{ $curPt === $pt ? 'selected' : '' }}>{{ $pt }}</option>
+                                    @endforeach
+                                </select>
+                            </td>
                             <td onclick="event.stopPropagation()">
                                 <input type="text"
                                        class="form-control form-control-sm inv-input inv-req-input"
@@ -1064,13 +1080,27 @@
             ['remarks', 'Remarks', item.remarks ?? ''],
         ];
 
+        const propertyTypeOptions = ['Residential Plot', 'Commercial Plot', 'House', 'Apartment', 'Shop', 'Plaza', 'Office', 'File / Affidavit', 'Plot', 'Other'];
         let html = '<div class="row g-2">';
         for (const [key, label, val] of editFields) {
-            html += `
-                <div class="${(key === 'remarks' || key === 'requirements') ? 'col-12' : 'col-md-6'}">
-                    <label class="form-label text-secondary mb-1" style="font-size:0.72rem; text-transform:uppercase;">${escapeHtml(label)}</label>
-                    <input type="${key === 'demand' ? 'number' : 'text'}" step="any" class="form-control form-control-sm inv-input detail-edit-input" data-key="${key}" value="${escapeHtml(val ?? '')}">
-                </div>`;
+            if (key === 'property_type') {
+                const cur = String(val ?? '');
+                const opts = cur && !propertyTypeOptions.includes(cur) ? [cur, ...propertyTypeOptions] : propertyTypeOptions;
+                html += `
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary mb-1" style="font-size:0.72rem; text-transform:uppercase;">${escapeHtml(label)}</label>
+                        <select class="form-select form-select-sm inv-select detail-edit-input" data-key="property_type">
+                            <option value="">- Select Type -</option>
+                            ${opts.map(opt => `<option value="${escapeHtml(opt)}" ${cur === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`).join('')}
+                        </select>
+                    </div>`;
+            } else {
+                html += `
+                    <div class="${(key === 'remarks' || key === 'requirements') ? 'col-12' : 'col-md-6'}">
+                        <label class="form-label text-secondary mb-1" style="font-size:0.72rem; text-transform:uppercase;">${escapeHtml(label)}</label>
+                        <input type="${key === 'demand' ? 'number' : 'text'}" step="any" class="form-control form-control-sm inv-input detail-edit-input" data-key="${key}" value="${escapeHtml(val ?? '')}">
+                    </div>`;
+            }
         }
         html += '</div>';
         document.getElementById('detailModalBody').innerHTML = html;
@@ -1145,6 +1175,33 @@
         } catch (e) {
             inputEl.style.borderColor = '#ef4444';
             alert('Could not save requirement.');
+        }
+    }
+
+    async function savePropertyTypeInline(id, selectEl) {
+        const val = selectEl.value;
+        selectEl.style.borderColor = '#f59e0b';
+        try {
+            const res = await fetch(`{{ url('/admin/inventory') }}/${id}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({ property_type: val || null })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                selectEl.style.borderColor = '#ef4444';
+                alert(data.message || 'Failed to save property type.');
+                return;
+            }
+            selectEl.style.borderColor = '#22c55e';
+            setTimeout(() => { selectEl.style.borderColor = ''; }, 1400);
+        } catch (e) {
+            selectEl.style.borderColor = '#ef4444';
+            alert('Could not save property type.');
         }
     }
 

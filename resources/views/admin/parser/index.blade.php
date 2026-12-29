@@ -104,6 +104,7 @@
                         <th>Plot No.</th>
                         <th>Demand (LAC)</th>
                         <th>Size</th>
+                        <th>Property Type</th>
                         <th>Corner / Road</th>
                         <th>Dealer Name</th>
                         <th>Estate Name</th>
@@ -135,6 +136,9 @@
                             </td>
                             <td>
                                 <input type="text" class="form-control form-control-sm bg-black text-light border-secondary p-edit" data-field="size" value="{{ $r->size }}" style="width:105px;">
+                            </td>
+                            <td>
+                                <input type="text" class="form-control form-control-sm bg-black text-light border-secondary p-edit" data-field="property_type" value="{{ $r->property_type }}" placeholder="Residential / Commercial" style="min-width:130px;">
                             </td>
                             <td>
                                 <input type="text" class="form-control form-control-sm bg-black text-light border-secondary p-edit" data-field="corner_road" value="{{ $r->corner_road }}" style="min-width:130px;">
@@ -179,7 +183,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="15" class="text-center text-secondary py-4">No parsed records match your criteria. Paste messages above with standalone <code>---</code> separators to begin.</td></tr>
+                        <tr><td colspan="16" class="text-center text-secondary py-4">No parsed records match your criteria. Paste messages above with standalone <code>---</code> separators to begin.</td></tr>
                     @endforelse
                 </tbody>
             </table>
