@@ -1,13 +1,13 @@
 @extends('layouts.admin')
 
-@section('title', 'Magic Tool — DHA Dealer Message Extraction')
-@section('page_title', 'Magic Tool')
+@section('title', 'Parser — DHA Dealer Message Extraction')
+@section('page_title', 'Parser')
 
 @section('content')
 <div class="container-fluid px-0">
     <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2 mb-4">
         <div>
-            <h4 class="fw-bold text-white mb-1">Property Cruise — Magic Tool</h4>
+            <h4 class="fw-bold text-white mb-1">Property Cruise — DHA WhatsApp Message Parser</h4>
             <p class="text-secondary small mb-0">
                 Registry-driven DHA Lahore extraction engine. Split dealer messages using standalone <code>---</code>, review extracted columns, then approve into Inventory Bank.
             </p>

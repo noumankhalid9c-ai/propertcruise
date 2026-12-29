@@ -151,14 +151,10 @@ Route::middleware(['auth', 'account.active', 'attendance.required'])->prefix('wo
         Route::post('/{id}/comments', [WorkspaceInventoryController::class, 'storeRequirementComment'])->whereNumber('id')->name('workspace.requirements.comments.store');
     });
 
-    // Agency Magic Tool / Parser (Tenant-Isolated)
+    // Agency Parser (Tenant-Isolated)
     Route::prefix('parser')->group(function () {
         Route::get('/', [WorkspaceParserController::class, 'index'])->name('workspace.parser.index');
         Route::post('/parse', [WorkspaceParserController::class, 'parse'])->name('workspace.parser.parse');
-        Route::patch('/records/{id}', [WorkspaceParserController::class, 'updateRecord'])->whereNumber('id')->name('workspace.parser.update_record');
-        Route::post('/records/approve-save', [WorkspaceParserController::class, 'approveAndSave'])->name('workspace.parser.approve_save');
-        Route::post('/records/reject', [WorkspaceParserController::class, 'rejectRecords'])->name('workspace.parser.reject');
-        Route::get('/export', [WorkspaceParserController::class, 'exportCsv'])->name('workspace.parser.export');
     });
 
     // Attendance, Breaks, Live Dashboard & Reports

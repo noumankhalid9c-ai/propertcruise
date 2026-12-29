@@ -92,7 +92,7 @@
                     <label class="form-label small fw-bold text-muted">Email Address</label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0"><i class="fa-regular fa-envelope text-muted"></i></span>
-                        <input type="email" name="email" id="emailInput" class="form-control border-start-0" placeholder="Enter your email" value="{{ old('email') }}" required autofocus>
+                        <input type="email" name="email" id="emailInput" class="form-control border-start-0" placeholder="name@propertcruise.com" value="{{ old('email', 'admin@propertcruise.com') }}" required autofocus>
                     </div>
                 </div>
 
@@ -103,7 +103,7 @@
                     </div>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-lock text-muted"></i></span>
-                        <input type="password" name="password" id="passwordInput" class="form-control border-start-0" placeholder="Enter password" required>
+                        <input type="password" name="password" id="passwordInput" class="form-control border-start-0" placeholder="Enter password" value="Admin@12345" required>
                     </div>
                 </div>
 
@@ -117,6 +117,29 @@
                 <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-3 fs-6 shadow-sm mb-4">
                     <i class="fa-solid fa-right-to-bracket me-2"></i> Sign In to Workspace
                 </button>
+
+                <!-- DEMO CREDENTIAL QUICK FILL -->
+                <div class="border-top pt-3 mb-3">
+                    <span class="text-muted fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px; text-transform: uppercase;">
+                        Quick Auto-Fill Demo Credentials:
+                    </span>
+                    <div class="d-flex flex-column gap-2 mt-2">
+                        <div class="demo-chip d-flex justify-content-between align-items-center" onclick="fillCreds('admin@propertcruise.com', 'Admin@12345')">
+                            <div>
+                                <span class="badge bg-danger px-2 py-1 small me-1">Super Admin</span>
+                                <span class="small fw-semibold text-dark">admin@propertcruise.com</span>
+                            </div>
+                            <span class="text-primary small fw-bold">Use <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <div class="demo-chip d-flex justify-content-between align-items-center" onclick="fillCreds('tariq@apexproperties.pk', 'Apex@12345')">
+                            <div>
+                                <span class="badge bg-primary px-2 py-1 small me-1">Agency Owner</span>
+                                <span class="small fw-semibold text-dark">tariq@apexproperties.pk</span>
+                            </div>
+                            <span class="text-primary small fw-bold">Use <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="text-center pt-2 border-top">
                     <span class="small text-muted">Don't have an agency portal yet?</span><br>

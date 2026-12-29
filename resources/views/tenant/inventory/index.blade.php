@@ -103,7 +103,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="13" class="text-center text-muted py-4">No inventory records yet in {{ $tenant->name }}. Add one or use the Magic Tool!</td></tr>
+                    <tr><td colspan="13" class="text-center text-muted py-4">No inventory records yet in {{ $tenant->name }}. Add one or use the Parser!</td></tr>
                 @endforelse
             </tbody>
         </table>
