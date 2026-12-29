@@ -8,9 +8,9 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
             <h4 class="fw-bold text-white mb-0">DHA Lahore Master Location Registry</h4>
-            <small class="text-secondary">Database-driven Phases, Subprojects, Commercial Areas, Blocks, and Aliases used by the Parser.</small>
+            <small class="text-secondary">Database-driven Phases, Subprojects, Commercial Areas, Blocks, and Aliases used by the Magic Tool.</small>
         </div>
-        <a href="{{ route('admin.parser.index') }}" class="btn btn-sm btn-warning fw-bold">Back to Parser</a>
+        <a href="{{ route('admin.parser.index') }}" class="btn btn-sm btn-warning fw-bold">Back to Magic Tool</a>
     </div>
 
     <div class="card bg-dark border-secondary p-3 mb-4">

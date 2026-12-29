@@ -344,7 +344,7 @@
                         <i class="fa-solid fa-user-clock"></i> Global Attendance
                     </a>
                     <a class="nav-link {{ request()->is('admin/parser') ? 'active' : '' }}" href="/admin/parser">
-                        <i class="fa-solid fa-microchip"></i> Parser
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Magic Tool
                     </a>
                     <a class="nav-link {{ request()->is('admin/parser/locations*') ? 'active' : '' }}" href="/admin/parser/locations">
                         <i class="fa-solid fa-map-location-dot"></i> DHA Locations
