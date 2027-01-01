@@ -96,11 +96,6 @@ class DhaMessageParserService
             $batch->update(['total_records' => $totalRecords]);
         });
 
-        if (! empty($createdRecordIds)) {
-            $this->commitApprovedToInventory($createdRecordIds, $userId, $companyId);
-            $batch->update(['status' => 'approved']);
-        }
-
         return $batch->fresh(['messages', 'records']);
     }
 

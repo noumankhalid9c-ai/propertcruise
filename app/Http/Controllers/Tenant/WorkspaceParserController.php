@@ -140,7 +140,7 @@ class WorkspaceParserController extends Controller
         );
 
         return redirect()->route('workspace.parser.index', ['batch_id' => $batch->id])
-            ->with('success', "Batch {$batch->batch_code}: segmented {$batch->total_messages} message(s), extracted {$batch->total_records} record(s), and sent them to {$tenant->name}'s Inventory Bank.");
+            ->with('success', "Batch {$batch->batch_code}: segmented {$batch->total_messages} message(s) and extracted {$batch->total_records} record(s) for review. Edit if needed, then click Approve & Save to send to {$tenant->name}'s Inventory Bank.");
     }
 
     public function updateRecord(UpdateParserRecordRequest $request, int $id): JsonResponse
