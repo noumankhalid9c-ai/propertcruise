@@ -507,6 +507,9 @@
             <button type="button" class="btn btn-dark-outline btn-sm" onclick="exportSelectedCsv()">
                 <i class="fa-solid fa-download me-1 text-info"></i> Export Selected
             </button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="bulkDeleteSelected()">
+                <i class="fa-solid fa-trash me-1"></i> Bulk Delete
+            </button>
             <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearSelection()">
                 <i class="fa-solid fa-xmark me-1"></i> Clear Selection
             </button>
@@ -549,6 +552,7 @@
                         <th>Requirements</th>
                         <th>Remarks</th>
                         <th><a href="{{ $sortUrl('is_global_lead') }}">Global Lead {!! $sortIcon('is_global_lead') !!}</a></th>
+                        <th>MSG</th>
                         <th>Edit</th>
                     </tr>
                 </thead>
@@ -682,18 +686,38 @@
                                     </button>
                                 @endif
                             </td>
+                            <td class="text-center" onclick="event.stopPropagation()">
+                                @if(!empty($item->original_message))
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-light py-1 px-2"
+                                            title="View original message"
+                                            onclick='openOriginalMessageModal(@json($item->original_message))'>
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                @else
+                                    <span class="text-secondary">-</span>
+                                @endif
+                            </td>
                             <td onclick="event.stopPropagation()">
-                                <button type="button"
-                                        class="btn btn-sm btn-dark-outline py-1 px-2"
-                                        style="font-size:0.74rem;"
-                                        onclick='openPropertyDetailModal(event, @json($rowPayload), true)'>
-                                    <i class="fa-solid fa-pen-to-square text-warning"></i> Edit
-                                </button>
+                                <div class="d-flex align-items-center gap-1">
+                                    <button type="button"
+                                            class="btn btn-sm btn-dark-outline py-1 px-2"
+                                            style="font-size:0.74rem;"
+                                            onclick='openPropertyDetailModal(event, @json($rowPayload), true)'>
+                                        <i class="fa-solid fa-pen-to-square text-warning"></i> Edit
+                                    </button>
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger py-1 px-2"
+                                            style="font-size:0.74rem;"
+                                            onclick="deleteInventoryEntry({{ $item->id }})">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="25" class="text-center py-5 text-secondary">
+                            <td colspan="26" class="text-center py-5 text-secondary">
                                 <i class="fa-solid fa-inbox fa-2x mb-2 d-block text-warning opacity-50"></i>
                                 No inventory records matched your search or filter criteria.
                             </td>
@@ -1424,6 +1448,82 @@
         } catch (e) {
             alert('Bulk status update failed.');
             btn.disabled = false;
+        }
+    }
+
+    function openOriginalMessageModal(msg) {
+        let modalEl = document.getElementById('invOriginalMessageModal');
+        if (!modalEl) {
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = `
+                <div class="modal fade inv-modal" id="invOriginalMessageModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content bg-dark text-light border-secondary">
+                            <div class="modal-header border-secondary">
+                                <h6 class="modal-title text-warning fw-bold"><i class="fa-brands fa-whatsapp text-success me-2"></i>Original Message</h6>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <pre id="invOriginalMessageBody" class="mb-0 text-light small" style="white-space:pre-wrap;font-family:inherit;"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.appendChild(wrapper.firstElementChild);
+            modalEl = document.getElementById('invOriginalMessageModal');
+        }
+        document.getElementById('invOriginalMessageBody').textContent = msg || '';
+        new bootstrap.Modal(modalEl).show();
+    }
+
+    async function deleteInventoryEntry(id) {
+        if (!confirm('Are you sure you want to delete this inventory entry?')) {
+            return;
+        }
+        try {
+            const res = await fetch(`{{ url('/admin/inventory') }}/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json',
+                },
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                alert(data.message || 'Delete failed.');
+                return;
+            }
+            window.location.reload();
+        } catch (err) {
+            alert('Delete request failed.');
+        }
+    }
+
+    async function bulkDeleteSelected() {
+        if (selectedIds.size === 0) return;
+        if (!confirm(`Are you sure you want to delete ${selectedIds.size} selected inventory entry(ies)?`)) {
+            return;
+        }
+        try {
+            const res = await fetch(`{{ route('admin.inventory.bulk_delete') }}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({
+                    ids: Array.from(selectedIds),
+                }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                alert(data.message || 'Bulk delete failed.');
+                return;
+            }
+            window.location.reload();
+        } catch (err) {
+            alert('Bulk delete request failed.');
         }
     }
 

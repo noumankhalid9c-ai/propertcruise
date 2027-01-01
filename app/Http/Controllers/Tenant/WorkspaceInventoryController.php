@@ -492,4 +492,49 @@ class WorkspaceInventoryController extends Controller
 
         return $this->requirementHistory($property->id);
     }
+
+    public function destroy(Request $request, int $id): JsonResponse|RedirectResponse
+    {
+        $tenant = $this->resolveTenant();
+        $property = InventoryProperty::where('company_id', $tenant->id)->findOrFail($id);
+        $property->delete();
+
+        $message = 'Property entry deleted from Inventory Bank.';
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'deleted_id' => $id,
+                'message' => $message,
+            ]);
+        }
+
+        return back()->with('success', $message);
+    }
+
+    public function bulkDelete(Request $request): JsonResponse|RedirectResponse
+    {
+        $tenant = $this->resolveTenant();
+        $validated = $request->validate([
+            'ids' => 'required|array|min:1|max:1000',
+            'ids.*' => 'integer',
+        ]);
+
+        $ids = array_values(array_unique($validated['ids']));
+        $deletedCount = InventoryProperty::where('company_id', $tenant->id)
+            ->whereIn('id', $ids)
+            ->delete();
+
+        $message = "Deleted {$deletedCount} property record(s) from Inventory Bank.";
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'deleted_count' => $deletedCount,
+                'message' => $message,
+            ]);
+        }
+
+        return back()->with('success', $message);
+    }
 }

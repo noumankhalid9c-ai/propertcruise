@@ -242,6 +242,47 @@ class InventoryBankController extends Controller
         return back()->with('success', $message);
     }
 
+    public function destroy(Request $request, int $id): JsonResponse|RedirectResponse
+    {
+        $property = InventoryProperty::findOrFail($id);
+        $property->delete();
+
+        $message = 'Property entry deleted from Inventory Bank.';
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'deleted_id' => $id,
+                'message' => $message,
+            ]);
+        }
+
+        return back()->with('success', $message);
+    }
+
+    public function bulkDelete(Request $request): JsonResponse|RedirectResponse
+    {
+        $validated = $request->validate([
+            'ids' => 'required|array|min:1|max:1000',
+            'ids.*' => 'integer|exists:inventory_properties,id',
+        ]);
+
+        $ids = array_values(array_unique($validated['ids']));
+        $deletedCount = InventoryProperty::whereIn('id', $ids)->delete();
+
+        $message = "Deleted {$deletedCount} property record(s) from Inventory Bank.";
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'deleted_count' => $deletedCount,
+                'message' => $message,
+            ]);
+        }
+
+        return back()->with('success', $message);
+    }
+
     public function update(Request $request, int $id): JsonResponse|RedirectResponse
     {
         $property = InventoryProperty::findOrFail($id);

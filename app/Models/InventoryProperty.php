@@ -48,6 +48,7 @@ class InventoryProperty extends Model
         'estate',
         'phone_number',
         'remarks',
+        'original_message',
         'requirements',
         'requirement_status',
         'requirement_updated_at',

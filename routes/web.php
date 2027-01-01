@@ -139,6 +139,8 @@ Route::middleware(['auth', 'account.active', 'attendance.required'])->prefix('wo
         Route::get('/', [WorkspaceInventoryController::class, 'index'])->name('workspace.inventory.index');
         Route::post('/manual', [WorkspaceInventoryController::class, 'storeManual'])->name('workspace.inventory.store_manual');
         Route::patch('/{id}', [WorkspaceInventoryController::class, 'update'])->whereNumber('id')->name('workspace.inventory.update');
+        Route::delete('/{id}', [WorkspaceInventoryController::class, 'destroy'])->whereNumber('id')->name('workspace.inventory.destroy');
+        Route::post('/bulk-delete', [WorkspaceInventoryController::class, 'bulkDelete'])->name('workspace.inventory.bulk_delete');
         Route::post('/{id}/star', [WorkspaceInventoryController::class, 'toggleStar'])->whereNumber('id')->name('workspace.inventory.toggle_star');
         Route::post('/{id}/convert-lead', [WorkspaceInventoryController::class, 'convertToLead'])->whereNumber('id')->name('workspace.inventory.convert_lead');
         Route::get('/export', [WorkspaceInventoryController::class, 'exportCsv'])->name('workspace.inventory.export');
@@ -303,7 +305,9 @@ Route::middleware(['auth', 'account.active', 'role.super_admin'])->prefix('admin
         Route::post('/sync', [InventoryBankController::class, 'syncNow'])->name('admin.inventory.sync');
         Route::get('/sync-status', [InventoryBankController::class, 'syncStatus'])->name('admin.inventory.sync_status');
         Route::post('/bulk-status', [InventoryBankController::class, 'bulkStatus'])->name('admin.inventory.bulk_status');
+        Route::post('/bulk-delete', [InventoryBankController::class, 'bulkDelete'])->name('admin.inventory.bulk_delete');
         Route::patch('/{id}', [InventoryBankController::class, 'update'])->whereNumber('id')->name('admin.inventory.update');
+        Route::delete('/{id}', [InventoryBankController::class, 'destroy'])->whereNumber('id')->name('admin.inventory.destroy');
         Route::post('/{id}/star', [InventoryBankController::class, 'toggleStar'])->whereNumber('id')->name('admin.inventory.toggle_star');
         Route::post('/convert-leads', [InventoryBankController::class, 'convertToLeads'])->name('admin.inventory.convert_leads');
         Route::post('/manual', [InventoryBankController::class, 'storeManual'])->name('admin.inventory.store_manual');

@@ -112,7 +112,7 @@ class DhaMessageParserService
         $skipped = 0;
 
         DB::transaction(function () use ($recordIds, $syncState, $userId, $companyId, &$saved, &$skipped) {
-            $records = ParserRecord::whereIn('id', $recordIds)->lockForUpdate()->get();
+            $records = ParserRecord::with('message')->whereIn('id', $recordIds)->lockForUpdate()->get();
 
             foreach ($records as $rec) {
                 if ($rec->inventory_property_id) {
@@ -161,6 +161,7 @@ class DhaMessageParserService
                     'estate' => $rec->estate_name,
                     'phone_number' => $rec->contact_number,
                     'remarks' => $rec->remarks,
+                    'original_message' => $rec->message?->raw_text,
                     'sheet_status' => 'Available',
                     'search_text' => mb_strtolower(implode(' | ', array_filter($sourceData))),
                     'internal_status' => 'Available',
